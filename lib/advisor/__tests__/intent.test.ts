@@ -23,4 +23,22 @@ describe("routeIntent", () => {
   it("defaults to recommend when there's no clear signal", () => {
     expect(routeIntent("hello", {})).toBe("recommend");
   });
+
+  it("routes requests for an alternative", () => {
+    expect(routeIntent("suggest another option", {})).toBe("want_alternative");
+    expect(routeIntent("give me an alternative", {})).toBe("want_alternative");
+    expect(routeIntent("something else please", {})).toBe("want_alternative");
+    expect(routeIntent("any others?", {})).toBe("want_alternative");
+    expect(routeIntent("show me a different car", {})).toBe("want_alternative");
+  });
+
+  it("prefers want_alternative over recommend when both match", () => {
+    // "suggest" also matches the recommend keywords — alternative must win.
+    expect(routeIntent("suggest another one", {})).toBe("want_alternative");
+    expect(routeIntent("which other options are there?", {})).toBe("want_alternative");
+  });
+
+  it("does not treat a plain recommendation request as an alternative", () => {
+    expect(routeIntent("which EV should I buy?", {})).toBe("recommend");
+  });
 });

@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { keywordExtract, patchProfile } from "../profile";
+import { keywordExtract, patchProfile, sanitiseExtracted } from "../profile";
+
+describe("sanitiseExtracted", () => {
+  it("strips advisor-managed keys so the extractor can't overwrite bookkeeping", () => {
+    const clean = sanitiseExtracted({
+      weekly_miles: 100,
+      last_recommended_make: "Tesla",
+      quota_date: "2020-01-01",
+    });
+    expect(clean).toEqual({ weekly_miles: 100 });
+  });
+});
 
 describe("keywordExtract", () => {
   it("pulls weekly miles", () => {

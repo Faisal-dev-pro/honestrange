@@ -8,7 +8,8 @@
 import { NextResponse } from "next/server";
 import { extractProfile, hasLLM } from "@/lib/advisor/anthropic";
 import { describeError } from "@/lib/advisor/errors";
-import { keywordExtract, patchProfile } from "@/lib/advisor/profile";
+import { keywordExtract, patchProfile, sanitiseExtracted } from "@/lib/advisor/profile";
+import { routeIntent } from "@/lib/advisor/intent";
 import { orchestrate } from "@/lib/advisor/orchestrate";
 import {
   allowRequest,
@@ -87,8 +88,12 @@ export async function POST(req: Request) {
     });
   }
 
+  const intent = routeIntent(message, state.profile);
+
   // Identical question → cached narration (SPEC §7.5), no extra charge/turn.
-  const cached = getCachedReply(anonId, message);
+  // Skipped for "give me another" — the whole point is a different answer each
+  // time, and the exclusion list has moved on since the cached reply.
+  const cached = intent === "want_alternative" ? null : getCachedReply(anonId, message);
   if (cached) {
     return json({
       ok: true,
@@ -100,15 +105,32 @@ export async function POST(req: Request) {
 
   // Extract & patch the profile (Haiku when available, else keywords).
   try {
-    const patch = hasLLM() ? await extractProfile(message) : keywordExtract(message);
+    const raw = hasLLM() ? await extractProfile(message) : keywordExtract(message);
+    const patch = sanitiseExtracted(raw);
     state.profile = patchProfile(state.profile, patch);
 
+    // "Suggest another option" with no brand named → rule out the make we just
+    // recommended, so the shortlist actually moves on. If they named a brand
+    // themselves, that exclusion stands on its own and we don't add to it.
+    if (
+      intent === "want_alternative" &&
+      !patch.exclude_makes?.length &&
+      state.profile.last_recommended_make
+    ) {
+      state.profile = patchProfile(state.profile, {
+        exclude_makes: [state.profile.last_recommended_make],
+      });
+    }
+
     const { reply, tokens } = await orchestrate(message, state.profile);
+
+    // Remember the pick so the next "another one" can rule it out too.
+    if (reply.card) state.profile.last_recommended_make = reply.card.make;
 
     state.question_count += 1;
     state.total_tokens += tokens;
     await saveSession(state);
-    setCachedReply(anonId, message, reply);
+    if (intent !== "want_alternative") setCachedReply(anonId, message, reply);
 
     return json({
       ok: true,

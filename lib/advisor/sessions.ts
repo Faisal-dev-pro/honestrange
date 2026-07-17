@@ -5,6 +5,7 @@
 
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resetIfNewDay, todayIso } from "./quota";
 import type { UserProfile } from "./types";
 
 export interface SessionState {
@@ -27,16 +28,31 @@ function serviceClient(): SupabaseClient | null {
 // In-memory fallback store.
 const memory = new Map<string, SessionState>();
 
+/**
+ * Apply the daily free-question reset (SPEC §7.5). Without this the count is
+ * cumulative for the life of the anon_id, so a returning visitor is gated
+ * forever after their first three questions.
+ */
+function withDailyReset(state: SessionState): SessionState {
+  const q = resetIfNewDay(
+    { question_count: state.question_count, quota_date: state.profile.quota_date },
+    todayIso(),
+  );
+  state.question_count = q.question_count;
+  state.profile = { ...state.profile, quota_date: q.quota_date };
+  return state;
+}
+
 export async function getOrCreateSession(anonId: string): Promise<SessionState> {
   const db = serviceClient();
   if (!db) {
     const existing = memory.get(anonId);
-    if (existing) return existing;
+    if (existing) return withDailyReset(existing);
     const fresh: SessionState = {
       anon_id: anonId,
       email: null,
       question_count: 0,
-      profile: {},
+      profile: { quota_date: todayIso() },
       total_tokens: 0,
     };
     memory.set(anonId, fresh);
@@ -50,19 +66,31 @@ export async function getOrCreateSession(anonId: string): Promise<SessionState> 
     .maybeSingle();
   if (error) throw error;
   if (data) {
-    return {
+    return withDailyReset({
       anon_id: anonId,
       email: data.email ?? null,
       question_count: data.question_count ?? 0,
       profile: (data.extracted_profile as UserProfile) ?? {},
       total_tokens: data.total_tokens ?? 0,
-    };
+    });
   }
+  const freshProfile: UserProfile = { quota_date: todayIso() };
   const { error: insErr } = await db
     .from("advisor_sessions")
-    .insert({ anon_id: anonId, question_count: 0, extracted_profile: {}, total_tokens: 0 });
+    .insert({
+      anon_id: anonId,
+      question_count: 0,
+      extracted_profile: freshProfile,
+      total_tokens: 0,
+    });
   if (insErr) throw insErr;
-  return { anon_id: anonId, email: null, question_count: 0, profile: {}, total_tokens: 0 };
+  return {
+    anon_id: anonId,
+    email: null,
+    question_count: 0,
+    profile: freshProfile,
+    total_tokens: 0,
+  };
 }
 
 export async function saveSession(state: SessionState): Promise<void> {

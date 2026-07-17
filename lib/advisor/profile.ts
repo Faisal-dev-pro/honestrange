@@ -30,6 +30,18 @@ export function patchProfile(
   return merged;
 }
 
+/**
+ * Strip advisor-managed keys from an extracted patch. The extractor should only
+ * ever report user-stated facts; this makes sure a stray model output can't
+ * overwrite our own bookkeeping (quota date, last recommendation).
+ */
+export function sanitiseExtracted(patch: Partial<UserProfile>): Partial<UserProfile> {
+  const clean = { ...patch };
+  delete clean.last_recommended_make;
+  delete clean.quota_date;
+  return clean;
+}
+
 /** Makes the user has ruled out, e.g. "I don't like Renault", "anything but MG". */
 function extractExcludedMakes(lower: string): string[] {
   const NEGATIVE =

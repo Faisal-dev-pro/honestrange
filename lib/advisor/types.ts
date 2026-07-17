@@ -14,6 +14,15 @@ export interface UserProfile {
   /** Makes the user has ruled out, e.g. ['Renault']. Extends the SPEC §7.2
    *  schema so "I don't like X" sticks across turns and changes the shortlist. */
   exclude_makes?: string[];
+
+  // --- Advisor-managed state below. NOT user-stated facts and never extracted
+  // by Haiku (see sanitiseExtracted). Persisted alongside the profile in
+  // advisor_sessions.extracted_profile so no schema migration is needed.
+
+  /** Make of the car last recommended, so "give me an alternative" can rule it out. */
+  last_recommended_make?: string;
+  /** ISO date the current question_count belongs to (SPEC §7.5 daily allowance). */
+  quota_date?: string;
 }
 
 /** A single vehicle recommendation with engine-computed figures. */
@@ -46,7 +55,12 @@ export interface WeekResult {
   note: string;
 }
 
-export type Intent = "recommend" | "week" | "cost" | "unknown";
+export type Intent =
+  | "recommend"
+  | "want_alternative" // "suggest another option" — rule out the last pick
+  | "week"
+  | "cost"
+  | "unknown";
 
 /**
  * The tool payload the narrator is allowed to talk about. Every number the
