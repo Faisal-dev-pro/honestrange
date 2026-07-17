@@ -1,5 +1,41 @@
 import { describe, expect, it } from "vitest";
-import { keywordExtract, patchProfile, sanitiseExtracted } from "../profile";
+import {
+  deriveMileage,
+  keywordExtract,
+  patchProfile,
+  sanitiseExtracted,
+} from "../profile";
+
+describe("deriveMileage", () => {
+  it("derives weekly from a stated annual figure (the ÷52 the model must not do)", () => {
+    expect(deriveMileage({ annual_miles: 8000 })).toEqual({
+      annual_miles: 8000,
+      weekly_miles: 154, // 8000 / 52 = 153.8
+    });
+  });
+
+  it("never overwrites an explicitly stated weekly figure", () => {
+    expect(deriveMileage({ annual_miles: 8000, weekly_miles: 200 })).toEqual({
+      annual_miles: 8000,
+      weekly_miles: 200,
+    });
+  });
+
+  it("recomputes on a correction, because it works on the patch not the profile", () => {
+    // Turn 1 said 8,000/yr; turn 2 corrects to 12,000/yr.
+    const corrected = deriveMileage({ annual_miles: 12000 });
+    expect(corrected.weekly_miles).toBe(231); // 12000 / 52 = 230.8
+    const merged = patchProfile({ annual_miles: 8000, weekly_miles: 154 }, corrected);
+    expect(merged.weekly_miles).toBe(231);
+    expect(merged.annual_miles).toBe(12000);
+  });
+
+  it("leaves a patch without mileage untouched", () => {
+    expect(deriveMileage({ home_charging: "driveway" })).toEqual({
+      home_charging: "driveway",
+    });
+  });
+});
 
 describe("sanitiseExtracted", () => {
   it("strips advisor-managed keys so the extractor can't overwrite bookkeeping", () => {
@@ -15,6 +51,20 @@ describe("sanitiseExtracted", () => {
 describe("keywordExtract", () => {
   it("pulls weekly miles", () => {
     expect(keywordExtract("I drive about 150 miles a week").weekly_miles).toBe(150);
+  });
+
+  it("pulls annual miles as annual, not weekly (the reported bug)", () => {
+    const p = keywordExtract("I drive 8,000 miles a year");
+    expect(p.annual_miles).toBe(8000);
+    expect(p.weekly_miles).toBeUndefined(); // must NOT land in weekly_miles
+    expect(keywordExtract("about 12000 miles per annum").annual_miles).toBe(12000);
+    expect(keywordExtract("I do 9000 miles annually").annual_miles).toBe(9000);
+  });
+
+  it("does not mistake a weekly figure for an annual one", () => {
+    const p = keywordExtract("150 miles a week");
+    expect(p.weekly_miles).toBe(150);
+    expect(p.annual_miles).toBeUndefined();
   });
 
   it("pulls a budget in £k and full form", () => {

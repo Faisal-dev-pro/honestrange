@@ -28,7 +28,8 @@ const EXTRACT_SYSTEM = `You extract structured facts about a UK driver from thei
 Return ONLY a JSON object (no prose, no code fences) with any of these keys that the user stated or clearly implied — omit the rest. Never invent values.
 {
   "region": string,
-  "weekly_miles": number,
+  "weekly_miles": number,               // ONLY when they state a WEEKLY figure ("150 miles a week"). Never convert from a yearly figure.
+  "annual_miles": number,               // ONLY when they state a YEARLY figure ("8,000 miles a year", "12k per annum"). Record the number exactly as stated — do NOT divide it or convert it to weekly; our code does that.
   "journey_pattern": string[],          // e.g. ["night_commute_8mi","school_run_6mi"]
   "home_charging": "driveway" | "on_street" | "none" | "unknown",
   "budget_gbp": number,

@@ -8,8 +8,14 @@
 import { NextResponse } from "next/server";
 import { extractProfile, hasLLM } from "@/lib/advisor/anthropic";
 import { describeError } from "@/lib/advisor/errors";
-import { keywordExtract, patchProfile, sanitiseExtracted } from "@/lib/advisor/profile";
+import {
+  deriveMileage,
+  keywordExtract,
+  patchProfile,
+  sanitiseExtracted,
+} from "@/lib/advisor/profile";
 import { routeIntent } from "@/lib/advisor/intent";
+import { recommendVehicles } from "@/lib/advisor/tools";
 import { orchestrate } from "@/lib/advisor/orchestrate";
 import {
   allowRequest,
@@ -106,20 +112,23 @@ export async function POST(req: Request) {
   // Extract & patch the profile (Haiku when available, else keywords).
   try {
     const raw = hasLLM() ? await extractProfile(message) : keywordExtract(message);
-    const patch = sanitiseExtracted(raw);
+    const patch = deriveMileage(sanitiseExtracted(raw));
     state.profile = patchProfile(state.profile, patch);
 
     // "Suggest another option" with no brand named → rule out the make we just
     // recommended, so the shortlist actually moves on. If they named a brand
     // themselves, that exclusion stands on its own and we don't add to it.
-    if (
-      intent === "want_alternative" &&
-      !patch.exclude_makes?.length &&
-      state.profile.last_recommended_make
-    ) {
-      state.profile = patchProfile(state.profile, {
-        exclude_makes: [state.profile.last_recommended_make],
-      });
+    if (intent === "want_alternative" && !patch.exclude_makes?.length) {
+      // Cold start: sessions that predate this feature (or whose last turn
+      // produced no card) have no last_recommended_make. The recommendation is
+      // deterministic for a given profile, so the current top pick IS the car
+      // they were just shown — exclude that rather than repeat it.
+      const lastMake =
+        state.profile.last_recommended_make ??
+        (await recommendVehicles(state.profile)).top?.make;
+      if (lastMake) {
+        state.profile = patchProfile(state.profile, { exclude_makes: [lastMake] });
+      }
     }
 
     const { reply, tokens } = await orchestrate(message, state.profile);

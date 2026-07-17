@@ -65,9 +65,15 @@ async function evaluateVehicle(
   const vp = toVehicleParams(row);
   const input = defaultInput(row.year_from);
   input.charging = chargingFromProfile(p);
-  if (p.weekly_miles && p.weekly_miles > 0) {
-    input.annualMiles = Math.round(p.weekly_miles * AVG_WEEKS_PER_YEAR);
-  }
+  // Prefer a stated annual figure over weekly×52 — avoids a lossy round-trip
+  // through the rounded weekly value.
+  const annual =
+    p.annual_miles && p.annual_miles > 0
+      ? p.annual_miles
+      : p.weekly_miles && p.weekly_miles > 0
+        ? p.weekly_miles * AVG_WEEKS_PER_YEAR
+        : null;
+  if (annual) input.annualMiles = Math.round(annual);
 
   const d = derive(vp, profile, tariffs, input);
   const winter = d.rangeCards.find((c) => c.key === "winter")?.miles ?? 0;

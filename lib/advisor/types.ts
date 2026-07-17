@@ -4,7 +4,12 @@
 /** Structured life facts extracted from the conversation (SPEC §7.2). */
 export interface UserProfile {
   region?: string; // free text, e.g. 'Leeds'
-  weekly_miles?: number; // estimate from described life
+  /** Weekly mileage. Either stated directly ("150 miles a week") or derived in
+   *  code from annual_miles — never computed by the model (CLAUDE.md rule 2). */
+  weekly_miles?: number;
+  /** Annual mileage exactly as stated ("8,000 miles a year"). Recorded verbatim
+   *  so the ÷52 happens in deterministic code, not in the extractor. */
+  annual_miles?: number;
   journey_pattern?: string[]; // ['night_commute_8mi', 'school_run_6mi', ...]
   home_charging?: "driveway" | "on_street" | "none" | "unknown";
   budget_gbp?: number;

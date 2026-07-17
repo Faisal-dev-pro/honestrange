@@ -30,6 +30,32 @@ export function patchProfile(
   return merged;
 }
 
+/** Weeks per year, for the annual↔weekly mileage conversion. */
+const WEEKS_PER_YEAR = 52;
+
+/**
+ * Derive weekly_miles from a stated annual figure. The extractor records what
+ * the user said ("8,000 miles a year") and this does the arithmetic — the model
+ * never divides (CLAUDE.md rule 2).
+ *
+ * Operates on the PATCH, not the merged profile, so a later correction
+ * ("actually 12,000 a year") recomputes weekly_miles instead of leaving a stale
+ * value from an earlier turn. An explicitly stated weekly figure always wins.
+ */
+export function deriveMileage(patch: Partial<UserProfile>): Partial<UserProfile> {
+  if (
+    patch.annual_miles &&
+    patch.annual_miles > 0 &&
+    patch.weekly_miles === undefined
+  ) {
+    return {
+      ...patch,
+      weekly_miles: Math.round(patch.annual_miles / WEEKS_PER_YEAR),
+    };
+  }
+  return patch;
+}
+
 /**
  * Strip advisor-managed keys from an extracted patch. The extractor should only
  * ever report user-stated facts; this makes sure a stray model output can't
@@ -74,6 +100,13 @@ export function keywordExtract(message: string): Partial<UserProfile> {
   // Weekly miles: "120 miles a week", "about 200 mi/week"
   const weekly = lower.match(/(\d[\d,]*)\s*(?:miles|mi)\s*(?:a|per|\/)\s*week/);
   if (weekly) p.weekly_miles = Number(weekly[1].replace(/,/g, ""));
+
+  // Annual miles: "8,000 miles a year", "12000 miles per annum", "9000 miles annually".
+  // Recorded as stated; deriveMileage() does the ÷52.
+  const annual = lower.match(
+    /(\d[\d,]*)\s*(?:miles|mi)\s*(?:(?:a|per|\/)\s*(?:year|annum)|annually)/,
+  );
+  if (annual) p.annual_miles = Number(annual[1].replace(/,/g, ""));
 
   // Budget: "£12,000", "budget of 15000", "under £10k"
   const budgetK = lower.match(/(?:£|budget[^\d]{0,8})(\d{1,3})\s*k\b/);
