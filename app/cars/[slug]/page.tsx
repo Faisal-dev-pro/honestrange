@@ -5,6 +5,10 @@ import { getDegradationProfiles, getTariffs, getVehicle, getVehicles } from "@/l
 import { matchProfile, toTariffRates, toVehicleParams } from "@/lib/data/adapters";
 import { defaultInput, derive } from "@/lib/cars/derive";
 import { ModelExplorer } from "@/components/cars/ModelExplorer";
+import { AffiliateSlots } from "@/components/monetisation/AffiliateSlots";
+import { AdSlot } from "@/components/monetisation/AdSlot";
+import { CheckMyStreetForm } from "@/components/leads/CheckMyStreetForm";
+import { adsense } from "@/lib/config/monetisation";
 import { miles } from "@/lib/format";
 
 // SSG + weekly ISR (SPEC §6).
@@ -93,7 +97,7 @@ export default async function ModelPage({
 
       <hr className="my-8 border-gray-200" />
 
-      {/* 2–4. Range, personalise, cost — all engine-driven and interactive */}
+      {/* 2–5. Range, personalise, cost, journey twin — engine-driven */}
       <ModelExplorer
         vehicle={vp}
         profile={profile}
@@ -101,8 +105,20 @@ export default async function ModelPage({
         initial={initial}
       />
 
-      {/* 7. Methodology footnote (SPEC §6). /methodology is built in M3. */}
-      <footer className="mt-12 border-t border-gray-200 pt-6 text-sm text-gray-500">
+      {/* 6. Funnel: affiliate slots + "check my street" lead form (SPEC §6/§10) */}
+      <section className="mt-10 space-y-6">
+        <h2 className="font-display text-xl font-semibold text-gray-900">
+          Next steps
+        </h2>
+        <AffiliateSlots car={vehicle.slug} />
+        <CheckMyStreetForm />
+      </section>
+
+      {/* First below-the-fold ad slot (SPEC §10: max 2 per page) */}
+      <AdSlot slot={adsense.modelSlot1} />
+
+      {/* 7. Methodology footnote (SPEC §6). */}
+      <footer className="mt-8 border-t border-gray-200 pt-6 text-sm text-gray-500">
         <p>
           Every figure here is computed by the HonestRange physics engine from the
           car&apos;s measured parameters — not WLTP, not a flat percentage.{" "}
@@ -112,6 +128,9 @@ export default async function ModelPage({
           .
         </p>
       </footer>
+
+      {/* Second (final) ad slot — two total, both below the fold. */}
+      <AdSlot slot={adsense.modelSlot2} />
     </main>
   );
 }

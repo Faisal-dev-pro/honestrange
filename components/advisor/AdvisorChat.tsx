@@ -203,6 +203,64 @@ function TurnView({ turn }: { turn: Turn }) {
   );
 }
 
+function PlanEmail({ card }: { card: VehicleResult }) {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+
+  async function send() {
+    setStatus("sending");
+    const plan = {
+      make: card.make,
+      model: card.model,
+      variant: card.variant,
+      winter_range_mi: card.winter_range_mi,
+      weekly_need_mi: card.weekly_need_mi,
+      monthly_cost_gbp: card.monthly_cost_gbp,
+      cost_delta_gbp: card.cost_delta_gbp,
+      slug: card.slug,
+    };
+    await fetch("/api/lead", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "plan_email", email, plan }),
+    });
+    setStatus("done");
+  }
+
+  if (status === "done") {
+    return <p className="mt-3 text-xs text-primary">Sent — your plan is on its way.</p>;
+  }
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700"
+      >
+        Email me this plan
+      </button>
+    );
+  }
+  return (
+    <div className="mt-2 flex w-full flex-wrap items-center gap-2">
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@email.com"
+        className="min-w-0 flex-1 rounded-md border border-gray-300 px-2 py-1.5 text-xs"
+      />
+      <button
+        onClick={send}
+        disabled={status === "sending" || !email}
+        className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+      >
+        Send
+      </button>
+    </div>
+  );
+}
+
 function ResultCard({ card }: { card: VehicleResult }) {
   const cheaper = card.cost_delta_gbp >= 0;
   return (
@@ -242,6 +300,7 @@ function ResultCard({ card }: { card: VehicleResult }) {
         >
           How do we know?
         </Link>
+        <PlanEmail card={card} />
       </div>
     </div>
   );
