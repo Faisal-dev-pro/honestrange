@@ -54,7 +54,7 @@ async function seed() {
     console.log(`  ✓ ${TARIFFS.length} tariffs`);
   }
 
-  console.log("Seeding vehicles (first 5, SPEC §8)…");
+  console.log("Seeding vehicles (SPEC §8 launch list)…");
   {
     const { error } = await supabase
       .from("vehicles")

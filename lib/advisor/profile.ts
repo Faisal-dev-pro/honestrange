@@ -3,6 +3,7 @@
 // Haiku does the extraction (SPEC §7.2). Either way, we only ever record what the
 // user stated — never invent (CLAUDE.md rule 2).
 
+import { KNOWN_MAKES, normaliseMake } from "./makes";
 import type { UserProfile } from "./types";
 
 /** Merge a freshly-extracted patch onto the running profile (SPEC §7.2). */
@@ -14,9 +15,40 @@ export function patchProfile(
   for (const [k, v] of Object.entries(patch)) {
     if (v === undefined || v === null) continue;
     if (Array.isArray(v) && v.length === 0) continue;
+
+    // exclude_makes accumulates rather than replaces: a later turn saying
+    // "not Tesla either" must not drop an earlier "not Renault".
+    if (k === "exclude_makes" && Array.isArray(v)) {
+      const union = [...(base.exclude_makes ?? []), ...(v as string[])].map(
+        normaliseMake,
+      );
+      merged.exclude_makes = [...new Set(union)];
+      continue;
+    }
     (merged as Record<string, unknown>)[k] = v;
   }
   return merged;
+}
+
+/** Makes the user has ruled out, e.g. "I don't like Renault", "anything but MG". */
+function extractExcludedMakes(lower: string): string[] {
+  const NEGATIVE =
+    /\b(?:don'?t|do not|dont)\s+(?:like|want)\b|\bnot?\s+(?:a\s+)?keen\b|\bavoid\b|\banything but\b|\bexcept\b|\bno\b|\bnot\b|\brather not\b|\bhate\b/;
+  const out: string[] = [];
+  for (const make of KNOWN_MAKES) {
+    const m = make.toLowerCase();
+    // Look for the make mentioned within ~40 chars after a negative cue.
+    const re = new RegExp(
+      `(?:${NEGATIVE.source})[^.!?]{0,40}?\\b${m}\\b`,
+      "i",
+    );
+    if (re.test(lower)) out.push(make);
+  }
+  // "vw" alias needs its own pass since it isn't the canonical string.
+  if (/(?:don'?t\s+(?:like|want)|avoid|anything but|except|not|no)[^.!?]{0,40}?\bvw\b/i.test(lower)) {
+    out.push("Volkswagen");
+  }
+  return [...new Set(out)];
 }
 
 /**
@@ -60,6 +92,10 @@ export function keywordExtract(message: string): Partial<UserProfile> {
   const school = lower.match(/(\d+(?:\.\d+)?)\s*(?:mile|mi)[^.]*school/);
   if (school) legs.push(`school_run_${school[1]}mi`);
   if (legs.length) p.journey_pattern = legs;
+
+  // Makes ruled out ("I don't like Renault")
+  const excluded = extractExcludedMakes(lower);
+  if (excluded.length) p.exclude_makes = excluded;
 
   return p;
 }

@@ -11,6 +11,9 @@ export interface UserProfile {
   household?: string; // 'kids', 'tows_caravan', etc.
   current_car?: string;
   season_concern?: "winter" | null;
+  /** Makes the user has ruled out, e.g. ['Renault']. Extends the SPEC §7.2
+   *  schema so "I don't like X" sticks across turns and changes the shortlist. */
+  exclude_makes?: string[];
 }
 
 /** A single vehicle recommendation with engine-computed figures. */

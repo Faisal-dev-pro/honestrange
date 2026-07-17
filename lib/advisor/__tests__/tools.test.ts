@@ -28,6 +28,41 @@ describe("recommendVehicles", () => {
     const { top } = await recommendVehicles({ home_charging: "none", weekly_miles: 100 });
     expect(top!.charging_risk).toMatch(/public rapid/i);
   });
+
+  it("excludes makes the user ruled out, changing the recommendation", async () => {
+    const before = await recommendVehicles({ weekly_miles: 150 });
+    const excluded = await recommendVehicles({
+      weekly_miles: 150,
+      exclude_makes: [before.top!.make],
+    });
+    expect(excluded.top!.make).not.toBe(before.top!.make);
+    for (const car of [excluded.top!, ...excluded.alternatives]) {
+      expect(car.make).not.toBe(before.top!.make);
+    }
+  });
+
+  it("honours an exclusion even when it empties the shortlist", async () => {
+    const all = await recommendVehicles({});
+    const makes = [...new Set([all.top!.make, ...all.alternatives.map((a) => a.make)])];
+    const { top } = await recommendVehicles({
+      // Rule out every make in the catalogue → recommend nothing rather than
+      // suggest a car the user already rejected.
+      exclude_makes: [
+        "Nissan",
+        "Renault",
+        "Kia",
+        "Hyundai",
+        "MG",
+        "Volkswagen",
+        "Tesla",
+        "BMW",
+        "Peugeot",
+        "Vauxhall",
+      ],
+    });
+    expect(makes.length).toBeGreaterThan(0);
+    expect(top).toBeNull();
+  });
 });
 
 describe("costCompare", () => {

@@ -17,6 +17,7 @@ import { CHARGING_TARIFF, defaultInput, derive, type Charging } from "@/lib/cars
 import { deriveJourney, type JourneyTwinInput } from "@/lib/cars/journeyTwin";
 import { monthByKey } from "@/lib/cars/climate";
 import type { TariffRates } from "@/lib/physics";
+import { isExcluded } from "./makes";
 import type { UserProfile, VehicleResult, WeekResult } from "./types";
 
 const AVG_WEEKS_PER_YEAR = 52;
@@ -112,6 +113,14 @@ export async function recommendVehicles(
   const tariffs = toTariffRates(tariffRows);
 
   let candidates = vehicles;
+
+  // Makes the user ruled out are removed before scoring. Applied first and
+  // unconditionally — if it empties the shortlist we return nothing rather than
+  // silently recommending a car they've already rejected.
+  if (p.exclude_makes?.length) {
+    candidates = candidates.filter((v) => !isExcluded(v.make, p.exclude_makes));
+  }
+
   if (p.budget_gbp && p.budget_gbp > 0) {
     const affordable = candidates.filter(
       (v) => !v.typical_used_price_gbp || v.typical_used_price_gbp <= p.budget_gbp!,

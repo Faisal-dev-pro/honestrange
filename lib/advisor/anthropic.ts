@@ -34,7 +34,8 @@ Return ONLY a JSON object (no prose, no code fences) with any of these keys that
   "budget_gbp": number,
   "household": string,                  // e.g. "kids", "tows_caravan"
   "current_car": string,
-  "season_concern": "winter" | null
+  "season_concern": "winter" | null,
+  "exclude_makes": string[]            // makes they ruled out, e.g. ["Renault"] for "I don't like Renault". Canonical make names only ("Volkswagen", not "VW"). Omit unless they clearly rejected a make.
 }`;
 
 const NARRATE_SYSTEM = `You are the HonestRange advisor. You EXPLAIN figures that a physics model has already computed. You never calculate or invent numbers yourself.
