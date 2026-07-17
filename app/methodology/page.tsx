@@ -268,11 +268,33 @@ export default function MethodologyPage() {
           Full fixture-level validation against that reference dataset is in
           progress.
         </p>
-        {/* ORCID link + author name to be added here once the validation
-            dataset is in place. The validation-status section refers to this as
-            a future addition ("will be linked here … once the validation dataset
-            is in place"), so nothing dangles until then (SPEC §11). */}
-        <p className="mt-3 text-gray-700">
+
+        <ul className="mt-4 space-y-2 text-gray-700">
+          <li>
+            The author&apos;s validated BEV powertrain models are publicly
+            available on{" "}
+            <a
+              href="https://github.com/Faisal-dev-pro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              GitHub
+            </a>
+            .
+          </li>
+          {/* ORCID: replace this placeholder with the author's ORCID iD and a
+              link (https://orcid.org/<iD>) before launch. Do not invent an iD. */}
+          <li className="text-gray-500">→ ORCID: to be linked before launch</li>
+          {/* Publications: upgrades to full citations with DOI links ONLY after
+              peer-reviewed journal acceptance (SPEC §11 — no peer-review claim
+              until publication). Do not add titles or DOIs before then. */}
+          <li className="text-gray-500">
+            → Publications: to be added upon journal acceptance
+          </li>
+        </ul>
+
+        <p className="mt-4 text-gray-700">
           The methodology here is <em>published in full</em> rather than
           peer-reviewed — you can see exactly how every number is produced and
           judge it for yourself.
