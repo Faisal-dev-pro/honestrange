@@ -69,8 +69,11 @@ create table if not exists advisor_sessions (
   email text,
   question_count int default 0,
   extracted_profile jsonb,               -- structured life facts
+  total_tokens int default 0,            -- advisor token usage, for cost monitoring (SPEC §7.5)
   created_at timestamptz default now()
 );
+-- Advisor looks sessions up by anon_id every turn.
+create unique index if not exists advisor_sessions_anon_id_key on advisor_sessions (anon_id);
 
 -- Leads and email list
 create table if not exists leads (
