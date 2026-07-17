@@ -170,6 +170,10 @@ export interface DegradationProfileSeed {
 // Provisional calibration. Air-cooled packs (early Leaf) degrade materially
 // faster than liquid-cooled ones — the core "honest degradation" story (SPEC §8).
 export const DEGRADATION_PROFILES: DegradationProfileSeed[] = [
+  // Source: Geotab 2024 fleet study (22,700 vehicles, 21 models); 1.9% is
+  // conservative vs their 1.5% AC-only median to account for mixed charging.
+  // Fast-charge figure 3.0% matches Geotab's DC-heavy cohort. Floor 75% is a
+  // modelling assumption.
   {
     chemistry: "NMC",
     thermal_mgmt: "liquid",
@@ -179,6 +183,9 @@ export const DEGRADATION_PROFILES: DegradationProfileSeed[] = [
     source:
       "PROVISIONAL — approx. from Geotab EV battery degradation dataset (liquid-cooled avg ~1.6–2.3%/yr); pending author review",
   },
+  // Source: Geotab 2024 + Nissan Leaf-specific fleet studies showing 3–4% annual
+  // loss without active thermal management. Floor 70% reflects observed Leaf
+  // packs at 8+ years.
   {
     chemistry: "NMC",
     thermal_mgmt: "air",
@@ -236,5 +243,222 @@ export const TARIFFS: TariffSeed[] = [
     pence_per_kwh: 145,
     source: "PROVISIONAL — UK average unleaded pump price, mid-2026",
     valid_from: "2026-01-01",
+  },
+];
+
+export interface QuestionSeed {
+  slug: string;
+  question: string;
+  short_answer: string; // one honest sentence
+  body_md: string; // full answer (markdown)
+  category: "charging" | "winter" | "cost" | "practical";
+  funnel: "tariff" | "installer" | "battery_check" | "none";
+}
+
+// F5: 20 "real life, real answers" pages (SPEC §3/§5/§8). Answers are honest and
+// physics-led. Where a number would be personal (your car, your miles, your
+// tariff) we point to the model pages rather than assert a single figure —
+// consistent with §11 (no untrue claim ships) and the "engine is the only source
+// of numbers" rule. All bodies link to /methodology.
+export const QUESTIONS: QuestionSeed[] = [
+  {
+    slug: "how-much-does-it-cost-to-charge-an-electric-car-at-home",
+    question: "How much does it cost to charge an electric car at home?",
+    short_answer:
+      "On a cheap overnight EV tariff, a full charge of a typical 60 kWh car costs a few pounds — far less than the standard rate.",
+    body_md:
+      "The honest answer is: it depends almost entirely on your tariff. Charging is priced per kWh, so the cost of a full charge is roughly your usable battery size multiplied by your unit rate.\n\nOn a dedicated overnight **EV off-peak** rate, home charging is the cheapest energy most households buy. On the **standard** price-cap rate it costs several times more per mile, and **public rapid** charging can cost around ten times the off-peak rate for the same energy.\n\nWe don't quote a single headline figure here because it would be wrong for most people. Open any [car page](/cars) and enter your annual mileage and charging situation — the physics model computes your actual monthly cost, and shows the [2028 pay-per-mile road tax](/2028-mileage-tax) impact too. Every figure is explained on the [methodology page](/methodology).",
+    category: "cost",
+    funnel: "tariff",
+  },
+  {
+    slug: "how-much-range-do-you-lose-in-an-ev-in-winter",
+    question: "How much range do you lose in an EV in winter?",
+    short_answer:
+      "Expect a meaningful winter hit — cold air, cabin heating and denser air all cost energy — but a heat pump softens it.",
+    body_md:
+      "Winter range loss is real and physical, not a fault. Three things stack up in the cold: the cabin **heater** draws power the battery would otherwise spend on miles; **air is denser** when it's cold, so aerodynamic drag rises; and the battery itself is less willing when cold.\n\nOur model computes each of these separately. A resistive **PTC** heater can pull several kilowatts in a hard frost; a **heat pump** typically does the same job for well under half the energy above about −5 °C, which is why heat-pump cars lose less in winter.\n\nRather than a single scary percentage, every [car page](/cars) shows a *winter* range card and a range-vs-temperature curve for that exact model, adjusted for its battery health. See [how we work it out](/methodology).",
+    category: "winter",
+    funnel: "none",
+  },
+  {
+    slug: "can-i-charge-an-electric-car-without-a-driveway",
+    question: "Can I charge an electric car without a driveway?",
+    short_answer:
+      "Yes, but your running cost depends heavily on whether you can reach any off-street or lamppost charging rather than only rapids.",
+    body_md:
+      "You can absolutely run an EV without a driveway — plenty of people do. The catch is cost. The cheap overnight rates that make EVs so cheap to run need a home connection.\n\nIf you can reach **on-street** or **workplace** AC charging, you'll pay more than a driveway but far less than relying on rapids. If your only realistic option is **public rapid** charging, an EV can still work for you, but the per-mile energy cost climbs sharply — enough that the savings versus petrol narrow a lot.\n\nSet your charging situation to *on-street* or *no home charging* on any [car page](/cars) to see the honest cost for your situation. If you want to check whether your street could get a charger, that's what our installer enquiry is for.",
+    category: "charging",
+    funnel: "installer",
+  },
+  {
+    slug: "is-a-used-nissan-leaf-battery-still-any-good",
+    question: "Is a used Nissan Leaf battery still any good?",
+    short_answer:
+      "Early Leafs are air-cooled, so they degrade faster than liquid-cooled rivals — check the state of health before you buy.",
+    body_md:
+      "The Nissan Leaf is the honest cautionary tale of used EVs. It has **no active battery cooling**, so its pack ages faster than liquid-cooled cars of the same age and mileage — especially if it's been rapid-charged a lot or lived somewhere warm.\n\nThat doesn't make a used Leaf a bad buy. It makes state of health the number that matters. Our model estimates a Leaf's remaining capacity from its age and mileage using a degradation profile calibrated for air-cooled packs, and shows the resulting real range.\n\nOpen the [Leaf pages](/cars) and set the age and odometer to the car you're looking at. Before buying any used EV, a battery health check is worth it — that's what the battery-check link on each car page is for.",
+    category: "practical",
+    funnel: "battery_check",
+  },
+  {
+    slug: "how-far-can-an-electric-car-really-go-on-the-motorway",
+    question: "How far can an electric car really go on the motorway?",
+    short_answer:
+      "Less than the WLTP badge — motorway speeds raise aerodynamic drag sharply, so real motorway range is often well below the headline.",
+    body_md:
+      "Motorway range is where WLTP flatters EVs the most. Aerodynamic drag rises with the **cube of speed**, so going from 50 to 70 mph roughly doubles the aero power the car has to supply. That energy comes straight out of your range.\n\nOur model computes motorway range from each car's drag coefficient, frontal area and mass — not from a lab cycle. That's why every [car page](/cars) has a dedicated *motorway* range card at 70 mph, separate from the gentler mild figure.\n\nAdd a cold month on top and the winter-motorway number is lower still. The [methodology page](/methodology) shows the exact aerodynamic equation we use.",
+    category: "practical",
+    funnel: "none",
+  },
+  {
+    slug: "how-long-does-it-take-to-rapid-charge-from-20-to-80-percent",
+    question: "How long does it take to rapid-charge from 20% to 80%?",
+    short_answer:
+      "Roughly the battery energy added divided by the car's real DC charging speed — bigger, faster-charging cars do it in well under an hour.",
+    body_md:
+      "Rapid charging is quoted 20→80% because that's the fast part of the curve; beyond 80% the car deliberately slows to protect the battery.\n\nThe time is essentially the energy you're adding divided by the car's real DC power. A car that pulls a genuine 75 kW will add a 40 kWh top-up faster than one limited to 46 kW. Our journey model approximates the DC curve as a flat fraction of each car's peak rate — deliberately conservative rather than quoting the optimistic peak.\n\nUse the **journey twin** on any [car page](/cars) to see how many charging stops a specific trip needs and roughly how long they'd take. The approximation is described on the [methodology page](/methodology).",
+    category: "charging",
+    funnel: "none",
+  },
+  {
+    slug: "is-an-electric-car-cheaper-than-petrol-in-the-uk",
+    question: "Is an electric car cheaper than petrol in the UK?",
+    short_answer:
+      "Usually yes if you charge at home off-peak, often only marginally if you rely on public rapids — the tariff decides it.",
+    body_md:
+      "There's no single yes/no. For running cost, the deciding factor is where you charge.\n\nCharging at home on an **off-peak EV tariff**, an EV is dramatically cheaper per mile than a 40 mpg petrol car. On the **standard** electricity rate the gap narrows. Relying only on **public rapid** charging, an EV can end up barely cheaper — and we'll tell you so plainly.\n\nFrom the 2028/29 tax year a **3p/mile** road charge is expected to apply to EVs, which we include as an option. Every [car page](/cars) computes your monthly cost now and from 2028 against a petrol comparator, and gives an honest verdict — including \"this may not save you money\" when that's what the numbers say.",
+    category: "cost",
+    funnel: "tariff",
+  },
+  {
+    slug: "what-is-the-3p-per-mile-ev-road-tax-coming-in-2028",
+    question: "What is the 3p-per-mile EV road tax coming in 2028?",
+    short_answer:
+      "From the 2028/29 tax year EVs are expected to pay a per-mile charge on top of standard VED — our cost model lets you see its impact.",
+    body_md:
+      "As more of the fleet goes electric, fuel-duty revenue falls, and the Government has signalled a **per-mile charge for electric cars** from the 2028/29 tax year, reported at around **3p per mile**, alongside the standard rate of VED that EVs already pay.\n\nWhat that means for you depends on your mileage: at 8,000 miles a year, 3p/mile is about £240 a year; at 15,000 miles it's £450. Our cost model adds this as a toggle so you can see the before-and-after.\n\nEvery [car page](/cars) shows a \"from 2028\" cost alongside today's cost. There's also a dedicated [2028 mileage-tax explainer](/2028-mileage-tax). Figures update as policy is confirmed — see [methodology](/methodology).",
+    category: "cost",
+    funnel: "none",
+  },
+  {
+    slug: "do-heat-pumps-in-evs-actually-save-range",
+    question: "Do heat pumps in EVs actually save range?",
+    short_answer:
+      "Yes — above roughly −5 °C a heat pump does the cabin heating for less than half the energy of a resistive heater, so it protects winter range.",
+    body_md:
+      "A resistive **PTC** heater turns electricity into heat one-for-one, and in a hard frost it can draw several kilowatts — energy that would otherwise be range. A **heat pump** moves heat rather than making it, so above about −5 °C it delivers the same cabin warmth for well under half the electrical draw.\n\nOur model treats the two heater types differently, which is why a heat-pump car shows a smaller winter range drop than an otherwise-identical PTC car. Below about −5 °C the heat pump's advantage fades toward resistive levels, and we model that too.\n\nCheck the winter range card and temperature curve on each [car page](/cars) — heat-pump cars hold up visibly better in the cold. The exact HVAC model is on the [methodology page](/methodology).",
+    category: "winter",
+    funnel: "none",
+  },
+  {
+    slug: "how-much-battery-degradation-is-normal-after-5-years",
+    question: "How much battery degradation is normal after 5 years?",
+    short_answer:
+      "A few percent a year is typical for liquid-cooled packs and rather more for air-cooled ones — but it slows down as the pack ages.",
+    body_md:
+      "Battery degradation isn't linear — packs lose most in the early years and then settle onto a slow decline toward a floor. Liquid-cooled cars typically lose a couple of percent a year; air-cooled cars like the early Leaf lose noticeably more, especially with heavy rapid charging.\n\nOur model uses an **exponential-approach** curve calibrated per chemistry and cooling type, blended from the car's age and mileage. It never pretends a pack falls off a cliff, and it never assumes zero loss either.\n\nSet the exact age and odometer on any [car page](/cars) to see the estimated state of health and what it does to real range. Before buying, a battery health check confirms the actual figure for that specific car. Sources are listed on the [methodology page](/methodology).",
+    category: "practical",
+    funnel: "battery_check",
+  },
+  {
+    slug: "can-an-electric-car-tow-a-caravan",
+    question: "Can an electric car tow a caravan?",
+    short_answer:
+      "Some can, but towing roughly halves range — the extra mass and, above all, the caravan's drag cost a lot of energy.",
+    body_md:
+      "Towing is the hardest thing you can ask of an EV's range. A caravan adds mass, but the bigger penalty is **aerodynamic drag**: a big box behind the car dramatically raises the drag the motor must overcome, and drag dominates at road speed.\n\nAs a rule of thumb, expect towing to cut range by something like a half, and to slow rapid charging stops into your journey planning. Only tow-rated cars should do it at all.\n\nOur journey twin lets you add the effect of extra load, and the [car pages](/cars) flag which models are tow-rated. If you tow regularly, the honest advice is to plan around the reduced range rather than hope — see [methodology](/methodology) for how drag is modelled.",
+    category: "practical",
+    funnel: "none",
+  },
+  {
+    slug: "how-much-does-public-rapid-charging-cost",
+    question: "How much does public rapid charging cost?",
+    short_answer:
+      "Public rapid charging is the most expensive way to fuel an EV — often close to petrol on a per-mile basis once you account for it.",
+    body_md:
+      "Public **rapid** and ultra-rapid chargers trade convenience for cost. Per kWh they're typically the dearest energy an EV owner buys — many times the price of an overnight home rate.\n\nThat matters most if rapids are your *main* source of charge rather than an occasional top-up on a long trip. Someone charging almost entirely on rapids may find an EV only marginally cheaper to run than petrol, and our cost model will say so.\n\nSet your charging situation to *no home charging* on any [car page](/cars) to price your miles on rapid rates, and use the journey twin to see the cost of a specific trip's charging stops. Rates are provisional and refreshed periodically — see [methodology](/methodology).",
+    category: "charging",
+    funnel: "tariff",
+  },
+  {
+    slug: "whats-the-cheapest-way-to-charge-an-ev-overnight",
+    question: "What's the cheapest way to charge an EV overnight?",
+    short_answer:
+      "A dedicated off-peak EV tariff with a home charger is by far the cheapest — it's what makes EVs cheap to run.",
+    body_md:
+      "The cheapest miles come from a **home charger on an off-peak EV tariff**, which gives you several hours of very low-rate electricity overnight — timed to charge the car while you sleep.\n\nThe savings are large enough that, for higher-mileage drivers, a home charger and the right tariff can pay back quickly versus standard-rate or public charging. This is the single biggest lever on EV running cost — bigger than which car you buy.\n\nEvery [car page](/cars) lets you compare *home off-peak*, *public AC* and *public rapid* so you can see the difference for your mileage. If you're weighing up a home charger, our installer enquiry can help. How each rate feeds the cost model is on the [methodology page](/methodology).",
+    category: "cost",
+    funnel: "tariff",
+  },
+  {
+    slug: "will-cold-weather-stop-my-ev-charging",
+    question: "Will cold weather stop my EV charging?",
+    short_answer:
+      "No, but a cold battery charges more slowly on rapids until it warms up — preconditioning helps.",
+    body_md:
+      "Cold weather won't stop your EV charging, but it can slow **rapid** charging. A cold battery limits how fast it will accept DC power, so a winter rapid stop can take longer than the same stop in summer until the pack warms.\n\nMany cars **precondition** the battery on the way to a planned rapid charger, warming it so it charges at full speed. Home AC charging is barely affected by the cold — it's slow enough that battery temperature isn't the limit.\n\nOur journey twin lets you pick the month so cold-weather energy use is reflected in the estimate. It models the energy and range effects of cold; per-car cold charging curves are a planned refinement noted on the [methodology page](/methodology).",
+    category: "winter",
+    funnel: "none",
+  },
+  {
+    slug: "will-an-ev-cover-my-commute-and-school-run",
+    question: "Will an EV cover my commute and the school run?",
+    short_answer:
+      "Almost certainly — everyday mixed-distance driving is exactly where EVs are most comfortable, even in winter.",
+    body_md:
+      "Short, repeated journeys are an EV's easiest job. A commute plus a school run is usually a small fraction of even a degraded car's real range, so you'd typically charge every few days, not daily.\n\nThe thing to check isn't whether it *can* do the miles — it's your **charging** situation and your **winter** margin. A driveway makes the daily cost trivial; relying on rapids changes the sums.\n\nOn any [car page](/cars), set your annual mileage and see the mild and winter range against what you actually drive. If you want a description of your week turned into numbers, the advisor (coming soon) will do exactly that using this same model. See [methodology](/methodology).",
+    category: "practical",
+    funnel: "none",
+  },
+  {
+    slug: "is-it-worth-preheating-your-ev-in-winter",
+    question: "Is it worth preheating your EV in winter?",
+    short_answer:
+      "Yes — warming the cabin while still plugged in spends grid energy instead of range, and it's most valuable on short cold trips.",
+    body_md:
+      "**Preconditioning** — warming the cabin (and often the battery) while the car is still on charge — means the heavy initial heating load comes from the grid rather than from your battery. On a short winter trip, where heating is a big share of the energy, that noticeably protects range.\n\nOur model halves the cabin-heating draw for the first part of a preheated journey, which is why the journey twin has a *preheated* option. On a long motorway run the benefit is proportionally smaller, because heating is a smaller share of the total.\n\nTry the journey twin on any [car page](/cars) with a cold month, toggling preheat on and off to see the difference. The preheat assumption is documented on the [methodology page](/methodology).",
+    category: "winter",
+    funnel: "none",
+  },
+  {
+    slug: "how-much-does-it-cost-to-run-an-ev-per-month",
+    question: "How much does it cost to run an electric car per month?",
+    short_answer:
+      "For most home-charging drivers it's energy plus £16/month of VED — often far less than fuelling a petrol car.",
+    body_md:
+      "Monthly running cost is essentially your **energy** (miles ÷ efficiency × your unit rate) plus **road tax** (VED, currently £195 a year for an EV, about £16 a month), and from 2028 a per-mile charge on top.\n\nBecause energy is the big variable, the monthly figure swings enormously with your tariff — cheap on home off-peak, much more on public rapids. That's why we don't print one number: it would mislead most readers.\n\nEnter your mileage and charging situation on any [car page](/cars) and the model gives your monthly cost now and from 2028, next to a petrol comparator, with an honest verdict. Every part of that sum is explained on the [methodology page](/methodology).",
+    category: "cost",
+    funnel: "tariff",
+  },
+  {
+    slug: "do-you-need-a-home-charger-installed",
+    question: "Do you need a home charger installed for an EV?",
+    short_answer:
+      "You don't strictly need one, but a home charger plus an off-peak tariff is what makes an EV genuinely cheap to run.",
+    body_md:
+      "You can technically charge from a normal socket, but it's slow and not intended for daily use. A proper **home charger** (typically 7 kW) charges most cars fully overnight and unlocks the cheap **off-peak tariffs** that make EVs so cheap per mile.\n\nWithout off-street parking, installation may not be straightforward — which is exactly the situation where public charging costs change the running-cost picture. It's worth checking your options before you buy.\n\nSee how much the charging choice matters by switching between *driveway*, *on-street* and *no home charging* on any [car page](/cars). If you'd like to find out whether your home can get a charger, use the installer enquiry. Costs feed straight into the [methodology](/methodology) model.",
+    category: "charging",
+    funnel: "installer",
+  },
+  {
+    slug: "how-accurate-is-wltp-range",
+    question: "How accurate is the WLTP range figure?",
+    short_answer:
+      "WLTP is a standardised lab cycle, not a promise — real range is usually lower, especially on the motorway and in winter.",
+    body_md:
+      "WLTP is a **laboratory test cycle**. It's useful for comparing cars on a level playing field, but it's run at gentle average speeds and mild temperatures, so it flatters real-world range — most at motorway speed and in the cold.\n\nRather than discount WLTP by a flat percentage, we don't use it to compute range at all. Our model works from each car's **physics** — drag, mass, efficiency, heater type, battery health — to estimate range at real speeds and temperatures.\n\nThat's why the [car pages](/cars) show separate mild, winter and motorway numbers instead of one badge figure. WLTP is shown only for reference. The full method is on the [methodology page](/methodology).",
+    category: "practical",
+    funnel: "none",
+  },
+  {
+    slug: "should-i-buy-an-ev-if-i-can-only-charge-in-public",
+    question: "Should I buy an EV if I can only charge in public?",
+    short_answer:
+      "Maybe not on cost alone — without home charging the running-cost advantage shrinks, and we'll tell you honestly when it doesn't add up.",
+    body_md:
+      "This is the case where we're most likely to say **an EV might not save you money**. The big EV savings come from cheap home charging; lean entirely on public rapids and your per-mile energy cost can approach petrol, before the convenience trade-offs.\n\nThat doesn't automatically mean \"don't\" — you might value the drive, the quiet, or local air quality. But you should go in with honest numbers, not a brochure figure.\n\nSet *no home charging* on any [car page](/cars) to see the real monthly cost against petrol, verdict included. If the sums don't work, the site will say so — that's the whole point of it. Method and sources: [methodology](/methodology).",
+    category: "cost",
+    funnel: "none",
   },
 ];

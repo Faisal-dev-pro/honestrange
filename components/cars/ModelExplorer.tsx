@@ -14,6 +14,7 @@ import { PersonalisePanel } from "./PersonalisePanel";
 import { RangeCards } from "./RangeCards";
 import { RangeTempCurve } from "./RangeTempCurve";
 import { CostBlock } from "./CostBlock";
+import { JourneyTwin } from "./JourneyTwin";
 
 // Owns the personalise state and re-derives every figure through the pure engine
 // (derive.ts) on each change. Rendered on the server too (Next SSRs client
@@ -68,6 +69,9 @@ export function ModelExplorer({
           />
         </div>
       </section>
+
+      {/* Journey twin — collapsed by default, uses the personalised SoH */}
+      <JourneyTwin vehicle={vehicle} soh={model.soh} tariffs={tariffs} />
     </div>
   );
 }

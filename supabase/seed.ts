@@ -14,6 +14,7 @@ import { createClient } from "@supabase/supabase-js";
 import { config } from "dotenv";
 import {
   DEGRADATION_PROFILES,
+  QUESTIONS,
   TARIFFS,
   VEHICLES,
 } from "./seed-data";
@@ -60,6 +61,15 @@ async function seed() {
       .upsert(VEHICLES, { onConflict: "slug" });
     if (error) throw error;
     console.log(`  ✓ ${VEHICLES.length} vehicles`);
+  }
+
+  console.log("Seeding questions (F5)…");
+  {
+    const { error } = await supabase
+      .from("questions")
+      .upsert(QUESTIONS, { onConflict: "slug" });
+    if (error) throw error;
+    console.log(`  ✓ ${QUESTIONS.length} questions`);
   }
 
   console.log("Seed complete.");

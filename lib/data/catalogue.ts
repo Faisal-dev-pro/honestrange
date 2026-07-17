@@ -9,9 +9,11 @@
 import { createClient } from "@supabase/supabase-js";
 import {
   DEGRADATION_PROFILES,
+  QUESTIONS,
   TARIFFS,
   VEHICLES,
   type DegradationProfileSeed,
+  type QuestionSeed,
   type TariffSeed,
   type VehicleSeed,
 } from "@/supabase/seed-data";
@@ -19,6 +21,7 @@ import {
 export type VehicleRow = VehicleSeed;
 export type TariffRow = TariffSeed;
 export type DegradationRow = DegradationProfileSeed;
+export type QuestionRow = QuestionSeed;
 
 const VEHICLE_COLUMNS =
   "slug, make, model, variant, year_from, year_to, battery_gross_kwh, " +
@@ -72,4 +75,24 @@ export async function getDegradationProfiles(): Promise<DegradationRow[]> {
     .select("*");
   if (error) throw error;
   return (data as DegradationRow[]) ?? [];
+}
+
+export async function getQuestions(): Promise<QuestionRow[]> {
+  const supabase = browserlessClient();
+  if (!supabase) return QUESTIONS;
+  const { data, error } = await supabase.from("questions").select("*").order("slug");
+  if (error) throw error;
+  return (data as QuestionRow[]) ?? [];
+}
+
+export async function getQuestion(slug: string): Promise<QuestionRow | null> {
+  const supabase = browserlessClient();
+  if (!supabase) return QUESTIONS.find((q) => q.slug === slug) ?? null;
+  const { data, error } = await supabase
+    .from("questions")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) throw error;
+  return (data as QuestionRow | null) ?? null;
 }
