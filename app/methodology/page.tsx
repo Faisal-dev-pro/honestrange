@@ -74,6 +74,10 @@ export default function MethodologyPage() {
           say &quot;not yet validated&quot; than imply a precision we haven&apos;t
           earned.
         </p>
+        <p className="mt-3 text-gray-700">
+          The model author&apos;s ORCID profile will be linked here for
+          independent verification once the validation dataset is in place.
+        </p>
       </section>
 
       {/* Equations */}
@@ -257,17 +261,21 @@ export default function MethodologyPage() {
           Who stands behind the model
         </h2>
         <p className="mt-2 text-gray-700">
-          HonestRange&apos;s physics model is intended to be authored and
-          validated by a BEV powertrain researcher against laboratory reference
-          data. This section will carry that person&apos;s name and credentials
-          once confirmed.
+          HonestRange&apos;s physics model is authored by a BEV powertrain
+          researcher at the University of East London (School of Architecture,
+          Computing and Engineering), whose work centres on Simulink/Simscape
+          vehicle energy simulation validated against ANL dynamometer test data.
+          Full fixture-level validation against that reference dataset is in
+          progress.
         </p>
+        {/* ORCID link + author name to be added here once the validation
+            dataset is in place. The validation-status section refers to this as
+            a future addition ("will be linked here … once the validation dataset
+            is in place"), so nothing dangles until then (SPEC §11). */}
         <p className="mt-3 text-gray-700">
-          Until then we make <strong>no claim</strong> about authorship
-          credentials or peer review, and describe the methodology as{" "}
-          <em>published in full</em> rather than peer-reviewed. That is the whole
-          point of this page: you can see exactly how every number is produced
-          and judge it for yourself.
+          The methodology here is <em>published in full</em> rather than
+          peer-reviewed — you can see exactly how every number is produced and
+          judge it for yourself.
         </p>
       </section>
 
