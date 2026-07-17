@@ -8,8 +8,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { ToolResults, UserProfile } from "./types";
 
 // SPEC §2/§7: Haiku 4.5 for extraction/routing, Sonnet for user-facing answers.
-const EXTRACT_MODEL = "claude-haiku-4-5";
-const NARRATE_MODEL = "claude-sonnet-5";
+const EXTRACT_MODEL = "claude-haiku-4-5-20251001";
+const NARRATE_MODEL = "claude-sonnet-4-6";
 
 let cached: Anthropic | null | undefined;
 /** Returns a client, or null when ANTHROPIC_API_KEY is unset (→ template mode). */
