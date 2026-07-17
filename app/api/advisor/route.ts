@@ -7,6 +7,7 @@
 
 import { NextResponse } from "next/server";
 import { extractProfile, hasLLM } from "@/lib/advisor/anthropic";
+import { describeError } from "@/lib/advisor/errors";
 import { keywordExtract, patchProfile } from "@/lib/advisor/profile";
 import { orchestrate } from "@/lib/advisor/orchestrate";
 import {
@@ -116,7 +117,12 @@ export async function POST(req: Request) {
       freeLimit: FREE_LIMIT,
     });
   } catch (err) {
-    console.error("advisor error:", err);
+    // Covers extractProfile() (Haiku) as well as orchestrate() — the former runs
+    // before orchestrate, so its failures never reach that catch.
+    console.error(
+      "[advisor] request failed:",
+      JSON.stringify(describeError(err), null, 2),
+    );
     return json(
       { ok: false, message: "Something went wrong working that out. Please try again." },
       500,
