@@ -73,9 +73,9 @@ export const VEHICLES: VehicleSeed[] = [
     thermal_mgmt: "air",
     heater_type: "ptc",
     mass_kg: 1756,
-    drag_cd: 0.28,
+    drag_cd: 0.313, // EPA coastdown-derived (CdA=0.710 m²)
     frontal_area_m2: 2.27,
-    rolling_crr: 0.009,
+    rolling_crr: 0.00714, // EPA coastdown-derived (A=135.0 N, m_test=1928 kg)
     drivetrain_eff: 0.9,
     regen_eff: 0.65,
     onboard_ac_kw: 6.6,

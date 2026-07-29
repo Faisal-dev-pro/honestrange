@@ -9,15 +9,25 @@ import {
 } from "@/lib/data/catalogue";
 import { matchProfile, toTariffRates, toVehicleParams } from "@/lib/data/adapters";
 import { defaultInput, derive } from "@/lib/cars/derive";
-import { gbp2, miles } from "@/lib/format";
+import { HeroStage } from "@/components/home/HeroStage";
+import { Reveal, FadeUp } from "@/components/home/Reveal";
+import { ModelGrid, type FeaturedCar } from "@/components/home/ModelGrid";
+import { AdvisorTeaser } from "@/components/home/AdvisorTeaser";
+import { PageTransition } from "@/components/home/PageTransition";
 
 // Home (SPEC §6): value prop, featured models, everyday answers, journey-twin
-// teaser, credibility strip, advisor entry, footer.
+// teaser, credibility strip, advisor entry, footer. Dark premium surface per
+// design-system/MASTER.md.
 //
 // Every figure on this page is computed by the physics engine (CLAUDE.md rule 1)
-// — the featured cards call the same derive() the model pages use. Claims in the
-// credibility strip are limited to what is literally true today (SPEC §11):
-// "physics-based" and "published in full", never "validated" or "peer-reviewed".
+// — the featured cards call the same derive() the model pages use, and the hero
+// panels import their constants straight from lib/physics/constants.ts rather
+// than transcribing them.
+//
+// Claims are limited to what is literally true today (SPEC §11): "computed",
+// "physics-based", "published in full". Never "validated", never "peer-reviewed",
+// and no validation-error figure — the Simulink reference data does not exist yet
+// (CLAUDE.md rule 1, open item).
 
 export const revalidate = 604800; // weekly, matching the model pages
 
@@ -26,16 +36,6 @@ export const metadata: Metadata = {
   description:
     "The only UK site that turns physics-based range into what it costs you. Degradation-adjusted range and personalised running cost for used electric cars.",
 };
-
-interface FeaturedCar {
-  slug: string;
-  make: string;
-  model: string;
-  variant: string;
-  year_from: number;
-  winter_range_mi: number;
-  monthly_cost_gbp: number;
-}
 
 /** Engine-computed headline figures for the featured strip. */
 async function featuredCars(): Promise<FeaturedCar[]> {
@@ -95,223 +95,199 @@ const ADVISOR_CHIPS = [
 
 export default async function Home() {
   const [cars, questions] = await Promise.all([featuredCars(), getQuestions()]);
-  const featuredQuestions = pickFeaturedQuestions(questions, 6);
+  const featuredQuestions = pickFeaturedQuestions(questions, 4);
 
   return (
-    <>
-      <main>
-        {/* 1. Hero */}
-        <section className="mx-auto max-w-3xl px-5 pb-14 pt-20 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            HonestRange
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-gray-900 sm:text-5xl">
-            The only UK site that turns physics-based range into what it costs
-            you.
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600">
-            Every number is computed by a physics model, not copied from a
-            brochure. We&apos;ll say an EV isn&apos;t right for you when the
-            numbers say so.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/cars"
-              className="rounded-md bg-primary px-6 py-3 font-medium text-white"
-            >
-              Browse models
-            </Link>
-            <Link
-              href="/ask"
-              className="rounded-md border border-gray-300 px-6 py-3 font-medium text-gray-700 hover:bg-gray-50"
-            >
-              Ask the advisor
-            </Link>
-          </div>
-        </section>
+    <div className="bg-hr-void text-hr-text">
+      <PageTransition>
+        <main>
+        {/* 1. Hero configurator */}
+        <HeroStage />
 
         {/* 2. Featured models */}
-        <section className="mx-auto max-w-5xl px-5 py-12">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold text-gray-900">
-              Real numbers, real cars
-            </h2>
-            <Link href="/cars" className="text-sm text-primary underline">
+        <section className="mx-auto max-w-6xl px-5 py-20">
+          <FadeUp className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl font-bold text-hr-text">
+                Real numbers, real cars
+              </h2>
+              <p className="mt-2 max-w-2xl text-hr-dim">
+                Winter range and running cost at typical used age and mileage, on
+                home off-peak charging. Computed, not quoted.
+              </p>
+            </div>
+            <Link
+              href="/cars"
+              className="rounded-md text-sm font-medium text-hr-energy underline decoration-hr-energy/40 underline-offset-4 transition-colors hover:decoration-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
               All models
             </Link>
-          </div>
-          <p className="mt-2 text-gray-600">
-            Winter range and running cost at typical used age and mileage, on
-            home off-peak charging.
-          </p>
+          </FadeUp>
 
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {cars.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={`/cars/${c.slug}`}
-                  className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 hover:border-primary/40"
-                >
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    {c.year_from} {c.make}
-                  </p>
-                  <p className="font-display text-lg font-semibold text-gray-900">
-                    {c.model}
-                  </p>
-                  <p className="text-xs text-gray-500">{c.variant}</p>
-                  <dl className="mt-4 space-y-2">
-                    <div>
-                      <dt className="text-xs text-gray-500">Winter range</dt>
-                      <dd className="font-display text-xl font-bold text-gray-900">
-                        {miles(c.winter_range_mi)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-gray-500">Running cost</dt>
-                      <dd className="font-display text-xl font-bold text-primary">
-                        {gbp2(c.monthly_cost_gbp)}
-                        <span className="text-xs font-normal text-gray-500">
-                          /mo
-                        </span>
-                      </dd>
-                    </div>
-                  </dl>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ModelGrid cars={cars.slice(0, 6)} />
         </section>
 
-        {/* 3. Real life, real answers */}
-        <section className="bg-gray-50 py-14">
-          <div className="mx-auto max-w-5xl px-5">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-2xl font-bold text-gray-900">
-                Real life, real answers
-              </h2>
-              <Link href="/questions" className="text-sm text-primary underline">
-                All questions
-              </Link>
+        {/* 3. Advisor teaser */}
+        <section className="relative overflow-hidden border-y border-hr-border/60 bg-hr-surface/20 py-20">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-0 h-64 w-[720px] -translate-x-1/2 rounded-full opacity-60"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(20,224,160,0.16), rgba(20,224,160,0) 70%)",
+            }}
+          />
+          <FadeUp className="relative mx-auto max-w-2xl px-5">
+            <h2 className="text-center font-display text-3xl font-bold text-hr-text">
+              Describe your life, not your spec sheet
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-center text-hr-dim">
+              Tell the advisor how you actually drive. It explains the numbers the
+              physics model works out — it never invents them.
+            </p>
+            <div className="mt-8">
+              <AdvisorTeaser chips={ADVISOR_CHIPS} />
             </div>
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredQuestions.map((q) => (
-                <li key={q.slug}>
-                  <Link
-                    href={`/questions/${q.slug}`}
-                    className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 hover:border-primary/40"
-                  >
-                    <p className="font-medium text-gray-900">{q.question}</p>
-                    <p className="mt-2 text-sm text-gray-500">
-                      {q.short_answer}
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </FadeUp>
         </section>
 
-        {/* 4. Journey twin teaser */}
-        <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-          <h2 className="font-display text-2xl font-bold text-gray-900">
-            Will it actually do your journey?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-gray-600">
-            Put in a trip and a month, and the journey twin simulates your
-            arrival charge, any charging stops, and what the energy costs —
-            door to door.
-          </p>
-          <Link
-            href="/cars"
-            className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-medium text-white"
-          >
-            Try it on any model
-          </Link>
+        {/* 4. Real life, real answers */}
+        <section className="mx-auto max-w-6xl px-5 py-20">
+          <FadeUp className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className="font-display text-3xl font-bold text-hr-text">
+              Real life, real answers
+            </h2>
+            <Link
+              href="/questions"
+              className="rounded-md text-sm font-medium text-hr-energy underline decoration-hr-energy/40 underline-offset-4 transition-colors hover:decoration-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
+              All questions
+            </Link>
+          </FadeUp>
+
+          <Reveal className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredQuestions.map((q) => (
+              <Link
+                key={q.slug}
+                href={`/questions/${q.slug}`}
+                className="flex h-full flex-col rounded-2xl border border-hr-border/70 bg-hr-surface/50 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-hr-energy/50 hover:shadow-[0_0_50px_-12px_rgba(20,224,160,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+              >
+                <p className="font-medium leading-snug text-hr-text">
+                  {q.question}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-hr-dim">
+                  {q.short_answer}
+                </p>
+              </Link>
+            ))}
+          </Reveal>
         </section>
 
-        {/* 5. Credibility strip */}
-        <section className="border-y border-gray-200 bg-white py-6">
-          <ul className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 text-center text-sm text-gray-500">
+        {/* 5. Journey twin teaser */}
+        <section className="mx-auto max-w-3xl px-5 pb-20 text-center">
+          <FadeUp>
+            <h2 className="font-display text-3xl font-bold text-hr-text">
+              Will it actually do your journey?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-hr-dim">
+              Put in a trip and a month, and the journey twin simulates your
+              arrival charge, any charging stops, and what the energy costs — door
+              to door.
+            </p>
+            <Link
+              href="/cars"
+              className="mt-7 inline-block rounded-lg bg-hr-energy px-6 py-3 font-medium text-hr-void transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void active:scale-[0.98]"
+            >
+              Try it on any model
+            </Link>
+          </FadeUp>
+        </section>
+
+        {/* 6. Credibility strip — SPEC §11: only claims true on deploy day.
+             No "validated", no error figure: the reference data isn't in yet. */}
+        <section className="border-y border-hr-border/60 bg-hr-surface/20 py-8">
+          <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-3 px-5 text-center text-sm text-hr-dim">
             <li>Physics-based estimates</li>
-            <li aria-hidden>·</li>
+            <li aria-hidden className="text-hr-border">
+              ·
+            </li>
             <li>Degradation-adjusted</li>
-            <li aria-hidden>·</li>
+            <li aria-hidden className="text-hr-border">
+              ·
+            </li>
             <li>
-              <Link href="/methodology" className="text-primary underline">
+              <Link
+                href="/methodology"
+                className="rounded-md text-hr-energy underline decoration-hr-energy/40 underline-offset-4 transition-colors hover:decoration-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+              >
                 Methodology published in full
               </Link>
             </li>
-            <li aria-hidden>·</li>
+            <li aria-hidden className="text-hr-border">
+              ·
+            </li>
             <li>No manufacturer affiliations</li>
           </ul>
-        </section>
-
-        {/* 6. Advisor teaser */}
-        <section className="mx-auto max-w-2xl px-5 py-16">
-          <h2 className="text-center font-display text-2xl font-bold text-gray-900">
-            Describe your life, not your spec sheet
-          </h2>
-          <p className="mt-3 text-center text-gray-600">
-            Tell the advisor how you actually drive. It explains the numbers the
-            physics model works out for you.
-          </p>
-          <Link
-            href="/ask"
-            className="mt-6 flex items-center justify-between rounded-md border border-gray-300 bg-white px-4 py-3 text-gray-400 hover:border-primary/40"
-          >
-            <span>Describe your driving, budget, charging…</span>
-            <span className="ml-3 shrink-0 rounded-md bg-primary px-4 py-1.5 text-sm font-medium text-white">
-              Ask
-            </span>
-          </Link>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {ADVISOR_CHIPS.map((chip) => (
-              <Link
-                key={chip}
-                href="/ask"
-                className="rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50"
-              >
-                {chip}
-              </Link>
-            ))}
-          </div>
         </section>
       </main>
 
       {/* 7. Footer */}
-      <footer className="border-t border-gray-200 bg-gray-50 py-10">
-        <div className="mx-auto max-w-5xl px-5">
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link href="/cars" className="text-gray-700 hover:text-primary">
+      <footer className="bg-hr-void py-14">
+        <div className="mx-auto max-w-6xl px-5">
+          <nav className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
+            <Link
+              href="/cars"
+              className="rounded-md text-hr-dim transition-colors hover:text-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
               Models
             </Link>
-            <Link href="/questions" className="text-gray-700 hover:text-primary">
+            <Link
+              href="/questions"
+              className="rounded-md text-hr-dim transition-colors hover:text-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
               Real life, real answers
             </Link>
-            <Link href="/methodology" className="text-gray-700 hover:text-primary">
+            <Link
+              href="/ask"
+              className="rounded-md text-hr-dim transition-colors hover:text-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
+              Ask the advisor
+            </Link>
+            <Link
+              href="/methodology"
+              className="rounded-md text-hr-dim transition-colors hover:text-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+            >
               Methodology
             </Link>
             <Link
               href="/2028-mileage-tax"
-              className="text-gray-700 hover:text-primary"
+              className="rounded-md text-hr-dim transition-colors hover:text-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
             >
               2028 mileage tax
             </Link>
           </nav>
-          <p className="mt-6 text-sm text-gray-500">
-            Built by a BEV powertrain researcher.{" "}
-            <a
-              href="https://github.com/Faisal-dev-pro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary underline"
-            >
-              GitHub
-            </a>
-          </p>
-          <p className="mt-2 text-sm text-gray-400">© 2026 HonestRange</p>
+
+          <div className="mt-8 border-t border-hr-border/60 pt-8">
+            <p className="text-sm text-hr-dim">
+              Built by a BEV powertrain researcher.{" "}
+              <a
+                href="https://github.com/Faisal-dev-pro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md text-hr-energy underline decoration-hr-energy/40 underline-offset-4 transition-colors hover:decoration-hr-energy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hr-energy focus-visible:ring-offset-2 focus-visible:ring-offset-hr-void"
+              >
+                GitHub
+              </a>
+            </p>
+            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-hr-dim/70">
+              A personal project. Not affiliated with, or endorsed by, any
+              vehicle manufacturer.
+            </p>
+            <p className="mt-4 text-sm text-hr-dim/60">© 2026 HonestRange</p>
+          </div>
         </div>
       </footer>
-    </>
+      </PageTransition>
+    </div>
   );
 }
