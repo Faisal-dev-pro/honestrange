@@ -25,23 +25,41 @@ export const RAIN_ROLLING_MULTIPLIER = 1.1;
 
 // --- HVAC (cabin heating) model. SPEC §5.1. -------------------------------
 // PTC heating demand ≈ clamp((16 − T)·180 W, 0, 4000) plus a constant base aux.
-// These coefficients are SPEC-defined modelling assumptions, PROVISIONAL pending
-// author review against dyno HVAC-load measurements.
+// Originally SPEC-defined modelling assumptions; now checked against measured
+// ANL D3 climate-cell heater channels for three vehicles — see
+// fixtures/anl_d3/hvac_findings.md. In short: the ramp+cap are supported by the
+// Bolt EV's PTC coolant heater (measured 2635-3659 W at −0.3…−5.4 °C vs
+// modelled 2929-3858 W); on the Tesla Model 3 the term runs ~2× the measured
+// cabin heater but total energy still matches — i.e. it acts as an EFFECTIVE
+// cold-weather penalty absorbing unmodelled cold losses (battery conditioning,
+// cold tyres/drivetrain). Values retained; interpretation documented. No
+// hot-weather cooling term exists (known gap: ~1 kW measured A/C at 40 °C).
 
 /** Cabin heating set-point reference used by the demand ramp, °C. Source: SPEC §5.1. */
 export const HVAC_SETPOINT_C = 16;
 
-/** PTC heater watts per °C below the set-point. Source: SPEC §5.1. */
+/** PTC heater watts per °C below the set-point.
+ *  Source: SPEC §5.1; consistent with measured Bolt EV coolant-heater draw
+ *  (ANL D3) — see fixtures/anl_d3/hvac_findings.md, incl. the effective-term
+ *  caveat for efficient-cabin cars like the Model 3. */
 export const PTC_WATTS_PER_DEG = 180;
 
-/** PTC heater electrical ceiling, W. Source: SPEC §5.1. */
+/** PTC heater electrical ceiling, W.
+ *  Source: SPEC §5.1; consistent with the Leaf e+ PTC measured at 3844 W at
+ *  −13 °C and the Bolt at 3659 W at −5.4 °C (ANL D3). */
 export const PTC_MAX_W = 4000;
 
-/** Constant base auxiliary load (lights, pumps, electronics), W. Source: SPEC §5.1. */
+/** Constant base auxiliary load (lights, pumps, electronics), W.
+ *  Source: SPEC §5.1 modelling assumption; same order as ANL-measured aux
+ *  (Bolt 12V system ~300 W via Hioki; Tesla M3 AWD ~690 W incl. DCDC + idle
+ *  front motor). PROVISIONAL — a per-vehicle value would be better. */
 export const BASE_AUX_W = 320;
 
 /** Heat-pump heating draw as a fraction of PTC demand, for ambient > −5 °C.
- *  Source: SPEC §5.1 (heat pump ≈ 45% of PTC demand above −5 °C). */
+ *  Source: SPEC §5.1 (heat pump ≈ 45% of PTC demand above −5 °C). ANL D3 check:
+ *  the Leaf e+ hybrid heat-pump system measured 1612 W at 0.25 °C vs 1276 W
+ *  modelled (~21% under) — one vehicle, one temperature; annotated, not refit.
+ *  See fixtures/anl_d3/hvac_findings.md. */
 export const HEAT_PUMP_FRACTION = 0.45;
 
 /** Ambient below which a heat pump loses its advantage and approaches resistive

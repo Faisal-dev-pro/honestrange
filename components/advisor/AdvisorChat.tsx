@@ -25,9 +25,17 @@ function anonId(): string {
   return id;
 }
 
-export function AdvisorChat({ chips }: { chips: string[] }) {
+export function AdvisorChat({
+  chips,
+  initialInput = "",
+}: {
+  chips: string[];
+  /** Prefill handed over from the home teaser (?q=). Deliberately prefills rather
+   *  than auto-sends: a URL should never be able to spend a user's quota. */
+  initialInput?: string;
+}) {
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialInput);
   const [busy, setBusy] = useState(false);
   const [gated, setGated] = useState(false);
   const [email, setEmail] = useState("");

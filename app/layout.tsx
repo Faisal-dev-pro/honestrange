@@ -18,6 +18,15 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body className="font-body text-gray-900 antialiased">
+        {/* Fail-open for the framer-motion scroll reveals: with no JS the reveal
+            never runs, so force the fade-up targets visible (CLAUDE.md credibility —
+            content must never be stranded invisible). */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              "<style>.hr-fadeup{opacity:1!important;transform:none!important}</style>",
+          }}
+        />
         {children}
         <SiteScripts />
       </body>

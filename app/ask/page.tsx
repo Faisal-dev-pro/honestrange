@@ -8,10 +8,19 @@ export const metadata: Metadata = {
     "Describe your life and get an honest, physics-backed answer on which used EV fits, what it'll really cost, and whether it's worth it.",
 };
 
-export default async function AskPage() {
+export default async function AskPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   // Suggestion chips seeded from the questions table (SPEC §7.6).
   const questions = await getQuestions();
   const chips = questions.slice(0, 4).map((q) => q.question);
+
+  // Handed over from the home advisor teaser. Capped so a crafted link can't
+  // stuff the box; it only prefills, so nothing is sent until the user chooses.
+  const { q } = await searchParams;
+  const initialInput = (q ?? "").slice(0, 300);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-4 py-6">
@@ -23,7 +32,7 @@ export default async function AskPage() {
           Tell me about your life — I&apos;ll tell you the honest numbers.
         </h1>
       </header>
-      <AdvisorChat chips={chips} />
+      <AdvisorChat chips={chips} initialInput={initialInput} />
     </main>
   );
 }

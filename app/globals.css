@@ -2,6 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* --- Home stage motion (design-system/MASTER.md §Motion) -------------------
+   Transform/opacity/stroke-dashoffset only — none of these force layout.
+   Every one is disabled under prefers-reduced-motion at the bottom of this
+   block; the components also skip mounting the loops, so this is belt-and-braces
+   for anything that renders the classes server-side. */
+
+/* Energy travelling along a flow path */
+@keyframes hr-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.hr-flow {
+  animation: hr-flow 1.6s linear infinite;
+}
+
+/* Battery cells breathing */
+@keyframes hr-cell {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.hr-cell {
+  animation: hr-cell 2.4s ease-in-out infinite;
+}
+
+/* Heat rising from the cabin heater */
+@keyframes hr-heat {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.hr-heat {
+  animation: hr-heat 2.2s ease-out infinite;
+}
+
+/* Rotor */
+@keyframes hr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hr-spin {
+  animation: hr-spin 3.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-flow,
+  .hr-cell,
+  .hr-heat,
+  .hr-spin {
+    animation: none;
+  }
+}
+
 /* Minimal prose styling for authored markdown (question answers, methodology).
    Avoids pulling in the typography plugin for a handful of elements. */
 .prose-basic {
