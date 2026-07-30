@@ -1,0 +1,18 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- VW ID.3 - modern EV hatchback, smooth bubble shape, short overhangs, big wheels -->
+  <g opacity="0.95">
+    <path d="M55 118 C55 118 68 52 105 42 C128 36 162 32 200 30 C238 32 268 38 288 48 C308 58 322 74 332 92 L340 108 L344 115 L344 125 L334 125 C334 108 320 93 304 93 C288 93 274 108 274 125 L136 125 C136 108 122 93 106 93 C90 93 76 108 76 125 L50 125 L50 118 Z" fill="white"/>
+    <!-- ID.3 has a distinctive A-pillar pushed forward -->
+    <path d="M115 50 C138 42 168 37 205 36 C235 37 258 43 275 52 L268 82 L108 82 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="36" x2="196" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Big wheels, EV proportions -->
+    <circle cx="106" cy="125" r="23" fill="white"/>
+    <circle cx="106" cy="125" r="12" fill="currentColor" opacity="0.25"/>
+    <circle cx="304" cy="125" r="23" fill="white"/>
+    <circle cx="304" cy="125" r="12" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="338" cy="102" rx="5" ry="5" fill="white" opacity="0.5"/>
+    <rect x="58" y="100" width="4" height="8" rx="2" fill="white" opacity="0.5"/>
+    <!-- Light bar -->
+    <line x1="326" y1="96" x2="340" y2="100" stroke="white" stroke-width="1.5" opacity="0.3"/>
+  </g>
+</svg>

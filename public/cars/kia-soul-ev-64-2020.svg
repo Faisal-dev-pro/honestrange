@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Kia Soul EV - boxy tall hatchback, upright stance, wide body -->
+  <g opacity="0.95">
+    <path d="M55 118 C55 118 65 46 102 36 C125 30 162 26 200 24 C238 26 268 32 288 40 C308 50 322 66 330 86 L340 105 L345 112 L345 125 L335 125 C335 108 321 95 305 95 C289 95 275 108 275 125 L133 125 C133 108 119 95 103 95 C87 95 73 108 73 125 L50 125 L50 118 Z" fill="white"/>
+    <!-- Soul has a very upright, boxy window shape -->
+    <path d="M112 44 C135 36 168 31 205 30 C238 31 262 36 280 44 L274 78 L106 78 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="30" x2="196" y2="78" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Boxy rear pillars -->
+    <line x1="115" y1="38" x2="108" y2="78" stroke="white" stroke-width="1" opacity="0.15"/>
+    <circle cx="103" cy="125" r="21" fill="white"/>
+    <circle cx="103" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <circle cx="305" cy="125" r="21" fill="white"/>
+    <circle cx="305" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="340" cy="98" rx="4" ry="5" fill="white" opacity="0.5"/>
+    <rect x="58" y="96" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

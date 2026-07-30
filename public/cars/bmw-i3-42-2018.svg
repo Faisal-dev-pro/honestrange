@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- BMW i3 - tall, narrow, coach doors, very short, angular unique design -->
+  <g opacity="0.95">
+    <path d="M75 118 C75 118 85 48 118 38 C138 32 165 28 200 27 C232 28 255 32 272 38 C292 46 304 62 312 82 L322 105 L326 112 L326 125 L318 125 C318 108 306 95 292 95 C278 95 266 108 266 125 L145 125 C145 108 133 95 119 95 C105 95 93 108 93 125 L70 125 L70 118 Z" fill="white"/>
+    <!-- i3 has distinctive tall, narrow windows -->
+    <path d="M128 45 C148 38 172 34 205 33 C232 34 252 38 268 44 L262 78 L122 78 Z" fill="white" opacity="0.3"/>
+    <!-- Coach door split line -->
+    <line x1="198" y1="33" x2="195" y2="78" stroke="white" stroke-width="2" opacity="0.25"/>
+    <!-- Skinny tall profile -->
+    <circle cx="119" cy="125" r="20" fill="white"/>
+    <circle cx="119" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="292" cy="125" r="20" fill="white"/>
+    <circle cx="292" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="320" cy="98" rx="4" ry="5" fill="white" opacity="0.5"/>
+    <rect x="78" y="96" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+    <!-- Black band (i3 signature) -->
+    <line x1="92" y1="108" x2="318" y2="108" stroke="white" stroke-width="1" opacity="0.1"/>
+  </g>
+</svg>

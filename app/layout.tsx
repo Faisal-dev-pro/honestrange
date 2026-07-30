@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { SiteScripts } from "@/components/monetisation/SiteScripts";
 import { SITE_URL } from "@/lib/config/monetisation";
@@ -16,10 +17,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={GeistSans.variable}>
       <body className="font-body text-gray-900 antialiased">
         {/* Fail-open for the framer-motion scroll reveals: with no JS the reveal
-            never runs, so force the fade-up targets visible (CLAUDE.md credibility —
+            never runs, so force the fade-up targets visible (CLAUDE.md credibility -
             content must never be stranded invisible). */}
         <noscript
           dangerouslySetInnerHTML={{

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Kia e-Niro - compact SUV/crossover, higher ride, squarish profile -->
+  <g opacity="0.95">
+    <path d="M42 118 C42 118 55 50 95 40 C118 34 158 30 200 28 C242 30 275 36 298 46 C318 56 332 72 340 90 L350 108 L355 115 L355 125 L342 125 C342 108 328 95 312 95 C296 95 282 108 282 125 L128 125 C128 108 114 95 98 95 C82 95 68 108 68 125 L38 125 L38 118 Z" fill="white"/>
+    <path d="M108 48 C130 40 165 35 205 34 C240 35 268 42 288 50 L280 80 L100 80 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="34" x2="196" y2="80" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Roof rails -->
+    <line x1="120" y1="40" x2="270" y2="40" stroke="white" stroke-width="2" opacity="0.15"/>
+    <circle cx="98" cy="125" r="22" fill="white"/>
+    <circle cx="98" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <circle cx="312" cy="125" r="22" fill="white"/>
+    <circle cx="312" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="345" cy="100" rx="6" ry="5" fill="white" opacity="0.5"/>
+    <rect x="45" y="96" width="5" height="10" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

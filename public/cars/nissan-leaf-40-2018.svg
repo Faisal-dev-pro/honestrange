@@ -1,0 +1,21 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Nissan Leaf - compact hatchback, rounded roofline, short rear -->
+  <g opacity="0.95">
+    <!-- Body -->
+    <path d="M50 120 C50 120 65 58 100 48 C120 42 160 38 200 36 C240 38 270 42 290 52 C310 62 325 78 335 95 L345 110 L350 115 L350 125 L340 125 C340 108 326 95 310 95 C294 95 280 108 280 125 L130 125 C130 108 116 95 100 95 C84 95 70 108 70 125 L45 125 L45 120 Z" fill="white"/>
+    <!-- Windows -->
+    <path d="M115 55 C135 48 170 43 210 42 C245 43 265 48 280 55 L272 85 L108 85 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="42" x2="195" y2="85" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Wheels -->
+    <circle cx="100" cy="125" r="20" fill="white"/>
+    <circle cx="100" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="310" cy="125" r="20" fill="white"/>
+    <circle cx="310" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <!-- Headlight -->
+    <ellipse cx="340" cy="105" rx="6" ry="4" fill="white" opacity="0.5"/>
+    <!-- Taillight -->
+    <rect x="50" y="100" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+    <!-- Charging port hint -->
+    <rect x="155" y="60" width="8" height="3" rx="1" fill="white" opacity="0.15"/>
+  </g>
+</svg>

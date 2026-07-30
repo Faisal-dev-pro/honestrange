@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hyundai Kona Electric - small crossover, swooping coupe-SUV roofline -->
+  <g opacity="0.95">
+    <path d="M48 118 C48 118 62 52 100 42 C122 36 160 32 200 30 C238 32 270 38 292 48 C314 58 328 74 338 92 L348 108 L352 115 L352 125 L340 125 C340 108 326 95 310 95 C294 95 280 108 280 125 L130 125 C130 108 116 95 100 95 C84 95 70 108 70 125 L44 125 L44 118 Z" fill="white"/>
+    <!-- Kona has a distinctive sloping rear window -->
+    <path d="M112 50 C132 42 168 37 205 36 C238 37 262 43 280 52 L272 82 L105 82 Z" fill="white" opacity="0.3"/>
+    <line x1="202" y1="36" x2="198" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <line x1="122" y1="42" x2="268" y2="42" stroke="white" stroke-width="2" opacity="0.12"/>
+    <circle cx="100" cy="125" r="21" fill="white"/>
+    <circle cx="100" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <circle cx="310" cy="125" r="21" fill="white"/>
+    <circle cx="310" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="344" cy="102" rx="5" ry="5" fill="white" opacity="0.5"/>
+    <rect x="50" y="98" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

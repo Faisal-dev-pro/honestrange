@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tesla Model 3 - sleek sedan, low drag, fastback roofline, flush handles -->
+  <g opacity="0.95">
+    <path d="M35 120 C35 120 48 58 85 45 C108 38 152 33 200 31 C248 33 282 38 305 48 C325 58 340 74 348 92 L355 108 L358 115 L358 125 L346 125 C346 108 332 95 316 95 C300 95 286 108 286 125 L122 125 C122 108 108 95 92 95 C76 95 62 108 62 125 L30 125 L30 120 Z" fill="white"/>
+    <!-- Model 3 has a very smooth glass roof flowing into trunk -->
+    <path d="M100 52 C125 44 162 38 208 36 C248 38 275 44 295 52 L288 82 L93 82 Z" fill="white" opacity="0.3"/>
+    <line x1="208" y1="36" x2="204" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Flush door handles -->
+    <line x1="155" y1="72" x2="170" y2="72" stroke="white" stroke-width="1" opacity="0.15"/>
+    <line x1="220" y1="72" x2="235" y2="72" stroke="white" stroke-width="1" opacity="0.15"/>
+    <circle cx="92" cy="125" r="21" fill="white"/>
+    <circle cx="92" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <circle cx="316" cy="125" r="21" fill="white"/>
+    <circle cx="316" cy="125" r="10.5" fill="currentColor" opacity="0.25"/>
+    <!-- Headlight bar -->
+    <path d="M348 95 L355 100" stroke="white" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+    <rect x="38" y="100" width="3" height="8" rx="1.5" fill="white" opacity="0.5"/>
+  </g>
+</svg>

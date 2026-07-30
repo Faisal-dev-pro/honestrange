@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MG5 EV - estate/wagon, long flat roof, extended rear -->
+  <g opacity="0.95">
+    <path d="M35 120 C35 120 50 55 88 45 C110 39 155 35 200 33 C248 35 285 38 310 42 C330 46 345 56 352 72 L358 95 L362 110 L362 120 L362 125 L348 125 C348 108 334 95 318 95 C302 95 288 108 288 125 L120 125 C120 108 106 95 90 95 C74 95 60 108 60 125 L30 125 L30 120 Z" fill="white"/>
+    <!-- Estate has longer, flatter windows -->
+    <path d="M100 52 C125 45 165 40 210 38 C255 40 290 44 310 48 L305 80 L94 80 Z" fill="white" opacity="0.3"/>
+    <line x1="205" y1="38" x2="200" y2="80" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- Roof rails typical of estate -->
+    <line x1="110" y1="42" x2="305" y2="42" stroke="white" stroke-width="2.5" opacity="0.15"/>
+    <circle cx="90" cy="125" r="20" fill="white"/>
+    <circle cx="90" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="318" cy="125" r="20" fill="white"/>
+    <circle cx="318" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="356" cy="100" rx="5" ry="5" fill="white" opacity="0.5"/>
+    <rect x="38" y="98" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

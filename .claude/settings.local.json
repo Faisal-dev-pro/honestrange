@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill -9)",
+      "Bash(npx tsx *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(python3 ~/.claude/skills/ui-ux-pro-max/scripts/search.py \"EV automotive physics tool dark premium luxury car configurator aurora glow teal-green energy\" --design-system --motion 8 --variance 6 -p \"HonestRange\")",
+      "Bash(npm install *)",
+      "Read(//Users/fsk/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(python3 scripts/search.py \"scroll reveal stagger hover magnetic\" --domain gsap -n 6)",
+      "Bash(npm uninstall *)"
+    ]
+  }
+}

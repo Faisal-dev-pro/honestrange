@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- VW e-Golf - classic Golf hatchback shape, clean lines, upright rear -->
+  <g opacity="0.95">
+    <path d="M55 120 C55 120 65 55 102 45 C125 38 162 34 200 32 C238 34 268 40 288 50 C306 60 320 76 328 94 L338 110 L342 118 L342 125 L332 125 C332 108 318 95 302 95 C286 95 272 108 272 125 L136 125 C136 108 122 95 106 95 C90 95 76 108 76 125 L50 125 L50 120 Z" fill="white"/>
+    <!-- Classic Golf window line -->
+    <path d="M112 52 C135 44 168 39 205 38 C238 39 262 44 280 52 L273 82 L106 82 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="38" x2="196" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <!-- C-pillar kink (Golf signature) -->
+    <line x1="118" y1="50" x2="112" y2="82" stroke="white" stroke-width="1" opacity="0.15"/>
+    <circle cx="106" cy="125" r="20" fill="white"/>
+    <circle cx="106" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="302" cy="125" r="20" fill="white"/>
+    <circle cx="302" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="335" cy="102" rx="5" ry="4" fill="white" opacity="0.5"/>
+    <rect x="58" y="100" width="4" height="8" rx="2" fill="white" opacity="0.5"/>
+    <!-- Blue e-Golf accent -->
+    <line x1="325" y1="95" x2="340" y2="100" stroke="white" stroke-width="1" opacity="0.2"/>
+  </g>
+</svg>

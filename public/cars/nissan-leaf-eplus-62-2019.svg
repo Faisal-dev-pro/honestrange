@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Nissan Leaf e+ - same shape as Leaf 40, slightly longer proportioned -->
+  <g opacity="0.95">
+    <path d="M45 120 C45 120 60 56 98 46 C118 40 158 36 200 34 C242 36 275 42 295 52 C315 62 330 78 340 95 L350 110 L355 115 L355 125 L345 125 C345 108 331 95 315 95 C299 95 285 108 285 125 L125 125 C125 108 111 95 95 95 C79 95 65 108 65 125 L40 125 L40 120 Z" fill="white"/>
+    <path d="M110 53 C132 46 168 41 210 40 C248 41 270 46 286 55 L278 85 L103 85 Z" fill="white" opacity="0.3"/>
+    <line x1="205" y1="40" x2="200" y2="85" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="95" cy="125" r="20" fill="white"/>
+    <circle cx="95" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="315" cy="125" r="20" fill="white"/>
+    <circle cx="315" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="345" cy="105" rx="6" ry="4" fill="white" opacity="0.5"/>
+    <rect x="45" y="100" width="4" height="10" rx="2" fill="white" opacity="0.5"/>
+    <!-- e+ badge -->
+    <rect x="155" y="58" width="10" height="3" rx="1" fill="white" opacity="0.15"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MG ZS EV - small SUV, boxy proportions, high ride -->
+  <g opacity="0.95">
+    <path d="M40 118 C40 118 52 48 92 38 C115 32 158 28 200 26 C242 28 278 34 300 44 C320 54 335 72 342 90 L352 108 L356 115 L356 125 L344 125 C344 108 330 95 314 95 C298 95 284 108 284 125 L126 125 C126 108 112 95 96 95 C80 95 66 108 66 125 L36 125 L36 118 Z" fill="white"/>
+    <path d="M105 46 C128 38 165 33 205 32 C242 33 270 40 290 48 L282 78 L98 78 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="32" x2="196" y2="78" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <line x1="118" y1="38" x2="275" y2="38" stroke="white" stroke-width="2" opacity="0.15"/>
+    <circle cx="96" cy="125" r="22" fill="white"/>
+    <circle cx="96" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <circle cx="314" cy="125" r="22" fill="white"/>
+    <circle cx="314" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="348" cy="100" rx="6" ry="5" fill="white" opacity="0.5"/>
+    <rect x="42" y="96" width="5" height="10" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

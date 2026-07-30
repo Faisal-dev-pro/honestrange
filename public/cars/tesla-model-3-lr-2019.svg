@@ -1,0 +1,18 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tesla Model 3 Long Range - same body, slightly wider stance hint -->
+  <g opacity="0.95">
+    <path d="M33 120 C33 120 46 56 84 44 C107 37 152 32 200 30 C248 32 283 37 306 47 C326 57 342 74 350 92 L357 108 L360 115 L360 125 L348 125 C348 108 334 95 318 95 C302 95 288 108 288 125 L120 125 C120 108 106 95 90 95 C74 95 60 108 60 125 L28 125 L28 120 Z" fill="white"/>
+    <path d="M98 51 C122 43 160 37 208 35 C250 37 278 43 298 52 L290 82 L90 82 Z" fill="white" opacity="0.3"/>
+    <line x1="208" y1="35" x2="204" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <line x1="152" y1="70" x2="168" y2="70" stroke="white" stroke-width="1" opacity="0.15"/>
+    <line x1="222" y1="70" x2="238" y2="70" stroke="white" stroke-width="1" opacity="0.15"/>
+    <circle cx="90" cy="125" r="22" fill="white"/>
+    <circle cx="90" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <circle cx="318" cy="125" r="22" fill="white"/>
+    <circle cx="318" cy="125" r="11" fill="currentColor" opacity="0.25"/>
+    <path d="M350 94 L357 99" stroke="white" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+    <rect x="36" y="100" width="3" height="8" rx="1.5" fill="white" opacity="0.5"/>
+    <!-- Dual motor badge hint -->
+    <rect x="45" y="112" width="12" height="2" rx="1" fill="white" opacity="0.12"/>
+  </g>
+</svg>

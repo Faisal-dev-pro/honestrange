@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Peugeot e-208 - sporty supermini, sharp creases, fang-style DRL -->
+  <g opacity="0.95">
+    <path d="M60 120 C60 120 72 58 108 46 C130 39 162 35 200 33 C236 35 264 42 282 52 C300 62 315 78 324 95 L334 110 L338 118 L338 125 L328 125 C328 108 314 95 298 95 C282 95 268 108 268 125 L140 125 C140 108 126 95 110 95 C94 95 80 108 80 125 L55 125 L55 120 Z" fill="white"/>
+    <!-- Sharp angular windows -->
+    <path d="M118 54 C140 46 170 40 205 38 C235 40 258 46 275 54 L268 82 L112 82 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="38" x2="196" y2="82" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="110" cy="125" r="20" fill="white"/>
+    <circle cx="110" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="298" cy="125" r="20" fill="white"/>
+    <circle cx="298" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <!-- Fang DRL -->
+    <path d="M330 98 L336 106" stroke="white" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+    <path d="M328 102 L334 108" stroke="white" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
+    <rect x="62" y="100" width="4" height="8" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

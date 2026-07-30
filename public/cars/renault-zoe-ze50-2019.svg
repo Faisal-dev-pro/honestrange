@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Renault Zoe - small supermini, bubbly rounded shape, short overhangs -->
+  <g opacity="0.95">
+    <path d="M65 120 C65 120 78 62 108 50 C128 43 160 38 200 36 C235 38 260 44 278 54 C296 64 308 78 318 95 L328 110 L332 118 L332 125 L322 125 C322 108 308 95 292 95 C276 95 262 108 262 125 L145 125 C145 108 131 95 115 95 C99 95 85 108 85 125 L60 125 L60 120 Z" fill="white"/>
+    <path d="M118 57 C138 50 165 44 200 42 C232 44 255 50 270 58 L263 85 L112 85 Z" fill="white" opacity="0.3"/>
+    <line x1="198" y1="42" x2="194" y2="85" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="115" cy="125" r="20" fill="white"/>
+    <circle cx="115" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="292" cy="125" r="20" fill="white"/>
+    <circle cx="292" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <ellipse cx="325" cy="108" rx="5" ry="4" fill="white" opacity="0.5"/>
+    <rect x="68" y="102" width="4" height="8" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>

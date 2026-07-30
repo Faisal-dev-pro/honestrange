@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vauxhall Corsa-e - shares platform with e-208, slightly softer lines -->
+  <g opacity="0.95">
+    <path d="M58 120 C58 120 70 58 106 47 C128 40 162 36 200 34 C236 36 264 42 282 52 C300 62 316 78 325 95 L335 110 L340 118 L340 125 L330 125 C330 108 316 95 300 95 C284 95 270 108 270 125 L138 125 C138 108 124 95 108 95 C92 95 78 108 78 125 L53 125 L53 120 Z" fill="white"/>
+    <path d="M116 55 C138 47 170 42 205 40 C236 42 260 47 278 55 L270 83 L110 83 Z" fill="white" opacity="0.3"/>
+    <line x1="200" y1="40" x2="196" y2="83" stroke="white" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="108" cy="125" r="20" fill="white"/>
+    <circle cx="108" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <circle cx="300" cy="125" r="20" fill="white"/>
+    <circle cx="300" cy="125" r="10" fill="currentColor" opacity="0.25"/>
+    <!-- Vizor-style headlight -->
+    <ellipse cx="332" cy="102" rx="5" ry="4" fill="white" opacity="0.5"/>
+    <rect x="60" y="100" width="4" height="8" rx="2" fill="white" opacity="0.5"/>
+  </g>
+</svg>
