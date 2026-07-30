@@ -71,7 +71,7 @@ export const VEHICLES: VehicleSeed[] = [
     battery_usable_kwh: 56,
     chemistry: "NMC",
     thermal_mgmt: "air",
-    heater_type: "ptc",
+    heater_type: "heat_pump", // confirmed by ANL D3 cabin-heater channel data
     mass_kg: 1756,
     drag_cd: 0.313, // EPA coastdown-derived (CdA=0.710 m²)
     frontal_area_m2: 2.27,

@@ -1,0 +1,40 @@
+# provenance: REAL — Argonne National Laboratory Downloadable Dynamometer Database
+#   (ANL D3), public domain, DOE-funded. Vehicle: 2020 Tesla Model 3 Long Range /
+#   All Wheel Drive, VIN 5YJ3E1EB5LF618578. Source file:
+#   "2020_Tesla_Model_3_TestSummary__20211112.xlsx", sheet TestSummary_D3.
+#   Extracted 2026-07-18. This is genuine dynamometer measurement, not a Simulink
+#   or engine self-export — see README.md in this folder for the extraction
+#   methodology and what was excluded.
+#
+# cycle: "SSS 65mph depletion" / "65mph Depletion" steady-state constant-speed
+#   runs (SAE J1634 multi-cycle test, MCT). Rows are individual test segments,
+#   not the 30/50/70mph x -5/10/20C grid in fixtures/simulink/ — this is a
+#   single-speed, real-ambient-temperature validation, not a replacement for
+#   that grid.
+#
+# payload_kg=136: SAE J1634 nominal dyno test weight (curb weight + ~300 lb for
+#   driver + instrumentation), not empty-vehicle. rain=false, preheated=false
+#   (all runs were steady-state cruise, cabin held at HVAC-AUTO-72°F setpoint by
+#   the vehicle's own climate control, not a HonestRange "preheat" scenario).
+#
+# ambient_c: measured Test Cell Temp [C], averaged over the segment. A number of
+#   long-duration segments in the source sheet have corrupted average-temperature
+#   values (e.g. several hundred or several thousand °C, physically impossible)
+#   and were EXCLUDED rather than corrected — see README.md. Two hot-ambient
+#   points (95F-with-solar-load tests) were also excluded because the engine has
+#   no solar-gain term and comparing them would not be apples-to-apples.
+#
+# measured_wh_per_mi / measured_mi_per_kwh: from the sheet's "HV Batt (500A)
+#   Energy Consumption [Wh/mi]" column (pack-level, not wall-to-wheel).
+#
+# vehicle: keyed to REFERENCE_VEHICLE_MODEL3_LR in
+#   lib/physics/__tests__/_reference.ts, which mirrors the catalogue's
+#   tesla-model-3-lr-2019 row exactly (supabase/seed-data.ts).
+speed_mph,ambient_c,rain,payload_kg,preheated,measured_wh_per_mi,measured_mi_per_kwh,source_test_id,source_segment,source_distance_mi
+65,-10.1040,false,136,false,308.8592,3.237721,62006020,final-deplete (cant hold 90pct of 65mph),17.6650
+65,-4.9143,false,136,false,287.8581,3.473934,62006010,middle-deplete,171.5568
+65,-1.5789,false,136,false,289.0651,3.459428,62006012,final-deplete (cant hold 65mph),11.9869
+65,0.3208,false,136,false,290.5247,3.442048,62006007,part1 cold-soak pretest,5.4507
+65,0.3792,false,136,false,281.8031,3.548577,62006007,part2 cold-soak pretest,5.4506
+65,26.4033,false,136,false,221.9297,4.505931,62006035,final-deplete (cant hold 90pct of 65mph),27.2474
+65,26.5804,false,136,false,223.5671,4.472931,62005019,final-deplete (cant hold 65mph),22.0068

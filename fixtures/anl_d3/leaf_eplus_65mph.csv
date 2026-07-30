@@ -1,0 +1,38 @@
+# provenance: REAL — Argonne National Laboratory D3 database (public domain).
+#   Vehicle: 2019 Nissan Leaf e+ (62 kWh), VIN 1N4BX1CP5KC318216, tested at
+#   Argonne AMTL 4WD under the NHTSA 2020 Vehicle Technology Assessment
+#   (PI: Forrest Jehlik). Source file:
+#   "2019_Nissan_Leaf_TestPlanInstru_MasterSummary_220118_D3.xlsx", sheet
+#   TestSummary. Extracted 2026-07-18. Genuine dynamometer measurement.
+#
+# cycle: "SSS 65mph depletion" constant-speed segments (SAE J1634 MCT).
+#
+# STATUS: coastdown-derived aero (Cd 0.313, A 2.27 m², Crr 0.00714),
+#   heater_type corrected to heat_pump (confirmed by ANL D3 data).
+#   Error 12.7-14.2%, avg 13.6% — dominated by the unmodelled B (linear)
+#   road-load term (B=3.18 N·s/m, ~2.7 kW at 65 mph). The previous "ptc"
+#   heater setting accidentally masked ~1.6 kW of the B-term gap at mild
+#   ambient; correcting to heat_pump is physically correct but exposes the
+#   full structural error.
+#
+# exclusions: test 62008002 (corrupted avg temp 158.5°C), 62008004 (no
+#   measured temp), 62008021/62008026 (95°F cell with 850 W/m² solar load —
+#   engine has no solar-gain term), 62008041 (0°F section but avg temp reads
+#   +9.0°C — untrustworthy sensor average, same failure mode as the excluded
+#   Tesla rows).
+#
+# note on 62008043: short (7.8 mi) final-deplete immediately after a long
+#   run; pack pre-warmed. Its Wh/mi at −13°C is better than the 0.25°C run,
+#   which is thermally plausible for a warmed air-cooled pack but makes it a
+#   weak steady-state sample. Included because it is real and clean-labelled;
+#   treated with the same tolerance as the rest.
+#
+# payload_kg=136: SAE J1634 nominal driver+instrumentation load.
+# ambient_c: measured segment-average Test Cell Temp.
+# measured_wh_per_mi: HV Batt (500A) WP1 pack-level energy consumption.
+# vehicle: keyed to REFERENCE_VEHICLE_LEAF_EPLUS in
+#   lib/physics/__tests__/_reference.ts (mirrors catalogue row exactly).
+speed_mph,ambient_c,rain,payload_kg,preheated,measured_wh_per_mi,measured_mi_per_kwh,source_test_id,source_segment,source_distance_mi
+65,26.3228,false,136,false,277.4960,3.603656,62007016,final-deplete 72F cell (Day 0),30.0617
+65,0.2509,false,136,false,322.5873,3.099936,62008030,middle-deplete 20F cell,97.2326
+65,-12.9604,false,136,false,286.9915,3.484424,62008043,final-deplete 0F cell (short segment - see README),7.8434

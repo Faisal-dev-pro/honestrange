@@ -1,0 +1,37 @@
+# provenance: REAL — Argonne National Laboratory D3 database (public domain).
+#   Vehicle: 2020 Chevrolet Bolt EV, VIN 1G1FY6S04L4122269, tested at Argonne
+#   AMTL 4WD under the NHTSA 2020 Vehicle Technology Assessment
+#   (PI: Forrest Jehlik). Source file:
+#   "2020_Chevrolet_Bolt_TestSummary_201005.xlsm", sheet "Report test summary".
+#   Extracted 2026-07-18. Genuine dynamometer measurement.
+#
+# cycle: "SSS 65mph depletion" constant-speed segments (SAE J1634 MCT).
+#
+# ⚠ VALIDATION-ONLY VEHICLE: the Bolt EV was never sold in the UK (the
+#   Ampera-e was LHD continental Europe only), so it has NO catalogue row and
+#   no model page. It is used purely as an additional independent check of the
+#   engine, keyed to REFERENCE_VEHICLE_BOLT_ANL in
+#   lib/physics/__tests__/_reference.ts, whose parameters are derived from
+#   the ANL coastdown (A=126.3 N, B=2.008 N·s/m, C=0.4336 N·s²/m², m=1705 kg
+#   — audit-tier D, Allca-Pekarovic 2024 verified via steady-state torque
+#   balance; see the author's BoltEV_Implementation.md audit trail):
+#     Crr = A/(m·g) = 0.00755,  CdA = 2C/ρ₀ = 0.7079 m² (Cd 0.2962 @ A=2.39 m²)
+#
+# known structural gap this fixture exposes: the ANL coastdown has a large
+#   linear term (B·v² ≈ 1.7 kW at 65 mph) that the engine's two-term
+#   aero+rolling road load cannot represent; cold final-deplete segments add
+#   unmodelled cold-battery losses. Engine error vs these points: ~4-13%.
+#
+# exclusions: 62009004/62009005 (Day 0, corrupted/absent avg temp),
+#   62009020 (corrupted avg temp −86.3°C), 62009042/62009048 (95°F cell with
+#   850 W/m² solar — engine has no solar-gain term), 62009060 (0°F section
+#   but avg temp reads +4.7°C — untrustworthy sensor average).
+#
+# payload_kg=136: SAE J1634 nominal driver+instrumentation load.
+# ambient_c: measured segment-average Test Cell Temp.
+# measured_wh_per_mi: HV Batt (500A) WP1 pack-level energy consumption.
+speed_mph,ambient_c,rain,payload_kg,preheated,measured_wh_per_mi,measured_mi_per_kwh,source_test_id,source_segment,source_distance_mi
+65,26.8986,false,136,false,261.5366,3.823557,62009022,final-deplete 72F cell,19.6493
+65,-0.2716,false,136,false,343.4228,2.911863,62009054,final-deplete 20F cell,19.6085
+65,-4.6333,false,136,false,339.3373,2.946920,62009052,middle-deplete 20F cell,97.5460
+65,-5.4341,false,136,false,369.6452,2.705297,62009062,final-deplete 0F cell,31.3896

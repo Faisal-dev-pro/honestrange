@@ -101,10 +101,12 @@ export default function MethodologyPage() {
             <em>Validated at this speed.</em>
           </li>
           <li>
-            <strong>Nissan Leaf e+</strong> — 3 points, average error 10.7%,
+            <strong>Nissan Leaf e+</strong> — 3 points, average error 13.6%,
             max 14.2%. Aero/rolling re-derived from EPA coastdown target
-            coefficients; residual error dominated by the unmodelled linear
-            road-load term (B=3.18&nbsp;N·s/m, ~2.7&nbsp;kW at 65&nbsp;mph).
+            coefficients; heater corrected to heat pump (confirmed by ANL
+            cabin-heater channel data). Residual error dominated by the
+            unmodelled linear road-load term (B=3.18&nbsp;N·s/m,
+            ~2.7&nbsp;kW at 65&nbsp;mph).
           </li>
           <li>
             <strong>Chevrolet Bolt EV</strong> — 4 points, error 4–13%.

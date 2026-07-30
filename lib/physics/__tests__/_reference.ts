@@ -61,12 +61,18 @@ export const REFERENCE_VEHICLE_MODEL3_LR: VehicleParams = {
 // Crr = A/(m·g) = 0.00714, CdA = 2C/ρ₀ = 0.710 m² → Cd 0.313 at A=2.27 m².
 // The B (linear) term (~2.7 kW at 65 mph) has no slot in the engine's two-term
 // road load — same structural gap documented for the Bolt.
+//
+// heater_type: the Leaf e+ has a heat pump (confirmed by ANL D3 cabin-heater
+// channel data — see fixtures/anl_d3/README.md). Previous versions used "ptc"
+// which accidentally compensated for the missing B road-load term at mild
+// ambient; correcting to "heat_pump" raises the avg error (the B-term gap is
+// no longer masked) but is the physically correct model.
 export const REFERENCE_VEHICLE_LEAF_EPLUS: VehicleParams = {
   slug: "nissan-leaf-eplus-62-2019",
   battery_usable_kwh: 56,
   chemistry: "NMC",
   thermal_mgmt: "air",
-  heater_type: "ptc",
+  heater_type: "heat_pump",
   mass_kg: 1756,
   drag_cd: 0.313,
   frontal_area_m2: 2.27,

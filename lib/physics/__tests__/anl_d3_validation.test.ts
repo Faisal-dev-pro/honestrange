@@ -16,8 +16,8 @@ import {
 // honest status of each vehicle:
 //
 //   Tesla Model 3 LR  — validated at this speed (1.0-6.2% error, avg 3.1%).
-//   Nissan Leaf e+    — DOCUMENTS A BIAS: engine over-predicts efficiency
-//                       6-13% with current catalogue params (aero flagged).
+//   Nissan Leaf e+    — 12.7-14.2% error, avg 13.6% (coastdown-derived aero,
+//                       heat-pump heater). Error from unmodelled B road-load term.
 //   Chevrolet Bolt EV — validation-only vehicle (never UK-sold), 4-13% error;
 //                       exposes the unmodelled linear road-load term.
 //
@@ -102,15 +102,18 @@ const CASES: VehicleCase[] = [
   {
     // Aero/rolling re-derived from EPA coastdown target coefficients
     // (A=135.0 N, B=3.18 N·s/m, C=0.435 N·s²/m², test mass 1928 kg).
+    // heater_type corrected to "heat_pump" (confirmed by ANL D3 data).
     // Residual error dominated by the unmodelled B (linear) road-load term
-    // (~2.7 kW at 65 mph) — same structural gap as the Bolt.
-    // Measured: 5.2–14.2%, avg 10.7%.
+    // (~2.7 kW at 65 mph) — same structural gap as the Bolt. The previous
+    // "ptc" setting accidentally masked ~1.6 kW of the B-term gap at mild
+    // ambient; correcting to heat_pump exposes the full structural error.
+    // Measured: 12.7–14.2%, avg 13.6%.
     name: "2019 Nissan Leaf e+ (coastdown-derived — see fixtures/anl_d3/README.md)",
     file: "leaf_eplus_65mph.csv",
     vehicle: REFERENCE_VEHICLE_LEAF_EPLUS,
     points: 3,
     maxPointPct: 16,
-    maxAvgPct: 12,
+    maxAvgPct: 15,
   },
   {
     // Validation-only vehicle (no catalogue row). Measured: 4.4-12.8%, avg 8.5%.
