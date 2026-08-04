@@ -10,6 +10,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 const NAV_LINKS = [
   { href: "/cars", label: "Models" },
   { href: "/questions", label: "Questions" },
+  { href: "/guides", label: "Guides" },
   { href: "/ask", label: "Advisor" },
   { href: "/methodology", label: "How it works" },
 ] as const;

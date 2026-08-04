@@ -277,7 +277,92 @@ export default async function Home() {
             </div>
           </section>
 
-          {/* 5. Journey twin */}
+          {/* 5. Guides */}
+          <section className="bg-white py-20">
+            <div className="mx-auto max-w-6xl px-5">
+              <FadeUp>
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <div>
+                    <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                      Guides &amp; data
+                    </h2>
+                    <p className="mt-2 max-w-xl text-gray-500">
+                      In-depth articles on EV ownership — range, cost, charging
+                      and more.
+                    </p>
+                  </div>
+                  <Link
+                    href="/guides"
+                    className="group flex items-center gap-1 text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                  >
+                    All guides
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5"
+                    >
+                      <path
+                        d="M6 4L10 8L6 12"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </FadeUp>
+
+              <Reveal className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <Link
+                  href="/guides/ev-range-explained"
+                  className="group flex flex-col rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-100 transition-all duration-200 hover:shadow-md hover:ring-gray-200"
+                >
+                  <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-sky-500 to-sky-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    Range
+                  </span>
+                  <p className="mt-3 font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">
+                    Real EV range explained
+                  </p>
+                  <p className="mt-1 text-sm text-gray-500">
+                    What actually determines how far you&apos;ll go on a charge.
+                  </p>
+                </Link>
+                <Link
+                  href="/guides/ev-vs-petrol-cost-uk"
+                  className="group flex flex-col rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-100 transition-all duration-200 hover:shadow-md hover:ring-gray-200"
+                >
+                  <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    Cost
+                  </span>
+                  <p className="mt-3 font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">
+                    EV vs petrol running cost
+                  </p>
+                  <p className="mt-1 text-sm text-gray-500">
+                    The honest comparison — it depends on where you charge.
+                  </p>
+                </Link>
+                <Link
+                  href="/data/real-vs-wltp-range-gap"
+                  className="group flex flex-col rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-100 transition-all duration-200 hover:shadow-md hover:ring-gray-200"
+                >
+                  <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-sky-500 to-sky-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    Data
+                  </span>
+                  <p className="mt-3 font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">
+                    Real vs WLTP range gap
+                  </p>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Every EV ranked by how much the sticker overstates reality.
+                  </p>
+                </Link>
+              </Reveal>
+            </div>
+          </section>
+
+          {/* 6. Journey twin */}
           <section className="bg-white py-20">
             <FadeUp className="mx-auto max-w-6xl px-5">
               <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-8 sm:p-12">
@@ -363,6 +448,9 @@ export default async function Home() {
                 </Link>
                 <Link href="/methodology" className="transition-colors hover:text-white">
                   Methodology
+                </Link>
+                <Link href="/guides" className="transition-colors hover:text-white">
+                  Guides
                 </Link>
                 <Link href="/2028-mileage-tax" className="transition-colors hover:text-white">
                   2028 mileage tax

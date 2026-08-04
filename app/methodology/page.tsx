@@ -165,7 +165,7 @@ const PAGE_SECTIONS = [
   { id: "validation", label: "Validation" },
   { id: "equations", label: "Equations" },
   { id: "constants", label: "Constants" },
-  { id: "author", label: "Author" },
+  { id: "author", label: "Author & Publications" },
 ] as const;
 
 export default function MethodologyPage() {
@@ -645,9 +645,38 @@ export default function MethodologyPage() {
                   </a>
                 </div>
 
-                <p className="mt-5 text-sm text-gray-400">
-                  Academic publications: to be added upon journal acceptance
-                </p>
+                <div className="mt-6">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400">
+                    Publications
+                  </h4>
+                  <a
+                    href="https://doi.org/10.2139/ssrn.7212137"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 block rounded-xl border border-gray-100 bg-gray-50/80 p-5 transition-all hover:border-emerald-200 hover:bg-emerald-50/30"
+                  >
+                    <p className="font-semibold text-gray-900 leading-snug">
+                      Decomposition of battery electric vehicle energy consumption by operating regime: LMDI analysis validated on two production vehicles across four drive cycles
+                    </p>
+                    <p className="mt-2 text-sm text-gray-500">
+                      Faisal Shah Khan &amp; Thamo Sutharssan
+                      <span className="mx-1.5 text-gray-300">·</span>
+                      University of East London
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-gray-400">
+                      <span>Preprint, July 2026</span>
+                      <span className="text-gray-300">·</span>
+                      <span>Under review at Elsevier (Engineering)</span>
+                      <span className="text-gray-300">·</span>
+                      <span>57 pages</span>
+                      <span className="text-gray-300">·</span>
+                      <span>98 references</span>
+                    </div>
+                    <p className="mt-2 text-xs text-emerald-600 font-medium">
+                      doi.org/10.2139/ssrn.7212137 →
+                    </p>
+                  </a>
+                </div>
               </div>
             </div>
 
