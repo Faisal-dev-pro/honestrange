@@ -41,7 +41,7 @@ export default function EvTariffsCompared() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             The tariff you charge on matters more than the car you drive. Here&apos;s every
-            major UK EV tariff compared honestly — rates, hours, restrictions and what you
+            major UK EV tariff compared honestly: rates, hours, restrictions and what you
             actually need to sign up.
           </p>
         </div>
@@ -67,13 +67,13 @@ export default function EvTariffsCompared() {
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>{" "}
-              on HonestRange — and it&apos;s why this guide exists.
+              on HonestRange, and it&apos;s why this guide exists.
             </p>
 
             <h2>The tariffs compared</h2>
             <p>
               These are the main UK EV-specific tariffs available as of mid-2026. All
-              rates are approximate and subject to change — check the supplier&apos;s
+              rates are approximate and subject to change. Check the supplier&apos;s
               current pricing before committing.
             </p>
             <p>
@@ -93,7 +93,7 @@ export default function EvTariffsCompared() {
               system. Not every EV qualifies.
             </p>
             <p>
-              <strong>E.ON Next Drive Smart</strong> is similar in concept — around 8p/kWh
+              <strong>E.ON Next Drive Smart</strong> is similar in concept: around 8p/kWh
               with a core window from midnight to 6 am, plus smart slots scheduled around
               grid demand. Like Octopus, it requires a compatible car and charger to unlock
               the smart scheduling. Without a compatible setup, you won&apos;t get the
@@ -108,19 +108,19 @@ export default function EvTariffsCompared() {
             </p>
             <p>
               <strong>E.ON Next Drive</strong> (the non-smart version) offers around
-              9p/kWh from midnight to 6 am — six hours, no compatibility requirements
+              9p/kWh from midnight to 6 am: six hours, no compatibility requirements
               beyond having an EV and any home charger. This is a solid choice if your car
               or charger isn&apos;t on the &ldquo;smart&rdquo; compatibility list.
             </p>
             <p>
               <strong>British Gas EV Power</strong> sits at around 9p/kWh from midnight to
-              5 am — five hours, open to any EV and any charger. Like E.ON Next Drive,
+              5 am: five hours, open to any EV and any charger. Like E.ON Next Drive,
               it&apos;s a straightforward tariff with no smart-scheduling requirements.
             </p>
             <p>
               <strong>OVO Charge Anytime</strong> takes a different approach entirely.
-              Instead of a per-kWh off-peak rate, you pay a flat monthly fee — currently
-              between £27.50 and £37.50 depending on your vehicle — and OVO schedules your
+              Instead of a per-kWh off-peak rate, you pay a flat monthly fee, currently
+              between £27.50 and £37.50 depending on your vehicle, and OVO schedules your
               charging intelligently. You need a compatible car and charger. Whether this
               saves you money depends on how many miles you drive; high-mileage drivers tend
               to benefit most.
@@ -153,13 +153,13 @@ export default function EvTariffsCompared() {
 
             <h2>What you need</h2>
             <p>
-              Every EV tariff on this list requires a <strong>smart meter</strong> — either
+              Every EV tariff on this list requires a <strong>smart meter</strong>, either
               SMETS2 or a SMETS1 that&apos;s been enrolled onto the national network. If you
               don&apos;t have one, your supplier will install one for free, but it can take a
               few weeks to arrange.
             </p>
             <p>
-              You also need a <strong>home charger</strong> — a dedicated 7 kW wallbox,
+              You also need a <strong>home charger</strong>: a dedicated 7 kW wallbox,
               not a three-pin plug. Some tariffs technically work with a granny cable, but
               the charging speed is so slow you may not fill the battery within the off-peak
               window. A proper home charger costs £800–£1,200 installed; see our{" "}
@@ -169,7 +169,7 @@ export default function EvTariffsCompared() {
               for the full breakdown.
             </p>
             <p>
-              And — obviously — you need <strong>off-street parking</strong>. A driveway,
+              And, obviously, you need <strong>off-street parking</strong>. A driveway,
               garage, or allocated bay where you can install a charger. If you can&apos;t
               charge at home, EV tariffs don&apos;t apply to you.
             </p>
@@ -182,11 +182,11 @@ export default function EvTariffsCompared() {
             </p>
             <p>
               On the standard price cap rate of 24.50p/kWh, the same charge costs around
-              £14.70 — roughly three to four times more. You&apos;re paying 7–8p per mile.
+              £14.70, roughly three to four times more. You&apos;re paying 7–8p per mile.
             </p>
             <p>
               On a public rapid charger at the current average of around 79p/kWh, that same
-              60 kWh fill costs over £47. Per mile, you&apos;re into the 20p+ range — not
+              60 kWh fill costs over £47. Per mile, you&apos;re into the 20p+ range, not
               far from petrol. This is why we are so insistent about tariffs: the gap between
               the best and worst case is enormous.
             </p>
@@ -200,14 +200,14 @@ export default function EvTariffsCompared() {
             <h2>Which tariff suits you</h2>
             <p>
               If your car and charger are on the Octopus or E.ON compatibility list,
-              a <strong>smart tariff</strong> is likely the best value — you get the core
+              a <strong>smart tariff</strong> is likely the best value: you get the core
               off-peak window plus extra cheap slots, and the scheduling is automatic.
             </p>
             <p>
               If your car isn&apos;t compatible (common with older used EVs), go for the
               cheapest <strong>simple tariff</strong> you can find. EDF GoElectric&apos;s
               6.99p/kWh rate with no car restrictions is hard to beat on pure price, though
-              check the daytime rate too — if you use a lot of electricity during the day,
+              check the daytime rate too. If you use a lot of electricity during the day,
               a slightly higher off-peak rate with a lower daytime rate might save you more
               overall.
             </p>
@@ -220,7 +220,7 @@ export default function EvTariffsCompared() {
             <p>
               Whatever you choose, the key point is this: <em>any</em> dedicated EV tariff
               is dramatically cheaper than the standard rate, and incomparably cheaper than
-              public rapid charging. Getting onto one — any one — is the single most
+              public rapid charging. Getting onto one, any one, is the single most
               impactful thing you can do to reduce your EV running cost.
             </p>
           </article>

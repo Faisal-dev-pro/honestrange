@@ -59,7 +59,7 @@ export default function EvVsPetrolCostUk() {
             </p>
             <p>
               But switch to public rapid charging and the picture changes. Rapid chargers are
-              the most expensive way to fuel an EV — per mile, they can approach petrol territory.
+              the most expensive way to fuel an EV. Per mile, they can approach petrol territory.
               That&apos;s why we refuse to print one &ldquo;average cost&rdquo; figure: it would
               be wrong for most readers.
             </p>
@@ -74,18 +74,18 @@ export default function EvVsPetrolCostUk() {
               across three scenarios:
             </p>
             <p>
-              <strong>Home off-peak</strong> — by far the cheapest. A driveway with a 7 kW home
+              <strong>Home off-peak</strong>: by far the cheapest. A driveway with a 7 kW home
               charger and a dedicated EV tariff makes the cost per mile trivial. This is where
-              the headlines about EVs being cheap come from, and they&apos;re true — <em>for
+              the headlines about EVs being cheap come from, and they&apos;re true, <em>for
               this scenario</em>.
             </p>
             <p>
-              <strong>Home standard rate</strong> — still cheaper than petrol for most cars, but
+              <strong>Home standard rate</strong>: still cheaper than petrol for most cars, but
               the gap narrows substantially. Without an EV tariff you&apos;re paying the
               price-cap standard rate, which is several times the off-peak figure.
             </p>
             <p>
-              <strong>Public rapid only</strong> — the honest uncomfortable truth. If you rely
+              <strong>Public rapid only</strong>: the honest uncomfortable truth. If you rely
               entirely on public rapids, the savings versus petrol can shrink to the point where
               an EV may not save you much at all. We will tell you that plainly, because no one
               else does.{" "}
@@ -114,7 +114,7 @@ export default function EvVsPetrolCostUk() {
               A home charger costs in the region of £800–£1,200 installed. But the savings from
               off-peak rates versus standard rates or public charging can pay that back in under
               a year for a higher-mileage driver. It&apos;s the single biggest lever on EV
-              running cost — bigger than which car you buy.
+              running cost, bigger than which car you buy.
             </p>
             <p>
               Our{" "}
@@ -138,7 +138,7 @@ export default function EvVsPetrolCostUk() {
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>{" "}
-              and the model gives an honest verdict — including &ldquo;this may not save
+              and the model gives an honest verdict, including &ldquo;this may not save
               you money&rdquo; when that&apos;s what the numbers say.
             </p>
           </article>

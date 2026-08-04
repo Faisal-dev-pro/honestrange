@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "EV Road Trip Planning UK: How to Drive Long Distance in an Electric Car",
   description:
-    "Practical guide to long EV journeys in the UK — route planning, charging stops, motorway range, and what experienced EV drivers actually do. No sugar-coating.",
+    "Practical guide to long EV journeys in the UK: route planning, charging stops, motorway range, and what experienced EV drivers actually do. No sugar-coating.",
 };
 
 export default function EvRoadTripPlanningUk() {
@@ -44,7 +44,7 @@ export default function EvRoadTripPlanningUk() {
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             A 300-mile trip in an EV needs planning that a petrol car doesn&apos;t. But the
             planning takes five minutes, and the stops add 30&ndash;45 minutes. Here&apos;s
-            what actually works — from people who do it regularly.
+            what actually works, from people who do it regularly.
           </p>
         </div>
       </div>
@@ -58,12 +58,12 @@ export default function EvRoadTripPlanningUk() {
               They&apos;re different, not impossible. A 300-mile trip needs planning that a
               petrol car doesn&apos;t. You&apos;ll stop at least once to charge, you need to
               know where that stop is, and you need to know your car&apos;s real motorway range
-              — not the WLTP number on the sticker.
+              , not the WLTP number on the sticker.
             </p>
             <p>
               But the planning takes five minutes, and the stops add 30&ndash;45 minutes to a
               journey that was already going to take four or five hours. Most people adapt fast.
-              After two or three trips, it becomes as routine as filling up with petrol — just
+              After two or three trips, it becomes as routine as filling up with petrol, just
               with a coffee break built in.
             </p>
 
@@ -76,7 +76,7 @@ export default function EvRoadTripPlanningUk() {
             </p>
             <p>
               Set your car&apos;s real range, not WLTP. Target an arrival state of charge of
-              15&ndash;20% — enough to reach an alternative charger if your planned one is
+              15&ndash;20%, enough to reach an alternative charger if your planned one is
               broken or busy. Plan to charge from 10&ndash;80% at each stop, which is the
               fastest charging window. On motorways, aim for a stop every 100&ndash;150 miles
               depending on your car&apos;s real range.
@@ -102,7 +102,7 @@ export default function EvRoadTripPlanningUk() {
             <p>
               At 70 mph, most EVs achieve 60&ndash;70% of their WLTP range. A car rated at
               250 miles WLTP might realistically do 160&ndash;175 miles at motorway speed in
-              winter. This is the figure you need to plan from — not the headline number.
+              winter. This is the figure you need to plan from, not the headline number.
             </p>
             <p>
               Aerodynamic drag rises with the cube of speed, so the difference between 60 and
@@ -128,7 +128,7 @@ export default function EvRoadTripPlanningUk() {
             </p>
             <p>
               Check charger availability before setting off. Zap-Map shows live status for most
-              networks. Having a backup stop in mind is always wise — broken chargers are the
+              networks. Having a backup stop in mind is always wise: broken chargers are the
               main frustration on long trips, not range itself. For a deeper comparison, see{" "}
               <Link href="/guides/uk-charging-networks-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 UK charging networks compared
@@ -142,7 +142,7 @@ export default function EvRoadTripPlanningUk() {
               on a cold morning may be slower than expected.
             </p>
             <p>
-              <strong>Preheat the car while still plugged in</strong> — this uses grid
+              <strong>Preheat the car while still plugged in</strong>. This uses grid
               electricity instead of battery range to warm both the cabin and the battery.
               Allow 10&ndash;15% more stops or shorter legs in winter compared to summer.
               For specific figures, see{" "}
@@ -154,7 +154,7 @@ export default function EvRoadTripPlanningUk() {
             <h2>What experienced EV drivers actually do</h2>
             <p>
               Most combine the charging stop with a coffee or loo break. You were going to stop
-              anyway on a four-hour drive — the difference is that now the stop has a purpose
+              anyway on a four-hour drive. The difference is that now the stop has a purpose
               and a predictable duration. After a few trips, it becomes routine.
             </p>
             <p>
@@ -167,8 +167,8 @@ export default function EvRoadTripPlanningUk() {
 
             <h2>When a long trip genuinely isn&apos;t practical</h2>
             <p>
-              If your car has sub-120 mile real motorway range — think early Nissan Leaf
-              (24 kWh or 30 kWh), Renault ZE, or Smart EQ — trips over 200 miles become
+              If your car has sub-120 mile real motorway range, think early Nissan Leaf
+              (24 kWh or 30 kWh), Renault ZE, or Smart EQ, trips over 200 miles become
               genuinely tedious. You&apos;ll need three or four stops, some of them on
               50 kW chargers that aren&apos;t fast enough to make the maths work comfortably.
             </p>
@@ -207,7 +207,7 @@ export default function EvRoadTripPlanningUk() {
             Check your car&apos;s real motorway range
           </h2>
           <p className="mt-2 text-emerald-100">
-            See physics-based range at 70 mph — the number that actually matters for road trip planning.
+            See physics-based range at 70 mph, the number that actually matters for road trip planning.
           </p>
           <Link
             href="/cars"

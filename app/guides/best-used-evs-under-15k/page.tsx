@@ -41,7 +41,7 @@ export default function BestUsedEvsUnder15k() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             Every car here costs under £15k at typical used prices. We rank them by
-            physics-based winter range — not WLTP — because that&apos;s what actually
+            physics-based winter range, not WLTP, because that&apos;s what actually
             matters when you&apos;re driving in January.
           </p>
         </div>
@@ -54,8 +54,8 @@ export default function BestUsedEvsUnder15k() {
             <h2>How we rank them</h2>
             <p>
               Every range figure on HonestRange comes from a physics-based model, not
-              the WLTP lab test. We simulate real winter driving — heater on, cold
-              battery, motorway speeds — because that&apos;s when range matters most.
+              the WLTP lab test. We simulate real winter driving (heater on, cold
+              battery, motorway speeds) because that&apos;s when range matters most.
               For used cars, we also adjust for typical battery age and mileage, so you
               see what the car will actually do when you buy it, not what it did when
               new. Prices are taken from typical used listings at the time of writing.
@@ -63,7 +63,7 @@ export default function BestUsedEvsUnder15k() {
 
             <h2>The picks</h2>
 
-            <h3>Kia e-Niro 64 kWh — from ~£14,500</h3>
+            <h3>Kia e-Niro 64 kWh: from ~£14,500</h3>
             <p>
               The best overall value in the used EV market right now. A 64 kWh
               liquid-cooled battery that holds up well over time, a heat pump for
@@ -74,7 +74,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>Hyundai Kona Electric 64 kWh — from ~£14,000</h3>
+            <h3>Hyundai Kona Electric 64 kWh: from ~£14,000</h3>
             <p>
               Same platform and powertrain as the e-Niro, so the same strong range and
               battery longevity. Slightly smaller inside but a touch cheaper. If you
@@ -85,18 +85,18 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>MG5 EV Long Range — from ~£13,500</h3>
+            <h3>MG5 EV Long Range: from ~£13,500</h3>
             <p>
               The only electric estate car in this price range. A 61 kWh battery gives
               decent range, and the estate body means genuinely useful boot space. If
-              you need to carry things — pushchairs, dogs, flat-pack furniture — this
+              you need to carry things like pushchairs, dogs, and flat-pack furniture, this
               is the practical choice.{" "}
               <Link href="/cars/mg5-ev-lr-61-2021" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 See the MG5&apos;s real range
               </Link>.
             </p>
 
-            <h3>VW ID.3 Pro 58 kWh — from ~£14,500</h3>
+            <h3>VW ID.3 Pro 58 kWh: from ~£14,500</h3>
             <p>
               Volkswagen&apos;s dedicated EV platform with a liquid-cooled 58 kWh
               battery. It&apos;s a modern, well-rounded car with good space inside and
@@ -107,7 +107,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>Tesla Model 3 SR+ — from ~£14,500</h3>
+            <h3>Tesla Model 3 SR+: from ~£14,500</h3>
             <p>
               Still feels premium inside, and Tesla&apos;s efficiency is genuinely
               class-leading. Access to the Supercharger network is a real advantage for
@@ -118,7 +118,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>Nissan Leaf e+ 62 kWh — from ~£13,000</h3>
+            <h3>Nissan Leaf e+ 62 kWh: from ~£13,000</h3>
             <p>
               The bigger-battery Leaf gives you a lot of range for the money, but
               there&apos;s a catch: the battery is air-cooled. That means degradation
@@ -129,7 +129,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>MG ZS EV 44 kWh — from ~£10,500</h3>
+            <h3>MG ZS EV 44 kWh: from ~£10,500</h3>
             <p>
               The cheapest way into an electric SUV. The 44 kWh battery is smaller than
               most on this list, so range is more limited, but the entry price is hard
@@ -140,21 +140,21 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>Renault Zoe ZE50 — from ~£9,500</h3>
+            <h3>Renault Zoe ZE50: from ~£9,500</h3>
             <p>
               A proper city car with a 52 kWh battery that gives it reasonable range
               for the size. Light, easy to park, and cheap to buy. Just make sure
-              you&apos;re buying the battery outright — some early Zoes had a separate
+              you&apos;re buying the battery outright. Some early Zoes had a separate
               battery lease that complicates resale.{" "}
               <Link href="/cars/renault-zoe-ze50-2019" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 See the Zoe&apos;s real range
               </Link>.
             </p>
 
-            <h3>Nissan Leaf 40 kWh — from ~£9,500</h3>
+            <h3>Nissan Leaf 40 kWh: from ~£9,500</h3>
             <p>
               The cheapest entry point on this list. The 40 kWh battery is modest and,
-              like the e+, air-cooled — so degradation is the thing to watch. A good
+              like the e+, air-cooled, so degradation is the thing to watch. A good
               first EV if your daily mileage is low, but check that battery health
               reading before you commit.{" "}
               <Link href="/cars/nissan-leaf-40-2018" className="text-emerald-600 hover:text-emerald-700 font-medium">
@@ -162,18 +162,18 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>Peugeot e-208 — from ~£13,500</h3>
+            <h3>Peugeot e-208: from ~£13,500</h3>
             <p>
               The best-looking small EV on the used market. A 50 kWh battery gives it
               reasonable range, and the interior is genuinely stylish by small-car
-              standards. If looks matter to you — and they do to most people — this is
+              standards. If looks matter to you, and they do to most people, this is
               the one.{" "}
               <Link href="/cars/peugeot-e208-50-2019" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 See the e-208&apos;s real range
               </Link>.
             </p>
 
-            <h3>Vauxhall Corsa-e — from ~£13,000</h3>
+            <h3>Vauxhall Corsa-e: from ~£13,000</h3>
             <p>
               Same platform and battery as the e-208, with Vauxhall&apos;s more
               conventional styling. Mechanically identical, so the choice is purely
@@ -184,7 +184,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>BMW i3 42 kWh — from ~£12,000</h3>
+            <h3>BMW i3 42 kWh: from ~£12,000</h3>
             <p>
               Lightweight carbon-fibre construction, a tiny turning circle, and a
               genuinely quirky design. The 42 kWh battery is modest, but the i3 is so
@@ -195,7 +195,7 @@ export default function BestUsedEvsUnder15k() {
               </Link>.
             </p>
 
-            <h3>VW e-Golf — from ~£11,500</h3>
+            <h3>VW e-Golf: from ~£11,500</h3>
             <p>
               It looks and drives like a Golf, because it is one. The 36 kWh battery is
               the smallest on this list, which limits range, but if you want something
@@ -209,7 +209,7 @@ export default function BestUsedEvsUnder15k() {
             <h2>The honest caveat</h2>
             <p>
               Used EV prices move constantly. The figures above are typical asking
-              prices at the time of writing — by the time you read this, they may have
+              prices at the time of writing. By the time you read this, they may have
               shifted. Always check current listings and, most importantly, always
               check battery health before buying. This matters on every used EV but
               especially on air-cooled cars like the Nissan Leaf, where degradation can
@@ -221,7 +221,7 @@ export default function BestUsedEvsUnder15k() {
 
             <h2>What to check before buying</h2>
             <p>
-              <strong>Battery state of health</strong> — the single most important
+              <strong>Battery state of health</strong>: the single most important
               number on any used EV. Ask for a diagnostic readout or, at minimum, check
               the dashboard&apos;s battery health indicator. On a Leaf, count the bars.
               On everything else, ask for a dealer health check or bring an OBD reader.{" "}
@@ -230,17 +230,17 @@ export default function BestUsedEvsUnder15k() {
               </Link>
             </p>
             <p>
-              <strong>Service history</strong> — EVs have fewer moving parts, but they
+              <strong>Service history</strong>: EVs have fewer moving parts, but they
               still need servicing. Check that brake fluid, coolant (on liquid-cooled
               cars), and cabin filters have been changed on schedule.
             </p>
             <p>
-              <strong>Charging cable included</strong> — a replacement Type 2 cable
+              <strong>Charging cable included</strong>: a replacement Type 2 cable
               costs £150–£300. Make sure one comes with the car. Some sellers quietly
               remove them.
             </p>
             <p>
-              <strong>Rapid charging capability</strong> — most cars on this list can
+              <strong>Rapid charging capability</strong>: most cars on this list can
               rapid charge, but some early models had it as an option, not standard.
               Check the car has a CCS or CHAdeMO port if you plan to use public rapids.
             </p>

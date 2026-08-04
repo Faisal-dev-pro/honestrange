@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Home EV Charging Guide UK: Costs, Tariffs & What You Need",
   description:
-    "Everything you need to know about charging an EV at home in the UK — installation, costs, tariffs and how to get the cheapest miles. Honest advice.",
+    "Everything you need to know about charging an EV at home in the UK: installation, costs, tariffs and how to get the cheapest miles. Honest advice.",
 };
 
 export default function HomeEvChargingGuide() {
@@ -52,7 +52,7 @@ export default function HomeEvChargingGuide() {
           <article className="prose-basic">
             <h2>Do you need a home charger?</h2>
             <p>
-              You don&apos;t strictly <em>need</em> one — you can technically charge from a
+              You don&apos;t strictly <em>need</em> one. You can technically charge from a
               three-pin socket. But a dedicated 7 kW home charger charges most cars fully
               overnight and, critically, unlocks the cheap off-peak EV tariffs that make
               electric driving genuinely cheap. Without one, you lose the biggest financial
@@ -69,12 +69,12 @@ export default function HomeEvChargingGuide() {
             <h2>Installation: what it costs and what&apos;s involved</h2>
             <p>
               A typical 7 kW home charger installation costs between £800 and £1,200 fully
-              fitted. The main variable is cable routing — a simple run from your consumer
+              fitted. The main variable is cable routing: a simple run from your consumer
               unit to a driveway wall is the cheapest. If the charger needs to go further or
               the supply needs upgrading, costs rise.
             </p>
             <p>
-              Most installations take half a day. You&apos;ll need off-street parking — a
+              Most installations take half a day. You&apos;ll need off-street parking: a
               driveway, garage or allocated bay. The installer will check your electrical
               supply is adequate and register the charger with your distribution network
               operator.
@@ -82,7 +82,7 @@ export default function HomeEvChargingGuide() {
 
             <h2>The right tariff: where the savings actually come from</h2>
             <p>
-              The cheapest EV miles come from a dedicated overnight tariff — sometimes called
+              The cheapest EV miles come from a dedicated overnight tariff, sometimes called
               an &ldquo;EV tariff&rdquo; or an off-peak rate. These give you several hours of
               electricity at a significantly lower rate than the standard price cap, timed to
               charge the car while you sleep.
@@ -91,7 +91,7 @@ export default function HomeEvChargingGuide() {
               The difference is large. On a cheap EV tariff, charging a 60 kWh car from empty
               costs a few pounds. On the standard rate it costs several times more. And on
               public rapid chargers it costs more again. This is the single biggest variable
-              in EV running cost — bigger than which car you buy — and it&apos;s why we built
+              in EV running cost, bigger than which car you buy, and it&apos;s why we built
               the tariff comparison into every{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
@@ -101,7 +101,7 @@ export default function HomeEvChargingGuide() {
             <h2>7 kW vs 22 kW: which speed do you need?</h2>
             <p>
               Almost every UK home has a single-phase supply, which limits a home charger to
-              7 kW. That&apos;s plenty — it adds roughly 25–30 miles of range per hour,
+              7 kW. That&apos;s plenty. It adds roughly 25–30 miles of range per hour,
               meaning a full charge overnight is easy for any car up to about 80 kWh.
             </p>
             <p>
@@ -113,7 +113,7 @@ export default function HomeEvChargingGuide() {
             <h2>What if you can&apos;t charge at home?</h2>
             <p>
               Without off-street parking, a home charger may not be an option. You can still
-              run an EV — plenty of people do — but your running cost depends heavily on what
+              run an EV, plenty of people do, but your running cost depends heavily on what
               charging you can access. Workplace AC charging, on-street lamppost chargers,
               and supermarket destination chargers are the next best options; relying solely
               on public rapid chargers changes the cost equation significantly.

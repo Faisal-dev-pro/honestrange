@@ -41,8 +41,8 @@ export default function EvGrantsUk() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             There&apos;s more financial help for going electric than most people realise.
-            Here&apos;s everything currently available — grants, tax breaks, salary sacrifice
-            and local exemptions — in one honest list.
+            Here&apos;s everything currently available: grants, tax breaks, salary sacrifice
+            and local exemptions, in one honest list.
           </p>
         </div>
       </div>
@@ -55,12 +55,12 @@ export default function EvGrantsUk() {
             <p>
               The UK government&apos;s electric car grant gives you up to £3,750 off a new
               battery electric vehicle priced under £37,000. The discount is applied
-              automatically by the dealer or leasing company — you don&apos;t need to apply
+              automatically by the dealer or leasing company. You don&apos;t need to apply
               separately. The scheme covers orders placed from July 2025 onwards.
             </p>
             <p>
               This is the most straightforward incentive: if the car qualifies, the price you
-              pay already has the grant deducted. Check the list price carefully though — cars
+              pay already has the grant deducted. Check the list price carefully though: cars
               priced even a pound over £37,000 before the grant don&apos;t qualify.
             </p>
 
@@ -69,7 +69,7 @@ export default function EvGrantsUk() {
               From April 2026 the home chargepoint grant provides up to £500 towards the cost
               of installing a home EV charger, covering 75% of total installation costs. But
               there&apos;s a catch most people miss: it&apos;s only available to renters and
-              flat owners. Standard homeowners with a house are no longer eligible — that ended
+              flat owners. Standard homeowners with a house are no longer eligible. That ended
               in 2022 and hasn&apos;t come back.
             </p>
             <p>
@@ -104,7 +104,7 @@ export default function EvGrantsUk() {
               a year in tax and paying several thousand.
             </p>
             <p>
-              This makes salary sacrifice for an EV hugely attractive — and it&apos;s the
+              This makes salary sacrifice for an EV hugely attractive, and it&apos;s the
               reason so many new EVs are entering the used market on three- and four-year-old
               lease returns.
             </p>
@@ -120,7 +120,7 @@ export default function EvGrantsUk() {
             <p>
               The main restriction: your salary can&apos;t drop below the National Minimum
               Wage after the sacrifice. For higher earners this is rarely an issue. For
-              lower earners, check the numbers carefully — the savings are real but the
+              lower earners, check the numbers carefully. The savings are real, but the
               eligibility threshold matters.
             </p>
             <p>
@@ -136,7 +136,7 @@ export default function EvGrantsUk() {
             <p>
               Electric vehicles are exempt from most Clean Air Zone charges across the UK.
               In London, EVs get a 25% discount on the congestion charge (not a full
-              exemption — the old 100% discount ended in 2025). In Birmingham, Bristol and
+              exemption; the old 100% discount ended in 2025). In Birmingham, Bristol and
               Bradford, fully electric cars are completely exempt from CAZ daily charges
               that can cost non-compliant vehicles up to £50 a day.
             </p>
@@ -149,8 +149,8 @@ export default function EvGrantsUk() {
             <h2>Scotland-specific support</h2>
             <p>
               The Energy Saving Trust Scotland offers interest-free loans for purchasing
-              new and used electric vehicles. These aren&apos;t grants — you pay the money
-              back — but zero interest on a car loan is a meaningful saving over typical
+              new and used electric vehicles. These aren&apos;t grants (you pay the money
+              back), but zero interest on a car loan is a meaningful saving over typical
               dealer finance rates. Eligibility and loan limits change periodically, so
               check the current terms on the Energy Saving Trust website before committing.
             </p>
@@ -163,7 +163,7 @@ export default function EvGrantsUk() {
               in June 2022 before being replaced by the current, more targeted scheme.
             </p>
             <p>
-              If you see articles mentioning these — and plenty still rank in Google — they&apos;re
+              If you see articles mentioning these, and plenty still rank in Google, they&apos;re
               out of date. The incentives listed above are what&apos;s actually live as of 2026.
             </p>
 
@@ -173,8 +173,8 @@ export default function EvGrantsUk() {
               ongoing saving is still the{" "}
               <Link href="/guides/ev-vs-petrol-cost-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 difference in running cost between electric and petrol
-              </Link>{" "}
-              — and that depends almost entirely on how and where you charge. Factor in VED,
+              </Link>,{" "}
+              and that depends almost entirely on how and where you charge. Factor in VED,
               the expected{" "}
               <Link href="/2028-mileage-tax" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 2028 mileage tax
@@ -209,7 +209,7 @@ export default function EvGrantsUk() {
             See your real running cost with all incentives
           </h2>
           <p className="mt-2 text-emerald-100">
-            Set your mileage, charging situation and tax bracket. The model shows your true monthly cost — grants and all.
+            Set your mileage, charging situation and tax bracket. The model shows your true monthly cost, grants and all.
           </p>
           <Link
             href="/cars"

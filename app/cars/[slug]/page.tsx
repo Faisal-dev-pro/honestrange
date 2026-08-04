@@ -94,7 +94,7 @@ export default async function ModelPage({
         acceptedAnswer: {
           "@type": "Answer",
           text: winter
-            ? `The ${label} achieves approximately ${Math.round(winter.miles)} miles of real-world winter range, computed using physics-based modelling with degradation adjustment — not the WLTP figure.`
+            ? `The ${label} achieves approximately ${Math.round(winter.miles)} miles of real-world winter range, computed using physics-based modelling with degradation adjustment, not the WLTP figure.`
             : `See the HonestRange physics-based estimate on this page.`,
         },
       },

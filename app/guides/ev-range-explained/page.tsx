@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Real EV Range Explained: What Affects It & How Far You'll Actually Go",
   description:
-    "What really determines electric car range — speed, temperature, heating, battery age and driving style. Physics-based UK figures, not WLTP.",
+    "What really determines electric car range: speed, temperature, heating, battery age and driving style. Physics-based UK figures, not WLTP.",
 };
 
 export default function EvRangeExplained() {
@@ -41,7 +41,7 @@ export default function EvRangeExplained() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             The WLTP number on the sticker is a lab test, not a promise. Here&apos;s what
-            actually determines how far your electric car will go on a charge — and why
+            actually determines how far your electric car will go on a charge, and why
             it changes with the seasons.
           </p>
         </div>
@@ -71,14 +71,14 @@ export default function EvRangeExplained() {
               drag</strong>, which rises with the cube of speed, and <strong>rolling
               resistance</strong>, which is roughly constant. At 30 mph, rolling resistance
               dominates; by 70 mph, aero drag is several times larger. That&apos;s why
-              motorway range is always shorter than town range — there&apos;s no fault or
+              motorway range is always shorter than town range. There&apos;s no fault or
               trick, just physics.
             </p>
             <p>
               Mass matters too, especially on hilly routes. A heavier car needs more energy
               to climb a gradient, and regenerative braking recovers only part of that on
               the descent. Our model uses each car&apos;s kerb weight, drag coefficient and
-              frontal area — see the full equations on the{" "}
+              frontal area. See the full equations on the{" "}
               <Link href="/methodology" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 methodology page
               </Link>.
@@ -102,7 +102,7 @@ export default function EvRangeExplained() {
             <h2>Battery degradation and state of health</h2>
             <p>
               Every EV battery loses capacity over time. A pack that started at 60 kWh
-              usable might hold 54 kWh after five years — so its range ceiling drops
+              usable might hold 54 kWh after five years, so its range ceiling drops
               proportionally. Liquid-cooled packs typically degrade a couple of percent a
               year; air-cooled packs like the early Nissan Leaf lose more.
             </p>
@@ -127,7 +127,7 @@ export default function EvRangeExplained() {
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>{" "}
-              shows separate mild, winter and motorway range cards — not one headline
+              shows separate mild, winter and motorway range cards, not one headline
               figure that hides the spread. See{" "}
               <Link href="/questions/how-far-can-an-electric-car-really-go-on-the-motorway" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 how far can an EV go on the motorway

@@ -25,7 +25,7 @@ export async function generateMetadata({
   const q = await getQuestion(slug);
   if (!q) return { title: "Question not found | HonestRange" };
   return {
-    title: `${q.question} — Honest Answer | HonestRange`,
+    title: `${q.question} | Honest Answer | HonestRange`,
     description: `${q.short_answer} Based on physics-backed UK data. No marketing spin.`,
   };
 }

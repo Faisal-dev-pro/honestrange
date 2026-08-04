@@ -7,7 +7,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Is an EV Right for Me? Free Honest Advisor | HonestRange",
   description:
-    "Describe your life — commute, budget, parking — and get a physics-backed, honest answer on which used EV fits you.",
+    "Describe your life, commute, budget, parking, and get a physics-backed, honest answer on which used EV fits you.",
 };
 
 export default async function AskPage({

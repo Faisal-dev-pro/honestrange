@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "UK EV Charging Networks Compared (2026): Prices, Speed & Coverage",
   description:
-    "Honest comparison of every major UK charging network — Tesla, BP Pulse, Pod Point, Ionity, Gridserve, InstaVolt and more. Real prices per kWh and what to expect.",
+    "Honest comparison of every major UK charging network: Tesla, BP Pulse, Pod Point, Ionity, Gridserve, InstaVolt and more. Real prices per kWh and what to expect.",
 };
 
 export default function UkChargingNetworksCompared() {
@@ -57,7 +57,7 @@ export default function UkChargingNetworksCompared() {
               nothing. The same kWh from a pay-as-you-go ultra-rapid on a motorway can cost
               over 90p. Between those extremes sit dozens of networks, each with different
               pricing, different speeds, different reliability records and different subscription
-              models. The network you use — and how you pay — matters as much as the car you
+              models. The network you use, and how you pay, matters as much as the car you
               drive.
             </p>
             <p>
@@ -68,48 +68,48 @@ export default function UkChargingNetworksCompared() {
             <h2>Rapid charging networks (50 kW+)</h2>
 
             <p>
-              <strong>Tesla Supercharger</strong> — Tesla&apos;s network is now fully open to
+              <strong>Tesla Supercharger</strong>: Tesla&apos;s network is now fully open to
               non-Tesla vehicles across the UK. Non-members pay around 62p/kWh, making it one
               of the cheapest rapid options available. Tesla membership brings the rate lower
               still. V3 stalls deliver up to 250 kW to compatible cars, and the network is
-              growing rapidly with new sites appearing monthly. Reliability is excellent —
+              growing rapidly with new sites appearing monthly. Reliability is excellent,
               consistently among the highest-rated networks on Zapmap. If your car supports
               CCS and you rapid charge regularly, Tesla Superchargers are hard to beat on
               price and experience.
             </p>
 
             <p>
-              <strong>BP Pulse</strong> — The largest UK charging network by site count, with
+              <strong>BP Pulse</strong>: The largest UK charging network by site count, with
               a mix of older 50 kW units and newer 150 kW+ rapid chargers. Rapid charging
               costs around 89–92p/kWh on a pay-as-you-go basis. A monthly subscription is
               available that brings the per-kWh rate down meaningfully. Reliability has been
-              a sore point historically — older units were frequently out of service — but
+              a sore point historically, older units were frequently out of service, but
               BP Pulse has invested heavily in upgrading the estate and scores are improving.
               The sheer number of locations makes it hard to avoid entirely.
             </p>
 
             <p>
-              <strong>InstaVolt</strong> — A straightforward, no-nonsense network. Contactless
+              <strong>InstaVolt</strong>: A straightforward, no-nonsense network. Contactless
               payment at every unit, no app required, no subscription needed. Pricing sits
               around 89–92p/kWh. Chargers are typically 50–125 kW and appear at retail parks,
-              supermarkets and service stations. Reliability is good — InstaVolt consistently
+              supermarkets and service stations. Reliability is good. InstaVolt consistently
               scores well on uptime. The simplicity is the selling point: tap your card,
               charge, leave.
             </p>
 
             <p>
-              <strong>Ionity</strong> — The ultra-rapid premium option. Ionity sites sit on
+              <strong>Ionity</strong>: The ultra-rapid premium option. Ionity sites sit on
               motorway corridors and major A-roads, with chargers capable of 350 kW. Pricing
               is steep on pay-as-you-go, but the Ionity Passport subscription brings the rate
-              to around 79p/kWh — still not cheap, but competitive for the speeds available.
+              to around 79p/kWh, still not cheap, but competitive for the speeds available.
               If you do long motorway trips regularly and your car can pull 150 kW+, Ionity
               sites are worth knowing about. For shorter local trips, the premium is hard to
               justify.
             </p>
 
             <p>
-              <strong>Gridserve</strong> — Gridserve operates the Electric Highway (motorway
-              service station chargers) and its own Electric Forecourts — purpose-built
+              <strong>Gridserve</strong>: Gridserve operates the Electric Highway (motorway
+              service station chargers) and its own Electric Forecourts, purpose-built
               charging hubs with waiting lounges and retail. Pricing is competitive, sitting
               in the high-70s to low-80s pence per kWh. The Electric Forecourts are among the
               best charging experiences in the UK, with reliable high-speed units and proper
@@ -117,7 +117,7 @@ export default function UkChargingNetworksCompared() {
             </p>
 
             <p>
-              <strong>Osprey</strong> — Formerly known as Engenie, Osprey operates 50–150 kW
+              <strong>Osprey</strong>: Formerly known as Engenie, Osprey operates 50–150 kW
               chargers, often at fuel forecourts and retail locations. Pricing is competitive
               and sits in the mid-range. Contactless payment is supported across the network.
               Osprey doesn&apos;t have the scale of BP Pulse or the speed of Ionity, but it
@@ -126,12 +126,12 @@ export default function UkChargingNetworksCompared() {
 
             <h2>Destination and slow charging</h2>
             <p>
-              Not all public charging is rapid. Destination chargers — the 7–22 kW AC units
-              at supermarkets, car parks, hotels and workplaces — are significantly cheaper
+              Not all public charging is rapid. Destination chargers, the 7–22 kW AC units
+              at supermarkets, car parks, hotels and workplaces, are significantly cheaper
               and sometimes free. Pod Point offers free charging at many Tesco and Lidl
               stores, which is genuinely useful if you can plug in while you shop. According
               to Zapmap data from May 2026, the average price for slower public charging sits
-              around 54p/kWh — still more expensive than home charging, but a world away from
+              around 54p/kWh, still more expensive than home charging, but a world away from
               the 89p+ you pay at a rapid charger.
             </p>
             <p>
@@ -145,7 +145,7 @@ export default function UkChargingNetworksCompared() {
             <p>
               Several networks offer monthly subscriptions that reduce the per-kWh price:
               BP Pulse has its subscription plan, Tesla offers a membership tier, and Ionity
-              sells the Ionity Passport. The maths is simple — if you rapid charge more than
+              sells the Ionity Passport. The maths is simple: if you rapid charge more than
               two or three times a month on the same network, the subscription typically pays
               for itself. If you charge less often or spread sessions across multiple
               networks, you&apos;re better off on pay-as-you-go.
@@ -161,7 +161,7 @@ export default function UkChargingNetworksCompared() {
             <p>
               Even the cheapest public rapid network can&apos;t compete with a home charger
               on a good tariff. Off-peak EV electricity rates in the UK sit around 7–9p/kWh
-              in 2026. The cheapest public rapid — Tesla Supercharger — charges roughly
+              in 2026. The cheapest public rapid, Tesla Supercharger, charges roughly
               62p/kWh. That&apos;s a seven-to-one cost difference. For a car that does
               3.5 miles per kWh, home charging costs around 2–3p per mile. Tesla
               Supercharging costs around 18p per mile. BP Pulse or InstaVolt pushes past
@@ -188,8 +188,8 @@ export default function UkChargingNetworksCompared() {
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>{" "}
-              on HonestRange, you can toggle between charging scenarios — home, mixed and
-              public-only — to see exactly how network choice affects the monthly cost for
+              on HonestRange, you can toggle between charging scenarios, home, mixed and
+              public-only, to see exactly how network choice affects the monthly cost for
               the car you&apos;re considering. The numbers are specific to each model&apos;s
               real-world efficiency, not averages.
             </p>

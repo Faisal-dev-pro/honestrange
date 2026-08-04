@@ -94,7 +94,7 @@ export default function GuidesIndex() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-gray-500 leading-relaxed">
             In-depth articles on EV ownership in the UK. Range, cost, charging,
-            tariffs and more &mdash; explained honestly, backed by physics.
+            tariffs and more. Explained honestly, backed by physics.
           </p>
         </div>
       </div>

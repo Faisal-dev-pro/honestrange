@@ -34,8 +34,8 @@ export default function MileageTaxPage() {
       <p className="mt-4 text-lg text-gray-600">
         As more drivers switch to electric, fuel-duty revenue falls. To replace
         it, the Government has signalled a <strong>per-mile charge for electric
-        cars</strong> from the 2028/29 tax year — reported at around{" "}
-        <strong>{RATE}p per mile</strong> — on top of the standard rate of
+        cars</strong> from the 2028/29 tax year, reported at around{" "}
+        <strong>{RATE}p per mile</strong>, on top of the standard rate of
         vehicle excise duty (VED) that EVs already pay (currently £{VED} a year).
       </p>
 
@@ -77,7 +77,7 @@ export default function MileageTaxPage() {
       </div>
 
       <p className="mt-4 rounded-md bg-caveat/10 px-4 py-3 text-sm text-caveat">
-        This is an announced, indicative policy — the exact rate and start date
+        This is an announced, indicative policy. The exact rate and start date
         may change before it takes effect. We update these figures as it&apos;s
         confirmed.
       </p>
@@ -91,7 +91,7 @@ export default function MileageTaxPage() {
           model page
         </Link>{" "}
         shows your running cost both <em>now</em> and <em>from 2028</em> with the{" "}
-        {RATE}p/mile charge included, next to a petrol comparator — so you can
+        {RATE}p/mile charge included, next to a petrol comparator, so you can
         see the real before-and-after for the exact car and mileage you have in
         mind.
       </p>

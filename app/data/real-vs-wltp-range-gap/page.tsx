@@ -174,8 +174,8 @@ export default async function RealVsWltpRangeGap() {
             </p>
             <p>
               The table below shows physics-computed range for each car at three
-              real driving conditions &mdash; mild suburban, cold winter, and
-              motorway cruise &mdash; compared to the official WLTP claim. The
+              real driving conditions, mild suburban, cold winter, and
+              motorway cruise, compared to the official WLTP claim. The
               &ldquo;Gap vs WLTP&rdquo; column tells you how much the sticker
               overstates reality under mild real-world conditions: a gentle 50
               mph cruise at 15&deg;C with typical battery age for a used example.
@@ -188,7 +188,7 @@ export default async function RealVsWltpRangeGap() {
               >
                 HonestRange physics model
               </Link>{" "}
-              using actual vehicle parameters &mdash; mass, aerodynamic drag,
+              using actual vehicle parameters: mass, aerodynamic drag,
               battery chemistry, thermal management, and drivetrain efficiency.
               Each car assumes typical age and mileage for a used example
               (year of introduction to 2026, at 8,000 miles per year).
@@ -275,7 +275,7 @@ export default async function RealVsWltpRangeGap() {
               have high WLTP figures inflated by gentle lab speeds that
               don&apos;t reflect how people actually drive. The lab rewards low
               rolling resistance and efficient powertrains, but it barely
-              penalises aerodynamic drag &mdash; which only really bites at
+              penalises aerodynamic drag, which only really bites at
               higher speeds.
             </p>
             <p>
@@ -285,8 +285,8 @@ export default async function RealVsWltpRangeGap() {
               70 mph on the M1 in February.
             </p>
             <p>
-              Aerodynamically efficient cars &mdash; the Tesla Model 3, the
-              Hyundai Ioniq &mdash; hold up best. Their slippery shapes mean
+              Aerodynamically efficient cars, the Tesla Model 3 and the
+              Hyundai Ioniq, hold up best. Their slippery shapes mean
               real-world range stays closer to the official figure, even at
               motorway speeds and in cold weather.
             </p>

@@ -10,7 +10,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "EV Questions Answered Honestly — Real Data, No Spin",
+  title: "EV Questions Answered Honestly: Real Data, No Spin",
   description:
     "20 real-life questions about electric cars answered with physics and UK data. Charging, cost, winter range and more.",
 };

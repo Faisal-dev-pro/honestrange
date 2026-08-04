@@ -41,7 +41,7 @@ export default function EvInsuranceCostsUk() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             EV insurance runs about 10-15% more than a comparable petrol car. It&apos;s not
-            catastrophic, but it&apos;s real — and there are concrete ways to bring it down.
+            catastrophic, but it&apos;s real, and there are concrete ways to bring it down.
           </p>
         </div>
       </div>
@@ -54,7 +54,7 @@ export default function EvInsuranceCostsUk() {
             <p>
               Average fully comprehensive EV insurance in the UK sits at roughly £654 per year
               in 2026. The equivalent petrol car comes in at around £551–£607, depending on
-              make and model. That&apos;s a gap of 10–15% — noticeable, but not the
+              make and model. That&apos;s a gap of 10–15%: noticeable, but not the
               deal-breaker some headlines suggest.
             </p>
             <p>
@@ -137,8 +137,8 @@ export default function EvInsuranceCostsUk() {
               comfortably afford the higher excess in the event of a claim.
             </p>
             <p>
-              <strong>Install a home charger.</strong> Some insurers view a home charger positively
-              — it means the car is parked on a driveway or in a garage overnight rather than on
+              <strong>Install a home charger.</strong> Some insurers view a home charger positively:
+              it means the car is parked on a driveway or in a garage overnight rather than on
               the street, which lowers theft and vandalism risk.
             </p>
             <p>
@@ -176,7 +176,7 @@ export default function EvInsuranceCostsUk() {
 
             <h2>Insurance in the total cost picture</h2>
             <p>
-              Insurance is one line in your monthly running cost — and it&apos;s worth keeping
+              Insurance is one line in your monthly running cost, and it&apos;s worth keeping
               it in perspective. Even at £654 a year, that&apos;s roughly £55 a month. For most
               drivers who charge at home, the fuel savings alone more than offset the insurance
               premium difference.
@@ -187,8 +187,8 @@ export default function EvInsuranceCostsUk() {
               still well ahead. The insurance gap is real but it doesn&apos;t break the economics.
             </p>
             <p>
-              For the full monthly cost breakdown — energy, insurance, VED, and the coming 2028
-              road charge — check any{" "}
+              For the full monthly cost breakdown, including energy, insurance, VED, and the coming 2028
+              road charge, check any{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>
