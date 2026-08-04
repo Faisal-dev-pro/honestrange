@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getQuestions } from "@/lib/data/catalogue";
 import { AdvisorChat } from "@/components/advisor/AdvisorChat";
 import { Navbar } from "@/components/home/Navbar";
 
 export const metadata: Metadata = {
-  title: "Ask the HonestRange advisor: is an EV right for you?",
+  title: "Is an EV Right for Me? Free Honest Advisor | HonestRange",
   description:
-    "Describe your life and get an honest, physics-backed answer on which used EV fits, what it will really cost, and whether it is worth it.",
+    "Describe your life — commute, budget, parking — and get a physics-backed, honest answer on which used EV fits you.",
 };
 
 export default async function AskPage({
@@ -41,7 +42,7 @@ export default async function AskPage({
         <div className="relative mx-auto max-w-3xl px-5 py-10 pt-24">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-gray-400">
-            <a href="/" className="transition-colors hover:text-emerald-600">Home</a>
+            <Link href="/" className="transition-colors hover:text-emerald-600">Home</Link>
             <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none">
               <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

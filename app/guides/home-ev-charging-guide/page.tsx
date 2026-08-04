@@ -1,0 +1,196 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Navbar } from "@/components/home/Navbar";
+
+// Cluster support article: Charging cluster.
+// Targets: "home EV charging UK guide", "do I need a home charger for EV",
+// "EV charger installation cost UK", "best EV tariff UK", "7kW home charger"
+
+export const metadata: Metadata = {
+  title: "Home EV Charging Guide UK: Costs, Tariffs & What You Need",
+  description:
+    "Everything you need to know about charging an EV at home in the UK — installation, costs, tariffs and how to get the cheapest miles. Honest advice.",
+};
+
+export default function HomeEvChargingGuide() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+
+      {/* Hero */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="mx-auto max-w-3xl px-5 py-12 pt-24">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-gray-400">
+            <Link href="/" className="transition-colors hover:text-emerald-600">Home</Link>
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-gray-700 font-medium">Guide</span>
+          </nav>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-700 px-3 py-1 text-xs font-semibold text-white mb-4">
+            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
+              <path d="M11 2L3 12h7l-1 6 8-10h-7l1-6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Charging
+          </span>
+
+          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
+            Home EV charging in the UK: what you need, what it costs, and how to get the cheapest miles
+          </h1>
+          <p className="mt-4 text-lg text-gray-500 leading-relaxed">
+            A home charger plus a cheap tariff is the single biggest lever on EV running cost.
+            Here&apos;s the honest breakdown of installation, equipment and electricity rates.
+          </p>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="mx-auto max-w-3xl px-5 py-10">
+        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+          <article className="prose-basic">
+            <h2>Do you need a home charger?</h2>
+            <p>
+              You don&apos;t strictly <em>need</em> one — you can technically charge from a
+              three-pin socket. But a dedicated 7 kW home charger charges most cars fully
+              overnight and, critically, unlocks the cheap off-peak EV tariffs that make
+              electric driving genuinely cheap. Without one, you lose the biggest financial
+              advantage of owning an EV.
+            </p>
+            <p>
+              See{" "}
+              <Link href="/questions/do-you-need-a-home-charger-installed" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                do you need a home charger installed?
+              </Link>{" "}
+              for the full picture.
+            </p>
+
+            <h2>Installation: what it costs and what&apos;s involved</h2>
+            <p>
+              A typical 7 kW home charger installation costs between £800 and £1,200 fully
+              fitted. The main variable is cable routing — a simple run from your consumer
+              unit to a driveway wall is the cheapest. If the charger needs to go further or
+              the supply needs upgrading, costs rise.
+            </p>
+            <p>
+              Most installations take half a day. You&apos;ll need off-street parking — a
+              driveway, garage or allocated bay. The installer will check your electrical
+              supply is adequate and register the charger with your distribution network
+              operator.
+            </p>
+
+            <h2>The right tariff: where the savings actually come from</h2>
+            <p>
+              The cheapest EV miles come from a dedicated overnight tariff — sometimes called
+              an &ldquo;EV tariff&rdquo; or an off-peak rate. These give you several hours of
+              electricity at a significantly lower rate than the standard price cap, timed to
+              charge the car while you sleep.
+            </p>
+            <p>
+              The difference is large. On a cheap EV tariff, charging a 60 kWh car from empty
+              costs a few pounds. On the standard rate it costs several times more. And on
+              public rapid chargers it costs more again. This is the single biggest variable
+              in EV running cost — bigger than which car you buy — and it&apos;s why we built
+              the tariff comparison into every{" "}
+              <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                car page
+              </Link>.
+            </p>
+
+            <h2>7 kW vs 22 kW: which speed do you need?</h2>
+            <p>
+              Almost every UK home has a single-phase supply, which limits a home charger to
+              7 kW. That&apos;s plenty — it adds roughly 25–30 miles of range per hour,
+              meaning a full charge overnight is easy for any car up to about 80 kWh.
+            </p>
+            <p>
+              Three-phase 22 kW chargers exist but require a three-phase supply (rare in UK
+              homes) and a car that can accept three-phase AC (also uncommon in the used
+              market). For the vast majority of buyers, 7 kW is the right choice.
+            </p>
+
+            <h2>What if you can&apos;t charge at home?</h2>
+            <p>
+              Without off-street parking, a home charger may not be an option. You can still
+              run an EV — plenty of people do — but your running cost depends heavily on what
+              charging you can access. Workplace AC charging, on-street lamppost chargers,
+              and supermarket destination chargers are the next best options; relying solely
+              on public rapid chargers changes the cost equation significantly.
+            </p>
+            <p>
+              We cover this honestly in{" "}
+              <Link href="/questions/can-i-charge-an-electric-car-without-a-driveway" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                can I charge without a driveway?
+              </Link>{" "}
+              and{" "}
+              <Link href="/questions/should-i-buy-an-ev-if-i-can-only-charge-in-public" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                should I buy an EV if I can only charge in public?
+              </Link>
+            </p>
+
+            <h2>Overnight charging and battery health</h2>
+            <p>
+              Charging slowly at 7 kW overnight is the gentlest thing you can do for an EV
+              battery. It generates less heat than rapid charging and keeps the pack in the
+              moderate state-of-charge range that maximises long-term health. Cars with
+              active liquid cooling handle all charging well; air-cooled cars like the early
+              Nissan Leaf benefit most from slow, overnight sessions.
+            </p>
+            <p>
+              For more on how charging affects battery life, see{" "}
+              <Link href="/questions/how-much-battery-degradation-is-normal-after-5-years" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                how much degradation is normal after 5 years
+              </Link>.
+            </p>
+          </article>
+        </div>
+
+        {/* Cross-links */}
+        <div className="mt-8">
+          <h2 className="text-lg font-bold text-gray-900 mb-4">Related reading</h2>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Link href="/questions/how-much-does-it-cost-to-charge-an-electric-car-at-home" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How much does it cost to charge at home?
+            </Link>
+            <Link href="/questions/whats-the-cheapest-way-to-charge-an-ev-overnight" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Cheapest way to charge an EV overnight
+            </Link>
+            <Link href="/questions/how-long-does-it-take-to-rapid-charge-from-20-to-80-percent" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How long does a rapid charge take?
+            </Link>
+            <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV vs petrol running cost UK
+            </Link>
+          </div>
+        </div>
+
+        {/* Car CTA */}
+        <div className="mt-8 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 p-8 text-center shadow-lg shadow-emerald-600/20">
+          <h2 className="text-xl font-extrabold text-white sm:text-2xl">
+            See how charging choice affects your cost
+          </h2>
+          <p className="mt-2 text-emerald-100">
+            Switch between driveway, on-street and no home charging on any car page to see the real monthly difference.
+          </p>
+          <Link
+            href="/cars"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-all hover:bg-emerald-50"
+          >
+            Browse models
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-100 bg-white py-8">
+        <div className="mx-auto max-w-3xl px-5 text-center text-sm text-gray-400">
+          © {new Date().getFullYear()} HonestRange. Built on physics, not marketing.
+        </div>
+      </footer>
+    </div>
+  );
+}

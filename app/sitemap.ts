@@ -20,6 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/questions"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: url("/methodology"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/2028-mileage-tax"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: url("/guides/ev-range-explained"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-vs-petrol-cost-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/home-ev-charging-guide"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const modelPages: MetadataRoute.Sitemap = vehicles.map((v) => ({

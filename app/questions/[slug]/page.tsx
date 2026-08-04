@@ -25,8 +25,8 @@ export async function generateMetadata({
   const q = await getQuestion(slug);
   if (!q) return { title: "Question not found | HonestRange" };
   return {
-    title: `${q.question} | HonestRange`,
-    description: q.short_answer,
+    title: `${q.question} — Honest Answer | HonestRange`,
+    description: `${q.short_answer} Based on physics-backed UK data. No marketing spin.`,
   };
 }
 
@@ -88,8 +88,16 @@ export default async function QuestionPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const q = await getQuestion(slug);
+  const [q, allQuestions] = await Promise.all([
+    getQuestion(slug),
+    getQuestions(),
+  ]);
   if (!q) notFound();
+
+  // Sibling questions in same category (up to 4, excluding self)
+  const siblings = allQuestions
+    .filter((s) => s.category === q.category && s.slug !== q.slug)
+    .slice(0, 4);
 
   const cleanBody = cleanDashes(q.body_md);
   const cleanShort = cleanDashes(q.short_answer);
@@ -201,49 +209,43 @@ export default async function QuestionPage({
           />
         </div>
 
-        {/* Related actions */}
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Link
-            href="/cars"
-            className="group flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-emerald-200"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-100">
-              <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden>
-                <rect x="2" y="8" width="16" height="8" rx="2" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M5 8V6a3 3 0 016 0v2M11 8V5a3 3 0 016 0v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="6" cy="16" r="2" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="14" cy="16" r="2" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-            </span>
-            <div>
-              <p className="font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">
-                See real range & cost by car
-              </p>
-              <p className="mt-0.5 text-sm text-gray-500">
-                Pick a model and run the numbers
-              </p>
+        {/* Related questions from same category — cluster internal linking */}
+        {siblings.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">Related questions</h2>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {siblings.map((s) => (
+                <Link
+                  key={s.slug}
+                  href={`/questions/${s.slug}`}
+                  className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+                >
+                  {s.question}
+                </Link>
+              ))}
             </div>
-          </Link>
+          </div>
+        )}
 
-          <Link
-            href="/questions"
-            className="group flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-gray-200"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-400 transition-colors group-hover:bg-gray-100 group-hover:text-gray-600">
-              <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden>
-                <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M7.5 7.5a2.5 2.5 0 014.38 1.67c0 1.5-2.38 1.88-2.38 3.33M10 15h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <div>
-              <p className="font-semibold text-gray-900 group-hover:text-gray-700 transition-colors">
-                More questions
-              </p>
-              <p className="mt-0.5 text-sm text-gray-500">
-                Browse all answered topics
-              </p>
-            </div>
-          </Link>
+        {/* Run the numbers on popular models */}
+        <div className="mt-8">
+          <h2 className="text-lg font-bold text-gray-900 mb-4">See the numbers for these cars</h2>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <Link href="/cars/nissan-leaf-40-2018" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors text-center">
+              Nissan Leaf 40 kWh
+            </Link>
+            <Link href="/cars/tesla-model-3-srplus-2019" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors text-center">
+              Tesla Model 3
+            </Link>
+            <Link href="/cars/kia-e-niro-64-2019" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors text-center">
+              Kia e-Niro 64 kWh
+            </Link>
+          </div>
+          <p className="mt-3 text-center">
+            <Link href="/cars" className="text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors">
+              Browse all {allQuestions.length > 0 ? "15" : ""} models →
+            </Link>
+          </p>
         </div>
 
         {/* Methodology link */}

@@ -7,9 +7,9 @@ import { constants } from "@/lib/physics";
 // page never drifts from what the cost model actually applies.
 
 export const metadata: Metadata = {
-  title: "The 2028 pay-per-mile EV road tax (3p/mile) explained | HonestRange",
+  title: "2028 EV Road Tax Explained: 3p/Mile Cost Calculator",
   description:
-    "What the expected 3p-per-mile charge on electric cars from April 2028 means for your running costs, with a worked example.",
+    "What the expected 3p-per-mile charge on electric cars from 2028 means for your running costs, with worked examples by car model.",
 };
 
 const RATE = constants.EVED_PENCE_PER_MILE; // pence per mile

@@ -20,9 +20,9 @@ import { CarsGrid, type ComputedCar } from "@/components/cars/CarsGrid";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "Used electric cars — real range & running cost | HonestRange",
+  title: "Used Electric Cars UK: Real Range & Cost Compared",
   description:
-    "Physics-based real-world range and personalised running cost for popular used EVs.",
+    "Compare 15 popular used EVs by real winter range and monthly running cost. Filter by budget, range or size. Physics, not guesswork.",
 };
 
 async function computeAllCars(): Promise<ComputedCar[]> {
@@ -80,7 +80,7 @@ export default async function CarsIndex() {
             <span className="text-gray-700 font-medium">Electric cars</span>
           </nav>
           <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-            Used electric cars
+            Used electric cars: real range &amp; running cost compared
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-gray-500">
             Real range and running cost, computed by the physics model and

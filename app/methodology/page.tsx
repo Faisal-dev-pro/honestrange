@@ -10,9 +10,9 @@ import { Navbar } from "@/components/home/Navbar";
 // true today (SPEC §11).
 
 export const metadata: Metadata = {
-  title: "Methodology: how HonestRange works out real range & cost",
+  title: "How We Calculate Real EV Range | HonestRange Method",
   description:
-    "The equations, constants, data sources and validation status behind every HonestRange figure.",
+    "The equations, constants, data sources and validation behind every HonestRange figure. Open methodology from a BEV powertrain researcher.",
 };
 
 const c = constants;

@@ -45,10 +45,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const v = await getVehicle(slug);
   if (!v) return { title: "Car not found | HonestRange" };
-  const title = `${v.year_from} ${v.make} ${v.model} real range & running cost (2026 data)`;
+  const title = `${v.year_from} ${v.make} ${v.model} Real Range & Running Cost (2026)`;
   return {
     title,
-    description: `Physics-based real-world range and personalised running cost for the ${v.year_from} ${v.make} ${v.model} ${v.variant}, degradation-adjusted for age and mileage.`,
+    description: `Physics-based winter range, personalised running cost and degradation data for the ${v.year_from} ${v.make} ${v.model}. Honest numbers, not WLTP.`,
   };
 }
 
@@ -81,10 +81,50 @@ export default async function ModelPage({
   const summary = derive(vp, profile, tariffs, initial);
   const winter = summary.rangeCards.find((c) => c.key === "winter");
   const gradient = BRAND_GRADIENTS[vehicle.make] || FALLBACK_GRADIENT;
+  const label = `${vehicle.year_from} ${vehicle.make} ${vehicle.model}`;
+
+  // Model-specific FAQPage JSON-LD for rich results.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `What is the real winter range of the ${label}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: winter
+            ? `The ${label} achieves approximately ${Math.round(winter.miles)} miles of real-world winter range, computed using physics-based modelling with degradation adjustment — not the WLTP figure.`
+            : `See the HonestRange physics-based estimate on this page.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How much does a ${label} cost to run per month?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Based on typical UK home charging rates and average mileage, the ${label} costs approximately £${summary.costNow.monthly_total_gbp.toFixed(0)} per month to run, including electricity and standing costs.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How much battery degradation is normal for a ${label}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `At typical used age and mileage, the ${label} retains approximately ${Math.round(summary.soh * 100)}% of its original battery capacity (state of health), based on the ${vehicle.chemistry} chemistry degradation profile.`,
+        },
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       {/* Hero */}
       <div className="relative overflow-hidden bg-white border-b border-gray-100">
@@ -302,6 +342,25 @@ export default async function ModelPage({
               </p>
             </div>
           </Link>
+        </div>
+
+        {/* Related questions — internal cross-links for cluster SEO */}
+        <div className="mt-8">
+          <h2 className="text-lg font-bold text-gray-900 mb-4">Related questions</h2>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Link href="/questions/how-much-range-do-you-lose-in-an-ev-in-winter" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How much range do EVs lose in winter?
+            </Link>
+            <Link href="/questions/how-much-does-it-cost-to-charge-an-electric-car-at-home" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How much does it cost to charge at home?
+            </Link>
+            <Link href="/questions/how-much-battery-degradation-is-normal-after-5-years" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How much battery degradation is normal?
+            </Link>
+            <Link href="/questions/is-an-electric-car-cheaper-than-petrol-in-the-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Is an EV cheaper than petrol in the UK?
+            </Link>
+          </div>
         </div>
 
         {/* Second ad slot */}

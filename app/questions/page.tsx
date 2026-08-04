@@ -10,9 +10,9 @@ import { Navbar } from "@/components/home/Navbar";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "Real life, real answers about electric cars | HonestRange",
+  title: "EV Questions Answered Honestly — Real Data, No Spin",
   description:
-    "Honest, physics-led answers to the everyday questions about running a used electric car in the UK: cost, winter range, charging and more.",
+    "20 real-life questions about electric cars answered with physics and UK data. Charging, cost, winter range and more.",
 };
 
 /* Category config: label, icon, gradient, description */
@@ -76,9 +76,25 @@ export default async function QuestionsIndex() {
 
   const totalQuestions = questions.length;
 
+  // FAQPage JSON-LD with all questions for rich results.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.short_answer },
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       {/* Hero */}
       <div className="relative overflow-hidden bg-white border-b border-gray-100">
@@ -113,7 +129,7 @@ export default async function QuestionsIndex() {
             </span>
             <div>
               <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                Real life, real answers
+                Real-life EV questions, answered with physics
               </h1>
               <p className="mt-3 max-w-2xl text-lg text-gray-500">
                 Straight answers to the questions people actually ask before going

@@ -26,9 +26,9 @@ import { PageTransition } from "@/components/home/PageTransition";
 export const revalidate = 604800; // weekly
 
 export const metadata: Metadata = {
-  title: "HonestRange - real EV range and running cost, computed not copied",
+  title: "HonestRange: Real EV Range & Running Cost (UK 2026)",
   description:
-    "The only UK site that turns physics-based range into what it costs you. Degradation-adjusted range and personalised running cost for used electric cars.",
+    "Physics-based real-world range for 15 used EVs. Degradation-adjusted, personalised to your life. Not WLTP — the honest numbers.",
 };
 
 /** Engine-computed headline figures for the featured strip. */

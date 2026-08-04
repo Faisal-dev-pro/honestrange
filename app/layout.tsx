@@ -11,6 +11,40 @@ export const metadata: Metadata = {
     "The only UK site that turns physics-based range into what it costs you.",
 };
 
+// Site-wide structured data for SEO and AEO (Answer Engine Optimisation).
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "HonestRange",
+      url: SITE_URL,
+      description:
+        "Physics-based real-world range and running cost for UK used electric cars.",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/cars?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      name: "HonestRange",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      description:
+        "The only UK site that computes real EV range and running cost from physics, not WLTP.",
+      founder: {
+        "@type": "Person",
+        name: "F S Khan",
+        jobTitle: "BEV Powertrain Researcher",
+        url: "https://orcid.org/0009-0000-8392-0280",
+      },
+      sameAs: ["https://github.com/Faisal-dev-pro"],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -18,6 +52,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-GB" className={GeistSans.variable}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
+      </head>
       <body className="font-body text-gray-900 antialiased">
         {/* Fail-open for the framer-motion scroll reveals: with no JS the reveal
             never runs, so force the fade-up targets visible (CLAUDE.md credibility -
