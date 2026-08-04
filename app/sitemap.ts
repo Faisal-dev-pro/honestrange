@@ -23,6 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/guides/ev-range-explained"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/guides/ev-vs-petrol-cost-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/guides/home-ev-charging-guide"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-tariffs-compared"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-grants-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-insurance-costs-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/best-used-evs-under-15k"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/uk-charging-networks-compared"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-road-trip-planning-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/data/real-vs-wltp-range-gap"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const modelPages: MetadataRoute.Sitemap = vehicles.map((v) => ({
