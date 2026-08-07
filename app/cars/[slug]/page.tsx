@@ -280,6 +280,111 @@ export default async function ModelPage({
           />
         </div>
 
+        {/* 3-year ownership cost breakdown */}
+        <div className="mt-10 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+              <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden>
+                <path d="M10 2v16M14 5H8a3 3 0 000 6h4a3 3 0 010 6H5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h2 className="text-xl font-extrabold text-gray-900">3-year ownership cost</h2>
+              <p className="text-sm text-gray-500">Purchase, running cost, insurance, maintenance and depreciation</p>
+            </div>
+          </div>
+
+          {(() => {
+            const years = 3;
+            const purchasePrice = vehicle.typical_used_price_gbp ?? 15000;
+            const annualElectricity = summary.costNow.monthly_energy_gbp * 12;
+            const annualVed = 195;
+            const annualInsurance = 600;
+            const annualMaintenance = 300;
+            const annualDepreciation = purchasePrice * 0.10;
+            const totalEv = purchasePrice + (annualElectricity + annualVed + annualInsurance + annualMaintenance + annualDepreciation) * years;
+
+            const petrolPurchase = 12000;
+            const petrolFuelAnnual = summary.costNow.monthly_petrol_comparator_gbp * 12;
+            const petrolVed = 195;
+            const petrolInsurance = 700;
+            const petrolMaintenance = 600;
+            const petrolDepreciation = petrolPurchase * 0.15;
+            const totalPetrol = petrolPurchase + (petrolFuelAnnual + petrolVed + petrolInsurance + petrolMaintenance + petrolDepreciation) * years;
+
+            const saving = totalPetrol - totalEv;
+            const monthlySaving = saving / (years * 12);
+
+            const costRows = [
+              { label: "Purchase price", ev: purchasePrice, petrol: petrolPurchase },
+              { label: "Fuel / electricity", ev: annualElectricity * years, petrol: petrolFuelAnnual * years },
+              { label: "Road tax (VED)", ev: annualVed * years, petrol: petrolVed * years },
+              { label: "Insurance (est.)", ev: annualInsurance * years, petrol: petrolInsurance * years },
+              { label: "Maintenance (est.)", ev: annualMaintenance * years, petrol: petrolMaintenance * years },
+              { label: "Depreciation (est.)", ev: annualDepreciation * years, petrol: petrolDepreciation * years },
+            ];
+
+            return (
+              <>
+                <div className="space-y-2">
+                  {costRows.map((row) => {
+                    const cheaper = row.ev <= row.petrol ? "ev" : "petrol";
+                    return (
+                      <div key={row.label} className="grid grid-cols-3 items-center gap-2 rounded-lg border border-gray-50 px-4 py-2.5">
+                        <p className="text-sm text-gray-600">{row.label}</p>
+                        <p className={`text-sm font-semibold text-right ${cheaper === "ev" ? "text-emerald-600" : "text-gray-900"}`}>
+                          {gbp(Math.round(row.ev))}
+                        </p>
+                        <p className={`text-sm font-semibold text-right ${cheaper === "petrol" ? "text-emerald-600" : "text-gray-900"}`}>
+                          {gbp(Math.round(row.petrol))}
+                        </p>
+                      </div>
+                    );
+                  })}
+                  {/* Headers */}
+                  <div className="grid grid-cols-3 items-center gap-2 px-4 pb-0 pt-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Category</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 text-right">This EV</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 text-right">Petrol (avg)</p>
+                  </div>
+                  {/* Totals */}
+                  <div className="grid grid-cols-3 items-center gap-2 rounded-lg bg-gray-50 px-4 py-3 mt-2">
+                    <p className="text-sm font-bold text-gray-900">3-year total</p>
+                    <p className="text-sm font-extrabold text-right text-emerald-600">{gbp(Math.round(totalEv))}</p>
+                    <p className="text-sm font-extrabold text-right text-gray-900">{gbp(Math.round(totalPetrol))}</p>
+                  </div>
+                </div>
+
+                {saving > 0 ? (
+                  <div className="mt-6 rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5">
+                    <p className="text-sm font-semibold text-emerald-700">
+                      Estimated saving vs petrol: {gbp(Math.round(saving))} over 3 years ({gbp(Math.round(monthlySaving))}/month)
+                    </p>
+                    <p className="mt-1 text-xs text-gray-500">
+                      Based on 8,000 miles/year with home charging. Insurance and maintenance are UK average estimates.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-6 rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
+                    <p className="text-sm font-semibold text-amber-700">
+                      This EV costs roughly the same as petrol over 3 years. Running costs are lower, but the higher purchase price offsets the saving.
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-4 text-center">
+                  <Link
+                    href={`/compare`}
+                    className="text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
+                  >
+                    Customise this comparison with your own numbers →
+                  </Link>
+                </div>
+              </>
+            );
+          })()}
+        </div>
+
         {/* Next steps */}
         <div className="mt-10">
           <div className="flex items-center gap-3 mb-6">

@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/questions"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: url("/methodology"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/2028-mileage-tax"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: url("/compare"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: url("/guides"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: url("/guides/ev-range-explained"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/guides/ev-vs-petrol-cost-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
