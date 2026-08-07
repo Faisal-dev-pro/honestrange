@@ -31,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/guides/uk-charging-networks-compared"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/guides/ev-road-trip-planning-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/data/real-vs-wltp-range-gap"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: url("/guides/best-ev-chargers-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/guides/ev-leasing-vs-buying-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const modelPages: MetadataRoute.Sitemap = vehicles.map((v) => ({

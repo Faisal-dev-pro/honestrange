@@ -22,7 +22,7 @@ export const revalidate = 604800;
 export const metadata: Metadata = {
   title: "Used Electric Cars UK: Real Range & Cost Compared",
   description:
-    "Compare 15 popular used EVs by real winter range and monthly running cost. Filter by budget, range or size. Physics, not guesswork.",
+    "Compare 18 popular used EVs by real winter range and monthly running cost. Filter by budget, range, SUV or size. Physics, not guesswork.",
 };
 
 async function computeAllCars(): Promise<ComputedCar[]> {

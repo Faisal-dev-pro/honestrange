@@ -14,6 +14,8 @@ const CITY_SLUGS = new Set([
   "peugeot-e208-50-2019",
   "vauxhall-corsa-e-50-2020",
   "vw-e-golf-36-2017",
+  "byd-dolphin-60-2023",
+  "dacia-spring-25-2024",
 ]);
 
 const FAMILY_SLUGS = new Set([
@@ -26,14 +28,24 @@ const FAMILY_SLUGS = new Set([
   "tesla-model-3-lr-2019",
   "nissan-leaf-eplus-62-2019",
   "kia-soul-ev-64-2020",
+  "byd-atto3-60-2022",
 ]);
 
-type FilterKey = "all" | "budget" | "range" | "family" | "city";
+const SUV_SLUGS = new Set([
+  "kia-e-niro-64-2019",
+  "hyundai-kona-electric-64-2018",
+  "mg-zs-ev-44-2019",
+  "kia-soul-ev-64-2020",
+  "byd-atto3-60-2022",
+]);
+
+type FilterKey = "all" | "budget" | "range" | "family" | "city" | "suv";
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All EVs" },
   { key: "budget", label: "Under £200/mo" },
   { key: "range", label: "150+ mi range" },
+  { key: "suv", label: "SUVs" },
   { key: "family", label: "Family size" },
   { key: "city", label: "City cars" },
 ];
@@ -51,6 +63,8 @@ const BRAND_GRADIENTS: Record<string, string> = {
   VW: "from-indigo-500 to-indigo-700",
   Peugeot: "from-blue-600 to-blue-800",
   Vauxhall: "from-red-600 to-red-800",
+  BYD: "from-teal-500 to-teal-700",
+  Dacia: "from-cyan-600 to-cyan-800",
 };
 const FALLBACK_GRADIENT = "from-emerald-500 to-emerald-700";
 
@@ -91,6 +105,8 @@ function matchesFilter(car: ComputedCar, filter: FilterKey): boolean {
       return FAMILY_SLUGS.has(car.slug);
     case "city":
       return CITY_SLUGS.has(car.slug);
+    case "suv":
+      return SUV_SLUGS.has(car.slug);
   }
 }
 

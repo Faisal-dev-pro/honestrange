@@ -400,6 +400,82 @@ export const VEHICLES: VehicleSeed[] = [
     tow_rated: false,
     typical_used_price_gbp: 18000,
   },
+
+  // --- Additional vehicles: BYD and Dacia, added to cover trending search
+  // demand. Same provisional status — every coefficient below is best-effort
+  // from manufacturer specs and public data, pending author review.
+  {
+    slug: "byd-dolphin-60-2023",
+    make: "BYD",
+    model: "Dolphin",
+    variant: "60.4 kWh Comfort/Design",
+    year_from: 2023,
+    year_to: null,
+    battery_gross_kwh: 62,
+    battery_usable_kwh: 60.4,
+    chemistry: "LFP",
+    thermal_mgmt: "liquid",
+    heater_type: "heat_pump",
+    mass_kg: 1733,
+    drag_cd: 0.301,
+    frontal_area_m2: 2.28, // estimated from width 1770mm × height 1570mm × 0.82
+    rolling_crr: 0.009,
+    drivetrain_eff: 0.9,
+    regen_eff: 0.65,
+    onboard_ac_kw: 11,
+    dc_max_kw: 88,
+    wltp_miles: 265, // 427 km WLTP
+    tow_rated: false,
+    typical_used_price_gbp: 18000,
+  },
+  {
+    slug: "byd-atto3-60-2022",
+    make: "BYD",
+    model: "Atto 3",
+    variant: "60.5 kWh",
+    year_from: 2022,
+    year_to: null,
+    battery_gross_kwh: 62,
+    battery_usable_kwh: 60.5,
+    chemistry: "LFP",
+    thermal_mgmt: "liquid",
+    heater_type: "heat_pump",
+    mass_kg: 1825,
+    drag_cd: 0.31, // compact SUV body — review
+    frontal_area_m2: 2.48, // estimated from width 1875mm × height 1615mm × 0.82
+    rolling_crr: 0.009,
+    drivetrain_eff: 0.9,
+    regen_eff: 0.65,
+    onboard_ac_kw: 11,
+    dc_max_kw: 89,
+    wltp_miles: 261, // 420 km WLTP
+    tow_rated: false,
+    typical_used_price_gbp: 19000,
+  },
+  {
+    slug: "dacia-spring-25-2024",
+    make: "Dacia",
+    model: "Spring",
+    variant: "Electric 45 (25 kWh)",
+    year_from: 2024,
+    year_to: null,
+    battery_gross_kwh: 26.8,
+    battery_usable_kwh: 25,
+    chemistry: "LFP", // 2024 facelift uses LFP
+    thermal_mgmt: "air", // no active liquid battery cooling — review
+    heater_type: "ptc",
+    mass_kg: 1009,
+    drag_cd: 0.33, // tall, blunt city car shape — review
+    frontal_area_m2: 2.02, // estimated from width 1583mm × height 1519mm × 0.84
+    rolling_crr: 0.01, // small 14-inch wheels, economy tyres
+    drivetrain_eff: 0.89,
+    regen_eff: 0.6, // limited regen on budget drivetrain — review
+    onboard_ac_kw: 6.6,
+    dc_max_kw: 34,
+    wltp_miles: 140, // 225 km WLTP
+    tow_rated: false,
+    typical_used_price_gbp: 9000,
+  },
 ];
 
 export interface DegradationProfileSeed {
@@ -459,6 +535,18 @@ export const DEGRADATION_PROFILES: DegradationProfileSeed[] = [
     floor_pct: 75,
     source:
       "PROVISIONAL — approx. from Tesla fleet degradation reports (liquid-cooled NCA); pending author review",
+  },
+  // LFP + air-cooled (Dacia Spring). Higher degradation than liquid-cooled LFP
+  // due to lack of active thermal management, but LFP chemistry still more
+  // resilient than air-cooled NMC (Leaf).
+  {
+    chemistry: "LFP",
+    thermal_mgmt: "air",
+    annual_pct_base: 2.0,
+    annual_pct_fastcharge: 3.2,
+    floor_pct: 75,
+    source:
+      "PROVISIONAL — estimated from LFP air-cooled packs (higher than liquid-cooled LFP, lower than air-cooled NMC); pending author review",
   },
 ];
 

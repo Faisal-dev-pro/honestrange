@@ -5,14 +5,14 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "EV Guides UK: Honest Advice on Range, Cost & Charging",
   description:
-    "In-depth guides on electric car ownership in the UK — real range, running cost, charging, tariffs, grants and more. Physics-based, not marketing.",
+    "In-depth guides on electric car ownership in the UK: real range, running cost, charging, tariffs, grants and more. Physics-based, not marketing.",
 };
 
 const GUIDES = [
   {
     href: "/guides/ev-range-explained",
     title: "Real EV range explained",
-    description: "What actually determines how far you’ll go on a charge — speed, temperature, battery age and driving style.",
+    description: "What actually determines how far you’ll go on a charge: speed, temperature, battery age and driving style.",
     badge: "Range",
     badgeColor: "from-sky-500 to-sky-700",
   },
@@ -33,14 +33,14 @@ const GUIDES = [
   {
     href: "/guides/ev-tariffs-compared",
     title: "Best EV tariffs UK 2026",
-    description: "Compare off-peak EV charging rates from every major supplier — EDF, Octopus, E.ON, OVO and more.",
+    description: "Compare off-peak EV charging rates from every major supplier: EDF, Octopus, E.ON, OVO and more.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-grants-uk",
     title: "EV grants & incentives UK 2026",
-    description: "Every discount available — plug-in grant, chargepoint grant, salary sacrifice, BIK and Clean Air Zones.",
+    description: "Every discount available: plug-in grant, chargepoint grant, salary sacrifice, BIK and Clean Air Zones.",
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
@@ -61,14 +61,14 @@ const GUIDES = [
   {
     href: "/guides/uk-charging-networks-compared",
     title: "UK charging networks compared",
-    description: "Tesla, BP Pulse, InstaVolt, Ionity, Gridserve, Osprey — real prices per kWh and what to expect.",
+    description: "Tesla, BP Pulse, InstaVolt, Ionity, Gridserve, Osprey. Real prices per kWh and what to expect.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-road-trip-planning-uk",
     title: "EV road trip planning UK",
-    description: "Practical guide to long EV journeys — route planning, the 10–80% rule, and what experienced drivers actually do.",
+    description: "Practical guide to long EV journeys: route planning, the 10–80% rule, and what experienced drivers actually do.",
     badge: "Practical",
     badgeColor: "from-violet-500 to-violet-700",
   },
@@ -78,6 +78,20 @@ const GUIDES = [
     description: "Every used EV ranked by how much the WLTP figure overstates real-world range. Live physics-computed data.",
     badge: "Data",
     badgeColor: "from-sky-500 to-sky-700",
+  },
+  {
+    href: "/guides/best-ev-chargers-uk",
+    title: "Best home EV chargers UK 2026",
+    description: "Ohme, Zappi, Wallbox, Hypervolt and Pod Point compared. Real prices, smart tariff support, and which one saves you the most.",
+    badge: "Charging",
+    badgeColor: "from-amber-500 to-amber-700",
+  },
+  {
+    href: "/guides/ev-leasing-vs-buying-uk",
+    title: "EV leasing vs buying UK",
+    description: "Salary sacrifice, PCP, personal lease or buying used. Real cost comparisons with BIK rates and total four-year spend.",
+    badge: "Cost",
+    badgeColor: "from-emerald-500 to-emerald-700",
   },
 ] as const;
 

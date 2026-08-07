@@ -243,7 +243,7 @@ export default async function QuestionPage({
           </div>
           <p className="mt-3 text-center">
             <Link href="/cars" className="text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors">
-              Browse all {allQuestions.length > 0 ? "15" : ""} models →
+              Browse all {allQuestions.length > 0 ? "18" : ""} models →
             </Link>
           </p>
         </div>
