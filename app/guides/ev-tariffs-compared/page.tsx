@@ -221,7 +221,11 @@ export default function EvTariffsCompared() {
               Whatever you choose, the key point is this: <em>any</em> dedicated EV tariff
               is dramatically cheaper than the standard rate, and incomparably cheaper than
               public rapid charging. Getting onto one, any one, is the single most
-              impactful thing you can do to reduce your EV running cost.
+              impactful thing you can do to reduce your{" "}
+              <Link href="/questions/how-much-does-it-cost-to-run-an-ev-per-month" className="text-emerald-600 hover:text-emerald-700 font-medium">EV running cost</Link>.
+              Use the{" "}
+              <Link href="/compare" className="text-emerald-600 hover:text-emerald-700 font-medium">TCO comparison tool</Link>{" "}
+              to see how tariff choice affects the total cost of ownership.
             </p>
           </article>
         </div>
@@ -241,6 +245,12 @@ export default function EvTariffsCompared() {
             </Link>
             <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV vs petrol running cost UK
+            </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              TCO comparison tool
+            </Link>
+            <Link href="/questions/how-much-does-it-cost-to-run-an-ev-per-month" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How much does it cost to run an EV per month?
             </Link>
           </div>
         </div>

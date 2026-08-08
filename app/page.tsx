@@ -28,7 +28,7 @@ export const revalidate = 604800; // weekly
 export const metadata: Metadata = {
   title: "HonestRange: Real EV Range & Running Cost (UK 2026)",
   description:
-    "Physics-based real-world range for 15 used EVs. Degradation-adjusted, personalised to your life. Not WLTP — the honest numbers.",
+    "Physics-based real-world range for 15 used EVs. Degradation-adjusted, personalised to your life. Not WLTP. The honest numbers.",
 };
 
 /** Engine-computed headline figures for the featured strip. */
@@ -287,7 +287,7 @@ export default async function Home() {
                       Guides &amp; data
                     </h2>
                     <p className="mt-2 max-w-xl text-gray-500">
-                      In-depth articles on EV ownership — range, cost, charging
+                      In-depth articles on EV ownership: range, cost, charging
                       and more.
                     </p>
                   </div>
@@ -341,7 +341,7 @@ export default async function Home() {
                     EV vs petrol running cost
                   </p>
                   <p className="mt-1 text-sm text-gray-500">
-                    The honest comparison — it depends on where you charge.
+                    The honest comparison: it depends on where you charge.
                   </p>
                 </Link>
                 <Link

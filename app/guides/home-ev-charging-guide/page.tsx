@@ -69,7 +69,9 @@ export default function HomeEvChargingGuide() {
             <h2>Installation: what it costs and what&apos;s involved</h2>
             <p>
               A typical 7 kW home charger installation costs between £800 and £1,200 fully
-              fitted. The main variable is cable routing: a simple run from your consumer
+              fitted. The{" "}
+              <Link href="/guides/ev-grants-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">EV chargepoint grant</Link>{" "}
+              can knock up to £350 off that if you qualify. The main variable is cable routing: a simple run from your consumer
               unit to a driveway wall is the cheapest. If the charger needs to go further or
               the supply needs upgrading, costs rise.
             </p>
@@ -83,7 +85,9 @@ export default function HomeEvChargingGuide() {
             <h2>The right tariff: where the savings actually come from</h2>
             <p>
               The cheapest EV miles come from a dedicated overnight tariff, sometimes called
-              an &ldquo;EV tariff&rdquo; or an off-peak rate. These give you several hours of
+              an &ldquo;EV tariff&rdquo; or an off-peak rate. See our{" "}
+              <Link href="/guides/ev-tariffs-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">EV tariffs comparison</Link>{" "}
+              for a full side-by-side of the main UK options. These give you several hours of
               electricity at a significantly lower rate than the standard price cap, timed to
               charge the car while you sleep.
             </p>
@@ -101,8 +105,10 @@ export default function HomeEvChargingGuide() {
             <h2>7 kW vs 22 kW: which speed do you need?</h2>
             <p>
               Almost every UK home has a single-phase supply, which limits a home charger to
-              7 kW. That&apos;s plenty. It adds roughly 25–30 miles of range per hour,
+              7 kW. That&apos;s plenty. It adds roughly 25 to 30 miles of range per hour,
               meaning a full charge overnight is easy for any car up to about 80 kWh.
+              For help choosing hardware, see our{" "}
+              <Link href="/guides/best-ev-chargers-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">best EV chargers guide</Link>.
             </p>
             <p>
               Three-phase 22 kW chargers exist but require a three-phase supply (rare in UK
@@ -161,6 +167,18 @@ export default function HomeEvChargingGuide() {
             </Link>
             <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV vs petrol running cost UK
+            </Link>
+            <Link href="/guides/best-ev-chargers-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best EV chargers UK
+            </Link>
+            <Link href="/guides/ev-tariffs-compared" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV tariffs compared
+            </Link>
+            <Link href="/guides/ev-grants-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV grants guide
+            </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              TCO comparison tool
             </Link>
           </div>
         </div>

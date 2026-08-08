@@ -52,7 +52,9 @@ export default function EvVsPetrolCostUk() {
           <article className="prose-basic">
             <h2>The tariff decides everything</h2>
             <p>
-              If you charge at home on a cheap overnight EV tariff, an electric car is
+              If you charge at home on a cheap overnight{" "}
+              <Link href="/guides/ev-tariffs-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">EV tariff</Link>,
+              an electric car is
               dramatically cheaper per mile than petrol. A typical EV on off-peak home rates
               costs a few pence per mile for energy; a 40 mpg petrol car at current pump prices
               costs several times that.
@@ -159,6 +161,21 @@ export default function EvVsPetrolCostUk() {
             </Link>
             <Link href="/guides/ev-range-explained" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               Real EV range explained
+            </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              TCO comparison tool
+            </Link>
+            <Link href="/guides/ev-grants-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV grants guide
+            </Link>
+            <Link href="/guides/ev-leasing-vs-buying-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Leasing vs buying an EV
+            </Link>
+            <Link href="/guides/ev-insurance-costs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV insurance costs UK
+            </Link>
+            <Link href="/guides/ev-tariffs-compared" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV tariffs compared
             </Link>
           </div>
         </div>

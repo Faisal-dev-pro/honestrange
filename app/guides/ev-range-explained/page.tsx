@@ -62,7 +62,9 @@ export default function EvRangeExplained() {
               Real range depends on four physical variables the lab ignores or softens: your
               actual speed, the outside temperature, your heating or cooling demand, and the
               age of the battery. HonestRange computes each one from first principles rather
-              than discounting WLTP by a flat percentage.
+              than discounting WLTP by a flat percentage. See the{" "}
+              <Link href="/data/real-vs-wltp-range-gap" className="text-emerald-600 hover:text-emerald-700 font-medium">real vs WLTP range gap data</Link>{" "}
+              for how much the gap varies across models.
             </p>
 
             <h2>The physics: speed, drag and mass</h2>
@@ -132,7 +134,11 @@ export default function EvRangeExplained() {
               <Link href="/questions/how-far-can-an-electric-car-really-go-on-the-motorway" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 how far can an EV go on the motorway
               </Link>{" "}
-              for a worked example.
+              for a worked example, or our{" "}
+              <Link href="/guides/ev-road-trip-planning-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                EV road trip planning guide
+              </Link>{" "}
+              for practical long-distance advice.
             </p>
 
             <h2>What you can control</h2>
@@ -165,6 +171,15 @@ export default function EvRangeExplained() {
             </Link>
             <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV vs petrol running cost in the UK
+            </Link>
+            <Link href="/data/real-vs-wltp-range-gap" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Real vs WLTP range gap data
+            </Link>
+            <Link href="/guides/ev-road-trip-planning-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV road trip planning UK
+            </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              TCO comparison tool
             </Link>
           </div>
         </div>

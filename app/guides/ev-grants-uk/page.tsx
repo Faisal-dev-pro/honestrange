@@ -4,12 +4,13 @@ import { Navbar } from "@/components/home/Navbar";
 
 // Cluster support article: Cost cluster.
 // Targets: "EV grants UK 2026", "electric car grant UK", "EV incentives UK",
-// "chargepoint grant", "salary sacrifice EV", "company car BIK EV"
+// "chargepoint grant", "salary sacrifice EV", "company car BIK EV",
+// "EV tax benefits UK", "electric car scheme through work", "EV BIK rates"
 
 export const metadata: Metadata = {
-  title: "EV Grants & Incentives UK 2026: Every Discount Available",
+  title: "EV Grants & Incentives UK 2026: Every Discount Still Available",
   description:
-    "Every UK electric car grant and tax incentive in one place. Chargepoint grants, workplace scheme, BIK rates, salary sacrifice, Clean Air Zones.",
+    "Complete list of UK electric car grants, tax breaks and incentives for 2026. Chargepoint grants, BIK rates by year, salary sacrifice savings, Clean Air Zone exemptions and Scotland loans.",
 };
 
 export default function EvGrantsUk() {
@@ -37,12 +38,13 @@ export default function EvGrantsUk() {
           </span>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
-            EV grants and incentives UK: every discount available in 2026
+            Electric car grants, tax breaks and incentives UK 2026: every discount still available
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            There&apos;s more financial help for going electric than most people realise.
-            Here&apos;s everything currently available: grants, tax breaks, salary sacrifice
-            and local exemptions, in one honest list.
+            There is more financial help for going electric than most people realise.
+            Here is everything currently available, from the new vehicle grant to salary sacrifice
+            BIK savings, chargepoint grants, Clean Air Zone exemptions and Scotland interest-free
+            loans, in one honest, up-to-date list.
           </p>
         </div>
       </div>
@@ -51,6 +53,56 @@ export default function EvGrantsUk() {
       <div className="mx-auto max-w-3xl px-5 py-10">
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <article className="prose-basic">
+            {/* At-a-glance summary table */}
+            <div className="mb-8 overflow-x-auto rounded-xl border border-gray-100">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-gray-50">
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">Incentive</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">Worth up to</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">Who qualifies</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-50">
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">EV purchase grant</td>
+                    <td className="px-4 py-3 text-gray-700">£3,750 off</td>
+                    <td className="px-4 py-3 text-gray-500">New BEVs under £37,000 list price</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">Home chargepoint grant</td>
+                    <td className="px-4 py-3 text-gray-700">£500 off install</td>
+                    <td className="px-4 py-3 text-gray-500">Renters and flat owners only</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">Workplace Charging Scheme</td>
+                    <td className="px-4 py-3 text-gray-700">£500 per socket (up to 40)</td>
+                    <td className="px-4 py-3 text-gray-500">Businesses, charities, public sector</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">BIK company car tax</td>
+                    <td className="px-4 py-3 text-gray-700">3% rate (vs 20%+ petrol)</td>
+                    <td className="px-4 py-3 text-gray-500">Company car drivers</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">Salary sacrifice</td>
+                    <td className="px-4 py-3 text-gray-700">30 to 40% saving vs private lease</td>
+                    <td className="px-4 py-3 text-gray-500">Employees (salary must stay above NMW)</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">Clean Air Zone exemption</td>
+                    <td className="px-4 py-3 text-gray-700">£8 to £50/day saved</td>
+                    <td className="px-4 py-3 text-gray-500">EV drivers entering CAZ cities</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-gray-900">Scotland interest-free loan</td>
+                    <td className="px-4 py-3 text-gray-700">Up to £28,000 (0% APR)</td>
+                    <td className="px-4 py-3 text-gray-500">Scottish residents (new and used EVs)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
             <h2>Electric car grant</h2>
             <p>
               The UK government&apos;s electric car grant gives you up to £3,750 off a new
@@ -95,18 +147,41 @@ export default function EvGrantsUk() {
               one of the cheapest ways to charge an EV outside of a home off-peak tariff.
             </p>
 
-            <h2>Company car tax (BIK)</h2>
+            <h2>Company car tax (BIK rates by year)</h2>
             <p>
-              This is the big one for anyone with a company car. The benefit-in-kind (BIK) tax
-              rate for fully electric cars is just 3% in the 2025/26 tax year. For comparison,
-              a typical petrol car attracts a BIK rate of 20% or more. On a car with a list
-              price of £35,000, that&apos;s the difference between paying a few hundred pounds
-              a year in tax and paying several thousand.
+              This is the biggest incentive for anyone with a company car. The benefit-in-kind
+              (BIK) tax rate for fully electric cars remains far below petrol and diesel. Here
+              are the confirmed rates:
+            </p>
+
+            <div className="my-4 overflow-x-auto rounded-xl border border-gray-100">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-gray-50">
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">Tax year</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">EV BIK rate</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-700">Typical petrol BIK</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-50">
+                  <tr><td className="px-4 py-3 text-gray-900">2025/26</td><td className="px-4 py-3 text-emerald-600 font-semibold">3%</td><td className="px-4 py-3 text-gray-500">20 to 37%</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-900">2026/27</td><td className="px-4 py-3 text-emerald-600 font-semibold">4%</td><td className="px-4 py-3 text-gray-500">20 to 37%</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-900">2027/28</td><td className="px-4 py-3 text-emerald-600 font-semibold">5%</td><td className="px-4 py-3 text-gray-500">20 to 37%</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-900">2028/29</td><td className="px-4 py-3 text-emerald-600 font-semibold">7%</td><td className="px-4 py-3 text-gray-500">20 to 37%</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-900">2029/30</td><td className="px-4 py-3 text-emerald-600 font-semibold">9%</td><td className="px-4 py-3 text-gray-500">20 to 37%</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              On a car with a P11D value of £35,000, the 3% EV rate means a 20% taxpayer
+              pays just £210 a year in BIK tax. A petrol car at 28% BIK on the same value
+              costs £1,960 a year. Even at the planned 9% rate in 2029/30, the EV driver
+              pays £630 versus the petrol driver&apos;s £1,960.
             </p>
             <p>
-              This makes salary sacrifice for an EV hugely attractive, and it&apos;s the
-              reason so many new EVs are entering the used market on three- and four-year-old
-              lease returns.
+              This makes salary sacrifice hugely attractive and is the reason so many new EVs
+              are entering the used market on three- and four-year-old lease returns.
             </p>
 
             <h2>Salary sacrifice</h2>
@@ -191,14 +266,26 @@ export default function EvGrantsUk() {
             <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV vs petrol running cost UK
             </Link>
+            <Link href="/guides/ev-leasing-vs-buying-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV leasing vs buying UK
+            </Link>
             <Link href="/guides/home-ev-charging-guide" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               Home EV charging guide
+            </Link>
+            <Link href="/guides/ev-insurance-costs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV insurance costs by model
             </Link>
             <Link href="/questions/how-much-does-it-cost-to-run-an-ev-per-month" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               How much does it cost to run an EV per month?
             </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV vs petrol TCO comparison tool
+            </Link>
             <Link href="/2028-mileage-tax" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               2028 mileage tax explainer
+            </Link>
+            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best used EVs under £15k
             </Link>
           </div>
         </div>
