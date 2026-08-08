@@ -123,6 +123,13 @@ export default function MileageTaxPage() {
           More real-life answers
         </Link>
       </footer>
+
+      <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-gray-400">
+        <a href="mailto:contact@honestrange.co.uk" className="hover:text-gray-600 transition-colors">contact@honestrange.co.uk</a>
+        <Link href="/privacy" className="hover:text-gray-600 transition-colors">Privacy</Link>
+        <Link href="/terms" className="hover:text-gray-600 transition-colors">Terms</Link>
+        <Link href="/cookies" className="hover:text-gray-600 transition-colors">Cookies</Link>
+      </div>
     </main>
   );
 }

@@ -436,34 +436,45 @@ export default async function Home() {
                 </p>
               </div>
 
-              <nav className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm">
-                <Link href="/cars" className="transition-colors hover:text-white">
-                  Models
-                </Link>
-                <Link href="/questions" className="transition-colors hover:text-white">
-                  Questions
-                </Link>
-                <Link href="/ask" className="transition-colors hover:text-white">
-                  Advisor
-                </Link>
-                <Link href="/methodology" className="transition-colors hover:text-white">
-                  Methodology
-                </Link>
-                <Link href="/guides" className="transition-colors hover:text-white">
-                  Guides
-                </Link>
-                <Link href="/2028-mileage-tax" className="transition-colors hover:text-white">
-                  2028 mileage tax
-                </Link>
-                <a
-                  href="https://github.com/Faisal-dev-pro"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  GitHub
-                </a>
-              </nav>
+              <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
+                <nav className="grid grid-cols-1 gap-y-3 text-sm">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">Explore</p>
+                  <Link href="/cars" className="transition-colors hover:text-white">
+                    Models
+                  </Link>
+                  <Link href="/compare" className="transition-colors hover:text-white">
+                    Compare
+                  </Link>
+                  <Link href="/questions" className="transition-colors hover:text-white">
+                    Questions
+                  </Link>
+                  <Link href="/guides" className="transition-colors hover:text-white">
+                    Guides
+                  </Link>
+                  <Link href="/ask" className="transition-colors hover:text-white">
+                    Advisor
+                  </Link>
+                  <Link href="/methodology" className="transition-colors hover:text-white">
+                    Methodology
+                  </Link>
+                </nav>
+
+                <nav className="grid grid-cols-1 gap-y-3 text-sm">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">Legal</p>
+                  <Link href="/privacy" className="transition-colors hover:text-white">
+                    Privacy policy
+                  </Link>
+                  <Link href="/terms" className="transition-colors hover:text-white">
+                    Terms and conditions
+                  </Link>
+                  <Link href="/cookies" className="transition-colors hover:text-white">
+                    Cookie policy
+                  </Link>
+                  <a href="mailto:contact@honestrange.co.uk" className="transition-colors hover:text-white">
+                    contact@honestrange.co.uk
+                  </a>
+                </nav>
+              </div>
             </div>
 
             <div className="mt-10 border-t border-gray-800 pt-8">

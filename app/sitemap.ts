@@ -34,6 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/data/real-vs-wltp-range-gap"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: url("/guides/best-ev-chargers-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/guides/ev-leasing-vs-buying-uk"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/terms"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/cookies"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const modelPages: MetadataRoute.Sitemap = vehicles.map((v) => ({
