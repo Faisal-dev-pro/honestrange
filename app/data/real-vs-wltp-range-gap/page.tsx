@@ -9,9 +9,9 @@ import { toVehicleParams, matchProfile } from "@/lib/data/adapters";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "Real vs WLTP Range Gap: Every Used EV Ranked | HonestRange Data",
+  title: "Real-World EV Range at Every Speed: WLTP vs Motorway vs Winter | HonestRange Data",
   description:
-    "How much range do EVs really lose vs their WLTP figure? Physics-based data for every popular used EV in the UK, ranked by the gap between claimed and real-world range.",
+    "Physics-based real-world range for every popular used EV in the UK at motorway, suburban and winter speeds, alongside the official WLTP lab figure for comparison.",
 };
 
 interface ComputedRow {
@@ -148,12 +148,12 @@ export default async function RealVsWltpRangeGap() {
           </span>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
-            Real vs WLTP range: how much do manufacturers overstate?
+            Real-world EV range: every model at motorway, suburban and winter speeds
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            Physics-based real-world range for every popular used EV in the UK,
-            compared to the official WLTP claim. Ranked by the gap between what
-            the sticker says and what you actually get.
+            Physics-based range for every popular used EV in the UK at real
+            driving speeds and temperatures, shown alongside the official WLTP
+            lab figure so you can see what to expect on actual roads.
           </p>
         </div>
       </div>
@@ -164,21 +164,23 @@ export default async function RealVsWltpRangeGap() {
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <article className="prose-basic">
             <p>
-              WLTP is a laboratory test. Cars are driven at gentle speeds, in
-              mild temperatures, with no headwind, no rain, and no passengers.
-              That&apos;s useful for comparing cars against each other in
-              controlled conditions, but it doesn&apos;t tell you how far
-              you&apos;ll actually get on a real road in real weather. Real range
-              depends on your actual speed, the outside temperature, and how much
-              the battery has degraded since the car was new.
+              WLTP is a standardised laboratory test designed to give a
+              repeatable, comparable figure across all cars. It includes speeds
+              up to 131 km/h (81 mph), a loaded vehicle weight, and aerodynamic
+              drag derived from real coast-down measurements. But its average
+              speed is around 29 mph, so the resulting figure naturally sits
+              above what most drivers see at sustained motorway pace or in cold
+              weather. Neither number is wrong; they just answer different
+              questions.
             </p>
             <p>
               The table below shows physics-computed range for each car at three
-              real driving conditions, mild suburban, cold winter, and
-              motorway cruise, compared to the official WLTP claim. The
-              &ldquo;Gap vs WLTP&rdquo; column tells you how much the sticker
-              overstates reality under mild real-world conditions: a gentle 50
-              mph cruise at 15&deg;C with typical battery age for a used example.
+              real driving conditions: mild suburban (50 mph, 15&deg;C), cold
+              winter (55 mph, 2&deg;C), and motorway cruise (70 mph, 10&deg;C),
+              alongside the official WLTP figure for comparison. The
+              &ldquo;Gap vs WLTP&rdquo; column shows the difference under mild
+              real-world conditions, so you can calibrate your expectations for
+              a used example with typical battery age.
             </p>
             <p>
               All data is computed live from the{" "}
@@ -271,24 +273,25 @@ export default async function RealVsWltpRangeGap() {
           <article className="prose-basic">
             <h2>What this means</h2>
             <p>
-              Cars with the biggest gap between WLTP and real-world range tend to
-              have high WLTP figures inflated by gentle lab speeds that
-              don&apos;t reflect how people actually drive. The lab rewards low
-              rolling resistance and efficient powertrains, but it barely
-              penalises aerodynamic drag, which only really bites at
-              higher speeds.
+              Because WLTP averages across a mix of speeds, cars with high
+              aerodynamic drag lose proportionally more range at sustained
+              motorway pace than the lab figure alone would suggest. That
+              doesn&apos;t make the WLTP number wrong; it just means the gap
+              between the lab result and a 70 mph cruise varies a lot from car
+              to car.
             </p>
             <p>
-              Large, heavy SUVs with big frontal areas suffer most at real
-              motorway speeds. Their WLTP figures look competitive in the
-              brochure, but the gap opens up dramatically once you&apos;re doing
-              70 mph on the M1 in February.
+              Large, heavy SUVs with big frontal areas see the biggest
+              difference at motorway speeds. Their WLTP figures are perfectly
+              valid for the test they measure, but a sustained 70 mph cruise on
+              the M1 in February is a much tougher ask than the mixed-speed lab
+              cycle.
             </p>
             <p>
               Aerodynamically efficient cars, the Tesla Model 3 and the
               Hyundai Ioniq, hold up best. Their slippery shapes mean
-              real-world range stays closer to the official figure, even at
-              motorway speeds and in cold weather.
+              real-world range stays closer to the WLTP figure across a wider
+              range of speeds and conditions.
             </p>
             <p>
               For the full details on how these numbers are calculated, see the{" "}
