@@ -165,7 +165,7 @@ const PAGE_SECTIONS = [
   { id: "validation", label: "Validation" },
   { id: "equations", label: "Equations" },
   { id: "constants", label: "Constants" },
-  { id: "author", label: "Author & Publications" },
+  { id: "author", label: "Author" },
 ] as const;
 
 export default function MethodologyPage() {
@@ -613,17 +613,6 @@ export default function MethodologyPage() {
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
-                    href="https://orcid.org/0009-0000-8392-0280"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-                      <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378a1.178 1.178 0 110 2.356 1.178 1.178 0 010-2.356zm-.903 3.904h1.806v8.34H6.466v-8.34zm3.64 0h1.806v1.128h.025c.406-.713 1.252-1.303 2.475-1.303 2.131 0 2.987 1.103 2.987 3.234v5.281h-1.806v-4.775c0-1.303-.456-2.131-1.556-2.131-1.303 0-2.125 1.053-2.125 2.556v4.35H10.106v-8.34z" />
-                    </svg>
-                    ORCID
-                  </a>
-                  <a
                     href="https://github.com/Faisal-dev-pro"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -633,39 +622,6 @@ export default function MethodologyPage() {
                       <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
                     </svg>
                     GitHub
-                  </a>
-                </div>
-
-                <div className="mt-6">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400">
-                    Publications
-                  </h4>
-                  <a
-                    href="https://doi.org/10.2139/ssrn.7212137"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 block rounded-xl border border-gray-100 bg-gray-50/80 p-5 transition-all hover:border-emerald-200 hover:bg-emerald-50/30"
-                  >
-                    <p className="font-semibold text-gray-900 leading-snug">
-                      Decomposition of battery electric vehicle energy consumption by operating regime: LMDI analysis validated on two production vehicles across four drive cycles
-                    </p>
-                    <p className="mt-2 text-sm text-gray-500">
-                      Faisal Shah Khan &amp; Thamo Sutharssan
-                      <span className="mx-1.5 text-gray-300">·</span>
-                      University of East London
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-gray-400">
-                      <span>Preprint, July 2026</span>
-                      <span className="text-gray-300">·</span>
-                      <span>Under review at Elsevier (Engineering)</span>
-                      <span className="text-gray-300">·</span>
-                      <span>57 pages</span>
-                      <span className="text-gray-300">·</span>
-                      <span>98 references</span>
-                    </div>
-                    <p className="mt-2 text-xs text-emerald-600 font-medium">
-                      doi.org/10.2139/ssrn.7212137 →
-                    </p>
                   </a>
                 </div>
               </div>

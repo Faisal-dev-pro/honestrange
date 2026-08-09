@@ -47,7 +47,7 @@ export default function PrivacyPolicy() {
           <article className="prose-basic">
             <h2>Who operates this site</h2>
             <p>
-              HonestRange is operated by F S Khan, a BEV researcher at University of East London. If you have any questions about this privacy policy or how your data is handled, you can contact us at{" "}
+              HonestRange is operated by F S Khan, a BEV researcher. If you have any questions about this privacy policy or how your data is handled, you can contact us at{" "}
               <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>.
             </p>
 
