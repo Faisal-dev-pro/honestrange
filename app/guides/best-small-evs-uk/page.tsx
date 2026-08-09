@@ -13,23 +13,36 @@ export default function BestSmallEVsUK() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        {/* Badge */}
-        <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 mb-4">
-          Cost
-        </span>
 
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Best Small Electric Cars UK 2026: New and Used
-        </h1>
-        <p className="mt-4 text-lg text-gray-600">
-          Small EVs are the sweet spot of electric motoring in the UK. They
-          cost less to buy, less to run, and less to insure than their
-          larger siblings. Here are the best small electric cars you can
-          buy new or used in 2026.
-        </p>
+      {/* Hero */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="mx-auto max-w-3xl px-5 py-12 pt-24">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-gray-400">
+            <Link href="/" className="transition-colors hover:text-emerald-600">Home</Link>
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-gray-700 font-medium">Guide</span>
+          </nav>
 
-        <article className="prose-basic mt-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 px-3 py-1 text-xs font-semibold text-white mb-4">
+            Cost
+          </span>
+
+          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
+            Best Small Electric Cars UK 2026: New and Used
+          </h1>
+          <p className="mt-4 text-lg text-gray-500 leading-relaxed">
+            Small EVs are the sweet spot of electric motoring in the UK. They
+            cost less to buy, less to run, and less to insure than their
+            larger siblings. Here are the best small electric cars you can
+            buy new or used in 2026.
+          </p>
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-3xl px-5 py-10">
+        <article className="prose-basic">
           {/* Section 1 */}
           <h2>Why small EVs make sense</h2>
           <p>
@@ -354,19 +367,22 @@ export default function BestSmallEVsUK() {
         </article>
 
         {/* CTA */}
-        <div className="mt-12 rounded-xl bg-emerald-50 p-8 text-center">
-          <h3 className="text-xl font-bold text-gray-900">
+        <div className="mt-12 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 p-8 text-center shadow-lg shadow-emerald-600/20">
+          <h2 className="text-xl font-extrabold text-white sm:text-2xl">
             Check real-world range for any EV
-          </h3>
-          <p className="mt-2 text-gray-600">
+          </h2>
+          <p className="mt-2 text-emerald-100">
             See how far these small EVs really go at the speed you drive,
             not the speed the manufacturer tested at.
           </p>
           <Link
             href="/cars"
-            className="mt-4 inline-block rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-all hover:bg-emerald-50"
           >
             Browse all EVs
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </div>
 

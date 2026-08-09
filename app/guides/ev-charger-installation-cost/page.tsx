@@ -14,22 +14,34 @@ export default function EVChargerInstallationCostGuide() {
     <>
       <Navbar />
 
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        {/* Topic badge */}
-        <span className="mb-4 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-          Charging
-        </span>
+      {/* Hero */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="mx-auto max-w-3xl px-5 py-12 pt-24">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-gray-400">
+            <Link href="/" className="transition-colors hover:text-emerald-600">Home</Link>
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-gray-700 font-medium">Guide</span>
+          </nav>
 
-        <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          EV Charger Installation Cost UK 2026: What You Will Actually Pay
-        </h1>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-700 px-3 py-1 text-xs font-semibold text-white mb-4">
+            Charging
+          </span>
 
-        <p className="mb-8 text-lg text-gray-600">
-          A home EV charger is one of the best investments you can make as an
-          electric car owner, but the total cost depends on far more than the
-          sticker price. This guide breaks down every element of EV charger
-          installation cost in the UK so you know exactly what to budget.
-        </p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
+            EV Charger Installation Cost UK 2026: What You Will Actually Pay
+          </h1>
+          <p className="mt-4 text-lg text-gray-500 leading-relaxed">
+            A home EV charger is one of the best investments you can make as an
+            electric car owner, but the total cost depends on far more than the
+            sticker price. This guide breaks down every element of EV charger
+            installation cost in the UK so you know exactly what to budget.
+          </p>
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-3xl px-5 py-10">
 
         <article className="prose-basic">
           {/* ---- Section 1 ---- */}
@@ -259,19 +271,22 @@ export default function EVChargerInstallationCostGuide() {
         </article>
 
         {/* ---- CTA ---- */}
-        <div className="mt-12 rounded-2xl bg-emerald-50 p-8 text-center">
-          <h2 className="mb-3 text-xl font-semibold text-emerald-900">
+        <div className="mt-12 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 p-8 text-center shadow-lg shadow-emerald-600/20">
+          <h2 className="text-xl font-extrabold text-white sm:text-2xl">
             Check your EV&apos;s real-world range
           </h2>
-          <p className="mb-5 text-emerald-700">
+          <p className="mt-2 text-emerald-100">
             See how far your electric car actually goes in UK weather, with
             honest numbers based on physics.
           </p>
           <Link
             href="/cars"
-            className="inline-block rounded-lg bg-emerald-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-all hover:bg-emerald-50"
           >
             Browse EV ranges
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </div>
 
