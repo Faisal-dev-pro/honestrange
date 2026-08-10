@@ -12,7 +12,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "How We Calculate Real EV Range | HonestRange Method",
   description:
-    "The equations, constants, data sources and validation behind every HonestRange figure. Open methodology from a BEV powertrain researcher.",
+    "Detailed equations, constants, data sources, and validation for every HonestRange figure. Transparent methodology from a BEV powertrain researcher.",
 };
 
 const c = constants;
@@ -217,14 +217,10 @@ export default function MethodologyPage() {
             </span>
             <div>
               <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                How we work out real range &amp; cost
+                How We Calculate Real Range and Cost
               </h1>
               <p className="mt-3 max-w-2xl text-lg text-gray-500">
-                Every range, cost and journey figure on HonestRange is computed by
-                one physics model from each car&apos;s measured parameters, not
-                WLTP, not a flat percentage. This page shows the equations, the
-                constants and their sources, the current validation status, and who
-                stands behind the model.
+                Every range, cost, and journey figure on HonestRange is calculated using a single physics model based on each car&apos;s measured parameters, not WLTP values or flat percentages. This page details the equations, the constants and their sources, current validation status, and the individual responsible for the model.
               </p>
             </div>
           </div>
@@ -255,21 +251,21 @@ export default function MethodologyPage() {
               title="Simulink grid"
               metric="3.33%"
               metricLabel="avg error"
-              detail="9-point grid vs ANL-validated Simscape model. 8 of 9 within 5%."
+              detail="9-point grid compared to ANL-validated Simscape model. 8 out of 9 points within 5%."
               accent="text-emerald-600"
             />
             <ValidationCard
               title="ANL dyno: Model 3"
               metric="3.1%"
               metricLabel="avg error"
-              detail="7 real lab points, −10 to +27 °C at 65 mph steady cruise."
+              detail="7 laboratory data points, −10 to +27 °C at 65 mph steady cruise."
               accent="text-emerald-600"
             />
             <ValidationCard
               title="Operating points"
               metric="20"
               metricLabel="data points"
-              detail="Across 3 vehicles, 2 validation methods, real-world temperatures."
+              detail="Across 3 vehicles, using 2 validation methods and real-world temperatures."
               accent="text-gray-900"
             />
           </div>
@@ -285,12 +281,7 @@ export default function MethodologyPage() {
               </h3>
             </div>
             <p className="text-gray-600 leading-relaxed">
-              The power model is validated against a 9-point grid (30/50/70&nbsp;mph
-              × −5/10/20&nbsp;°C) exported from the author&apos;s ANL-validated
-              Simscape/Simulink Tesla Model&nbsp;3 LR&nbsp;AWD powertrain model
-              (v26, ≤2.2% BMS-net error on UDDS/HWFET/US06/WLTP drive cycles).
-              The comparison strips the model&apos;s HVAC term and normalises
-              auxiliary load.
+              The power model is validated against a 9-point grid (30, 50, 70&nbsp;mph at −5, 10, 20&nbsp;°C) exported from the author&apos;s ANL-validated Simscape/Simulink Tesla Model&nbsp;3 LR&nbsp;AWD powertrain model (v26, ≤2.2% BMS-net error on UDDS, HWFET, US06, and WLTP drive cycles). The comparison removes the model&apos;s HVAC term and normalizes auxiliary load.
             </p>
             <div className="mt-4 flex flex-wrap gap-6 text-sm">
               <div>
@@ -311,9 +302,7 @@ export default function MethodologyPage() {
               </div>
             </div>
             <p className="mt-4 text-sm text-gray-400">
-              The 5.12% point (50&nbsp;mph, 20&nbsp;°C) arises because the model uses
-              a flat 90% drivetrain efficiency whereas the Simscape model captures
-              speed-dependent motor/inverter losses. This is a known structural simplification.
+              The 5.12% error at 50&nbsp;mph and 20&nbsp;°C occurs because the model applies a fixed 90% drivetrain efficiency, while the Simscape model accounts for speed-dependent motor and inverter losses. This is a known structural simplification.
             </p>
           </div>
 
@@ -328,10 +317,7 @@ export default function MethodologyPage() {
               </h3>
             </div>
             <p className="text-gray-600 leading-relaxed">
-              The model is also checked against genuine Argonne National Laboratory
-              (ANL) D3 dynamometer measurements, not a simulation, but real
-              current/voltage traces from depletion runs on a chassis dyno. Three
-              vehicles, all at 65&nbsp;mph steady cruise across real ambient temperatures.
+              The model is also validated against actual Argonne National Laboratory (ANL) D3 dynamometer measurements, using real current and voltage traces from depletion runs on a chassis dynamometer. Three vehicles were tested at 65&nbsp;mph steady cruise under real ambient temperatures.
             </p>
             <div className="mt-5 space-y-3">
               {/* Tesla */}
@@ -344,8 +330,8 @@ export default function MethodologyPage() {
                 <div>
                   <p className="font-semibold text-gray-900">Tesla Model 3 LR AWD</p>
                   <p className="mt-0.5 text-sm text-gray-500">
-                    7 points, −10 to +27 °C. Average error 3.1%, max 6.2%.{" "}
-                    <span className="font-medium text-emerald-600">Validated at this speed.</span>
+                    7 data points, −10 to +27 °C. Average error 3.1%, maximum 6.2%.{" "}
+                    <span className="font-medium text-emerald-600">Validation performed at this speed.</span>
                   </p>
                 </div>
               </div>
@@ -359,8 +345,7 @@ export default function MethodologyPage() {
                 <div>
                   <p className="font-semibold text-gray-900">Nissan Leaf e+</p>
                   <p className="mt-0.5 text-sm text-gray-500">
-                    3 points, average error 13.6%, max 14.2%. Residual error dominated
-                    by the unmodelled linear road-load term (B=3.18 N·s/m, ~2.7 kW at 65 mph).
+                    3 data points, average error 13.6%, maximum 14.2%. Residual error is primarily due to the unmodeled linear road-load term (B=3.18 N·s/m, approximately 2.7 kW at 65 mph).
                   </p>
                 </div>
               </div>
@@ -374,8 +359,7 @@ export default function MethodologyPage() {
                 <div>
                   <p className="font-semibold text-gray-900">Chevrolet Bolt EV</p>
                   <p className="mt-0.5 text-sm text-gray-500">
-                    4 points, error 4–13%. Validation-only vehicle (never UK-sold).
-                    Exposes the model&apos;s missing linear road-load term.
+                    4 data points, error range 4–13%. This validation-only vehicle, not sold in the UK, highlights the model&apos;s missing linear road-load term.
                   </p>
                 </div>
               </div>
@@ -393,19 +377,14 @@ export default function MethodologyPage() {
               </h3>
             </div>
             <p className="text-gray-600 leading-relaxed">
-              The model&apos;s PTC heater ramp (180&nbsp;W/°C, 4&nbsp;kW cap) is
-              supported by measured cabin-heater channel data from the ANL Bolt
-              EV&apos;s PTC system. The effective cold-weather penalty this term
-              produces is consistent with the Tesla&apos;s observed total-vs-aero
-              surplus at low ambient. See{" "}
+              The model&apos;s PTC heater ramp (180&nbsp;W/°C, 4&nbsp;kW cap) is supported by measured cabin-heater channel data from the ANL Bolt EV&apos;s PTC system. The resulting cold-weather penalty aligns with the Tesla&apos;s observed total versus aerodynamic surplus at low ambient temperatures. See{" "}
               <code className="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700">
                 fixtures/anl_d3/hvac_findings.md
               </code>{" "}
               for the full analysis.
             </p>
             <p className="mt-3 text-sm text-gray-400">
-              The model currently has no hot-weather cooling term (~1 kW AC
-              compressor draw measured on the Bolt at 40 °C is unmodelled).
+              The model does not currently include a hot-weather cooling term; approximately 1 kW AC compressor draw measured on the Bolt at 40 °C is not modeled.
             </p>
           </div>
         </Section>
@@ -413,9 +392,8 @@ export default function MethodologyPage() {
         {/* ═══ EQUATIONS ═══ */}
         <Section icon={<IconBolt />} title="The equations" id="equations">
           <p className="text-gray-600 leading-relaxed">
-            Power to move the car at a steady speed is the sum of four road loads
-            plus cabin and auxiliary electrical draw. Speed{" "}
-            <em>v</em> is in metres per second.
+            The power required to move the car at a steady speed is the sum of four road loads, plus cabin and auxiliary electrical consumption. Speed{" "}
+            <em>v</em> is measured in metres per second.
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -457,12 +435,11 @@ export default function MethodologyPage() {
           </div>
 
           <p className="mt-6 text-gray-600 leading-relaxed">
-            Air density comes from the ideal gas law, so cold air (denser) costs
-            more range. Cabin heating uses a resistive (PTC) demand of{" "}
+            Air density is calculated using the ideal gas law, so colder, denser air reduces range. Cabin heating uses a resistive (PTC) demand of{" "}
             <code className="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700">
               clamp((16 − T) · {c.PTC_WATTS_PER_DEG}, 0, {c.PTC_MAX_W})
             </code>{" "}
-            watts; a heat pump does the same job for{" "}
+            watts. A heat pump performs the same function at{" "}
             {Math.round(c.HEAT_PUMP_FRACTION * 100)}% of that above{" "}
             {c.HEAT_PUMP_FLOOR_C}&nbsp;°C.
           </p>
@@ -478,13 +455,13 @@ export default function MethodologyPage() {
                 Battery degradation
               </h3>
               <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                State of health follows an exponential approach to a floor:{" "}
+                State of health follows an exponential approach to a minimum value:{" "}
                 <code className="rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-700">
                   SoH = floor + (1 − floor) · e<sup>−k·age</sup>
                 </code>
-                , with <em>k</em> fitted so the first-year loss matches the calibrated
-                annual figure for that chemistry and cooling type. Age and mileage
-                are blended {Math.round(c.DEGRADATION_AGE_WEIGHT * 100)}/
+                , with <em>k</em> adjusted so the first-year loss matches the calibrated
+                annual figure for each chemistry and cooling type. Age and mileage
+                are weighted {Math.round(c.DEGRADATION_AGE_WEIGHT * 100)}/
                 {Math.round((1 - c.DEGRADATION_AGE_WEIGHT) * 100)}.
               </p>
             </div>
@@ -497,14 +474,12 @@ export default function MethodologyPage() {
                 Journeys &amp; cost
               </h3>
               <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                Journeys integrate energy leg by leg; a rapid charge (
+                Energy use is integrated for each journey segment; a rapid charge (
                 {Math.round(c.CHARGE_FROM_SOC * 100)}→
                 {Math.round(c.CHARGE_TO_SOC * 100)}%, approximated at{" "}
                 {Math.round(c.DC_CURVE_DERATE * 100)}% of the car&apos;s peak DC
-                rate) is inserted before any leg that would fall below{" "}
-                {Math.round(c.JOURNEY_SOC_FLOOR * 100)}%. Running cost is energy +
-                VED + (from 2028/29) {c.EVED_PENCE_PER_MILE}p/mile, compared
-                against petrol at {c.DEFAULT_PETROL_MPG}&nbsp;mpg.
+                rate) is included before any segment that would drop below{" "}
+                {Math.round(c.JOURNEY_SOC_FLOOR * 100)}%. Running cost includes energy + VED + (from 2028/29) {c.EVED_PENCE_PER_MILE}p/mile, compared to petrol at {c.DEFAULT_PETROL_MPG}&nbsp;mpg.
               </p>
             </div>
           </div>
@@ -513,12 +488,11 @@ export default function MethodologyPage() {
         {/* ═══ CONSTANTS ═══ */}
         <Section icon={<IconTable />} title="Constants & sources" id="constants">
           <p className="text-gray-600 leading-relaxed">
-            Every constant in the model carries a source. Items marked{" "}
+            Every constant in the model is sourced. Items marked{" "}
             <span className="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">
               provisional
             </span>{" "}
-            are modelling assumptions or pending expert review and are not
-            presented as measured fact.
+            are modeling assumptions or pending expert review and are not presented as measured facts.
           </p>
 
           <div className="mt-6 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
@@ -561,23 +535,19 @@ export default function MethodologyPage() {
               <div className="flex items-start gap-3">
                 <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[10px] font-bold text-gray-500">1</span>
                 <p>
-                  Battery degradation profiles: approximated from the Geotab 2024
-                  fleet study and Nissan Leaf-specific fleet telemetry; provisional,
-                  pending author review.
+                  Battery degradation profiles: Approximated from the Geotab 2024 fleet study and Nissan Leaf-specific fleet telemetry; provisional and pending author review.
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[10px] font-bold text-gray-500">2</span>
                 <p>
-                  Journey ambient temperature: UK monthly means (Met Office
-                  1991–2020 averages); a per-location Open-Meteo refinement is planned.
+                  Journey ambient temperature: UK monthly averages (Met Office 1991–2020); a per-location Open-Meteo refinement is planned.
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[10px] font-bold text-gray-500">3</span>
                 <p>
-                  Energy tariffs and pump prices: indicative UK figures, refreshed
-                  periodically; each carries its own source in the data.
+                  Energy tariffs and pump prices: Indicative UK figures, updated periodically. Each value is individually sourced.
                 </p>
               </div>
             </div>
@@ -596,42 +566,17 @@ export default function MethodologyPage() {
                   Electric Vehicle Engineer
                 </p>
                 <p className="mt-3 text-gray-600 leading-relaxed">
-                  Every calculation on HonestRange comes from a physics model
-                  I built and tested against real laboratory data. I specialise in
-                  modelling how electric cars use energy, building detailed
-                  computer simulations and then checking them against measurements
-                  from Argonne National Laboratory, one of the world&apos;s leading
-                  EV testing facilities.
+                  Every calculation on HonestRange is based on a physics model I developed and validated against real laboratory data. I specialize in modeling electric vehicle energy use, building detailed computer simulations, and verifying them against measurements from Argonne National Laboratory, a leading EV testing facility.
                 </p>
                 <p className="mt-3 text-gray-600 leading-relaxed">
-                  My Tesla Model&nbsp;3 simulation has been verified to within
-                  2.2% of real-world lab measurements across four international
-                  test cycles. The model powering this site is exported directly
-                  from that same simulation, so the numbers you see here are
-                  grounded in the same data that research labs use.
+                  My Tesla Model&nbsp;3 simulation has been verified to within 2.2% of real-world laboratory measurements across four international test cycles. The model used on this site is exported directly from that simulation, ensuring the figures presented are based on the same data used by research laboratories.
                 </p>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href="https://github.com/Faisal-dev-pro"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-gray-300 hover:bg-gray-50"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-                      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    GitHub
-                  </a>
-                </div>
               </div>
             </div>
 
             <div className="mt-6 rounded-lg border border-emerald-100 bg-emerald-50/50 p-4">
               <p className="text-sm text-emerald-800 leading-relaxed">
-                <strong>Full transparency:</strong> every equation, constant, and
-                data source is published on this page. You can see exactly how
-                each number is produced and judge the methodology for yourself.
+                For full transparency, every equation, constant, and data source is published on this page. You can review exactly how each figure is calculated and assess the methodology yourself.
               </p>
             </div>
           </div>
@@ -643,7 +588,7 @@ export default function MethodologyPage() {
             See the model in action
           </h2>
           <p className="mt-3 text-emerald-100">
-            Every figure on every car page is computed by this model. Explore real range and cost for popular used EVs.
+            Every figure on each car page is calculated using this model. Explore real range and cost for popular used EVs.
           </p>
           <Link
             href="/cars"
