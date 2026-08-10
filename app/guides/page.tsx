@@ -5,91 +5,91 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "EV Guides UK: Honest Advice on Range, Cost & Charging",
   description:
-    "In-depth guides on electric car ownership in the UK: real range, running cost, charging, tariffs, grants and more. Physics-based, not marketing.",
+    "Detailed guides on owning an electric car in the UK, covering real range, running costs, charging, tariffs, grants, and more. All information is based on science, not marketing.",
 };
 
 const GUIDES = [
   {
     href: "/guides/ev-range-explained",
     title: "Real EV range explained",
-    description: "What actually determines how far you’ll go on a charge: speed, temperature, battery age and driving style.",
+    description: "Find out what really affects how far you can drive on a charge, including speed, temperature, battery age, and how you drive.",
     badge: "Range",
     badgeColor: "from-sky-500 to-sky-700",
   },
   {
     href: "/guides/ev-vs-petrol-cost-uk",
     title: "EV vs petrol running cost UK",
-    description: "How much cheaper is an EV to run? It depends almost entirely on where you charge. Real numbers, not averages.",
+    description: "How much can you actually save with an EV? It mostly depends on where you charge. We use real numbers, not just averages.",
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
   {
     href: "/guides/home-ev-charging-guide",
     title: "Home EV charging guide",
-    description: "Installation, costs, tariffs and how to get the cheapest miles. The single biggest lever on EV running cost.",
+    description: "Learn about installation, costs, tariffs, and how to get the lowest price per mile. Charging at home is the biggest factor in EV running costs.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-tariffs-compared",
     title: "Best EV tariffs UK 2026",
-    description: "Compare off-peak EV charging rates from every major supplier: EDF, Octopus, E.ON, OVO and more.",
+    description: "Compare off-peak charging rates from all major suppliers, including EDF, Octopus, E.ON, OVO, and others.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-grants-uk",
     title: "EV grants & incentives UK 2026",
-    description: "Every discount available: plug-in grant, chargepoint grant, salary sacrifice, BIK and Clean Air Zones.",
+    description: "See all available discounts, including plug-in grants, chargepoint grants, salary sacrifice, BIK, and Clean Air Zones.",
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
   {
     href: "/guides/ev-insurance-costs-uk",
     title: "EV insurance costs UK",
-    description: "Why EV insurance costs more, which models are cheapest to insure, and how to save.",
+    description: "Find out why EV insurance can be higher, which models are cheapest to insure, and tips to save money.",
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
   {
     href: "/guides/best-used-evs-under-15k",
     title: "Best used EVs under £15,000",
-    description: "Every popular used EV under £15k ranked by real range. Honest caveats and a buying checklist.",
+    description: "We rank every popular used EV under £15,000 by real range, with honest notes and a helpful buying checklist.",
     badge: "Practical",
     badgeColor: "from-violet-500 to-violet-700",
   },
   {
     href: "/guides/uk-charging-networks-compared",
     title: "UK charging networks compared",
-    description: "Tesla, BP Pulse, InstaVolt, Ionity, Gridserve, Osprey. Real prices per kWh and what to expect.",
+    description: "Compare Tesla, BP Pulse, InstaVolt, Ionity, Gridserve, and Osprey. See real prices per kWh and what you can expect.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-road-trip-planning-uk",
     title: "EV road trip planning UK",
-    description: "Practical guide to long EV journeys: route planning, the 10–80% rule, and what experienced drivers actually do.",
+    description: "A practical guide for long EV journeys, including route planning, the 10-80% rule, and real tips from experienced drivers.",
     badge: "Practical",
     badgeColor: "from-violet-500 to-violet-700",
   },
   {
     href: "/data/real-vs-wltp-range-gap",
     title: "Real vs WLTP range gap",
-    description: "Every used EV ranked by how much the WLTP figure overstates real-world range. Live physics-computed data.",
+    description: "We rank every used EV by how much the WLTP figure overstates real-world range, using live data based on physics.",
     badge: "Data",
     badgeColor: "from-sky-500 to-sky-700",
   },
   {
     href: "/guides/best-ev-chargers-uk",
     title: "Best home EV chargers UK 2026",
-    description: "Ohme, Zappi, Wallbox, Hypervolt and Pod Point compared. Real prices, smart tariff support, and which one saves you the most.",
+    description: "Compare Ohme, Zappi, Wallbox, Hypervolt, and Pod Point. See real prices, smart tariff support, and which charger saves you the most.",
     badge: "Charging",
     badgeColor: "from-amber-500 to-amber-700",
   },
   {
     href: "/guides/ev-leasing-vs-buying-uk",
     title: "EV leasing vs buying UK",
-    description: "Salary sacrifice, PCP, personal lease or buying used. Real cost comparisons with BIK rates and total four-year spend.",
+    description: "Compare salary sacrifice, PCP, personal leasing, or buying used. We show real cost comparisons, including BIK rates and total four-year costs.",
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
@@ -107,8 +107,7 @@ export default function GuidesIndex() {
             Guides & data
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-gray-500 leading-relaxed">
-            In-depth articles on EV ownership in the UK. Range, cost, charging,
-            tariffs and more. Explained honestly, backed by physics.
+            Clear articles about owning an electric vehicle in the UK. We cover range, costs, charging, tariffs, and other key topics. Every explanation is open and based on science.
           </p>
         </div>
       </div>
@@ -151,7 +150,7 @@ export default function GuidesIndex() {
             See the numbers for your car
           </h2>
           <p className="mt-2 text-emerald-100">
-            Pick a model, set your situation, and see physics-based range and running cost.
+            Choose a model, enter your details, and see range and running costs based on real physics.
           </p>
           <Link
             href="/cars"

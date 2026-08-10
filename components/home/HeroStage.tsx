@@ -56,13 +56,13 @@ export function HeroStage({ stats }: { stats: HeroStat[] }) {
           transition={reduced ? { duration: 0 } : { ...SPRING, delay: 0.1 }}
         >
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl lg:text-[3.5rem]">
-            Real winter range and running cost for{" "}
-            <span className="text-emerald-600">UK used EVs</span>
+            Accurate winter range and running costs for{" "}
+            <span className="text-emerald-600">used electric vehicles in the UK</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-gray-500">
-            Every number on this site is computed by a physics model, not
-            copied from a brochure. Degradation-adjusted. Open methodology.
+            All figures are calculated using a physics-based model rather than
+            manufacturer brochures. Results are degradation-adjusted and the methodology is fully transparent.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -82,9 +82,9 @@ export function HeroStage({ stats }: { stats: HeroStat[] }) {
 
           {/* Trust indicator */}
           <p className="mt-6 text-sm text-gray-400">
-            Built by a BEV powertrain researcher.{" "}
+            Developed by a battery electric vehicle powertrain researcher.{" "}
             <Link href="/methodology" className="text-emerald-600 underline decoration-emerald-600/30 underline-offset-2 transition-colors hover:text-emerald-700">
-              Read the full methodology
+              Access the complete methodology
             </Link>
           </p>
         </motion.div>

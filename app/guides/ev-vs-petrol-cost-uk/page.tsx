@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "EV vs Petrol Running Cost UK (2026): Honest Comparison",
   description:
-    "How much cheaper is an electric car to run than petrol in the UK? It depends on your tariff. Real numbers from the physics model, not marketing.",
+    "How much cheaper is it to run an electric car than a petrol one in the UK? The answer depends on your tariff. We use real numbers from our physics model, not marketing claims.",
 };
 
 export default function EvVsPetrolCostUk() {
@@ -40,8 +40,8 @@ export default function EvVsPetrolCostUk() {
             EV vs petrol running cost in the UK: an honest comparison
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            The answer isn&apos;t always &ldquo;yes, an EV is cheaper.&rdquo; It depends
-            almost entirely on where you charge. Here&apos;s the real breakdown.
+            The answer is not always that an EV is cheaper. It mostly depends on where
+            you charge. Here is the real breakdown.
           </p>
         </div>
       </div>
@@ -52,18 +52,17 @@ export default function EvVsPetrolCostUk() {
           <article className="prose-basic">
             <h2>The tariff decides everything</h2>
             <p>
-              If you charge at home on a cheap overnight{" "}
+              If you charge your car at home using a cheap overnight{" "}
               <Link href="/guides/ev-tariffs-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">EV tariff</Link>,
-              an electric car is
-              dramatically cheaper per mile than petrol. A typical EV on off-peak home rates
-              costs a few pence per mile for energy; a 40 mpg petrol car at current pump prices
-              costs several times that.
+              running an electric car costs much less per mile than petrol. On off-peak home
+              rates, a typical EV costs just a few pence per mile for energy, while a 40 mpg
+              petrol car at current pump prices costs several times more.
             </p>
             <p>
-              But switch to public rapid charging and the picture changes. Rapid chargers are
-              the most expensive way to fuel an EV. Per mile, they can approach petrol territory.
-              That&apos;s why we refuse to print one &ldquo;average cost&rdquo; figure: it would
-              be wrong for most readers.
+              However, if you use public rapid chargers, the situation changes. Rapid chargers
+              are the most expensive way to charge an EV, and the cost per mile can get close
+              to that of petrol. This is why we do not give a single &apos;average cost&apos;
+              figure, as it would not be accurate for most people.
             </p>
 
             <h2>Three charging scenarios compared</h2>
@@ -76,36 +75,36 @@ export default function EvVsPetrolCostUk() {
               across three scenarios:
             </p>
             <p>
-              <strong>Home off-peak</strong>: by far the cheapest. A driveway with a 7 kW home
-              charger and a dedicated EV tariff makes the cost per mile trivial. This is where
-              the headlines about EVs being cheap come from, and they&apos;re true, <em>for
-              this scenario</em>.
+              <strong>Home off-peak</strong>: This is by far the cheapest option. If you have a
+              driveway with a 7 kW home charger and a dedicated EV tariff, your cost per mile
+              is very low. The headlines about EVs being cheap are true in this situation.
             </p>
             <p>
-              <strong>Home standard rate</strong>: still cheaper than petrol for most cars, but
-              the gap narrows substantially. Without an EV tariff you&apos;re paying the
-              price-cap standard rate, which is several times the off-peak figure.
+              <strong>Home standard rate</strong>: This is still cheaper than petrol for most
+              cars, but the difference is much smaller. Without an EV tariff, you pay the
+              standard rate set by the price cap, which is several times higher than the
+              off-peak rate.
             </p>
             <p>
-              <strong>Public rapid only</strong>: the honest uncomfortable truth. If you rely
-              entirely on public rapids, the savings versus petrol can shrink to the point where
-              an EV may not save you much at all. We will tell you that plainly, because no one
-              else does.{" "}
+              <strong>Public rapid only</strong>: Here is the honest truth. If you rely only on
+              public rapid chargers, the savings compared to petrol can become so small that an
+              EV might not save you much money. We are upfront about this, as most sources are
+              not.{" "}
               <Link href="/questions/should-i-buy-an-ev-if-i-can-only-charge-in-public" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                Should you buy an EV if you can only charge in public?
+                Should you buy an EV if you can only use public charging?
               </Link>
             </p>
 
             <h2>Monthly cost: energy + VED + the 2028 road charge</h2>
             <p>
-              Monthly running cost is your energy bill plus road tax. EVs currently pay
-              standard-rate VED (about £16 a month). From the 2028/29 tax year, a per-mile
-              charge of around 3p is expected to apply on top. At 10,000 miles a year that
-              adds roughly £25 a month.
+              Your monthly running cost includes your energy bill and road tax. Right now,
+              EVs pay the standard-rate VED, which is about £16 per month. Starting in the
+              2028/29 tax year, a per-mile charge of about 3p is expected to be added. For
+              someone driving 10,000 miles a year, this adds about £25 per month.
             </p>
             <p>
-              Our cost model includes both, with a toggle for the 2028 charge so you can see
-              the before-and-after. For the full breakdown, see the{" "}
+              Our cost model includes both charges, and you can use a toggle to see the
+              effect of the 2028 charge. For a full breakdown, see our{" "}
               <Link href="/2028-mileage-tax" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 2028 mileage tax explainer
               </Link>.
@@ -113,35 +112,35 @@ export default function EvVsPetrolCostUk() {
 
             <h2>The home charger payback</h2>
             <p>
-              A home charger costs in the region of £800–£1,200 installed. But the savings from
-              off-peak rates versus standard rates or public charging can pay that back in under
-              a year for a higher-mileage driver. It&apos;s the single biggest lever on EV
-              running cost, bigger than which car you buy.
+              A home charger costs about £800 to £1,200 installed. However, the savings from
+              using off-peak rates instead of standard rates or public charging can pay for the
+              charger in less than a year if you drive a lot. This has a bigger impact on your
+              EV running costs than the choice of car.
             </p>
             <p>
               Our{" "}
               <Link href="/guides/home-ev-charging-guide" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 home charging guide
               </Link>{" "}
-              covers what you need, what it costs, and how to get a cheap tariff.
+              explains what you need, how much it costs, and how to find a cheap tariff.
             </p>
 
             <h2>When an EV doesn&apos;t save you money</h2>
             <p>
-              We are unusual in being willing to say this. If you have no home charging and
-              rely on public rapids, an EV can end up barely cheaper per mile than a
-              fuel-efficient petrol car. If you drive very low mileage, the savings may not
-              cover a higher purchase price. And if you mainly do short urban trips but
-              occasionally need to tow or do long-distance, range anxiety and charging time
-              become real costs.
+              We are one of the few sources willing to say this. If you cannot charge at home
+              and rely on public rapid chargers, an EV may only be slightly cheaper per mile
+              than a fuel-efficient petrol car. If you drive very few miles, the savings might
+              not make up for the higher purchase price. Also, if you mostly drive short urban
+              trips but sometimes need to tow or travel long distances, range anxiety and
+              charging time can become real concerns.
             </p>
             <p>
-              Set your real-life mileage and charging situation on any{" "}
+              Enter your actual mileage and charging situation on any{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
-              </Link>{" "}
-              and the model gives an honest verdict, including &ldquo;this may not save
-              you money&rdquo; when that&apos;s what the numbers say.
+              </Link>
+              , and our model will give you an honest answer. If the numbers show that you
+              may not save money, we will tell you that.
             </p>
           </article>
         </div>
@@ -186,7 +185,7 @@ export default function EvVsPetrolCostUk() {
             Run the numbers for your car
           </h2>
           <p className="mt-2 text-emerald-100">
-            Set your mileage and charging situation. See monthly cost now and from 2028, against a petrol comparator.
+            Enter your mileage and charging details. See your monthly cost now and from 2028, compared to a petrol car.
           </p>
           <Link
             href="/cars"

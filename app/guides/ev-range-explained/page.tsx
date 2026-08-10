@@ -41,8 +41,8 @@ export default function EvRangeExplained() {
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
             The WLTP number on the sticker is a lab test, not a promise. Here&apos;s what
-            actually determines how far your electric car will go on a charge, and why
-            it changes with the seasons.
+            actually determines how far your electric car will go on a charge, and why it
+            changes with the seasons.
           </p>
         </div>
       </div>
@@ -53,34 +53,33 @@ export default function EvRangeExplained() {
           <article className="prose-basic">
             <h2>Why WLTP range doesn&apos;t match real life</h2>
             <p>
-              WLTP is a standardised laboratory cycle run at gentle average speeds and a mild
-              ambient temperature. It exists so you can compare cars on a level playing field,
-              but it was never meant to predict how far <em>you</em> will go on a Tuesday in
-              February.
+              WLTP is a lab test done at moderate speeds and comfortable temperatures. It
+              helps you compare cars fairly, but it was never designed to predict how far
+              you&apos;ll actually drive on a cold Tuesday in February.
             </p>
             <p>
-              Real range depends on four physical variables the lab ignores or softens: your
-              actual speed, the outside temperature, your heating or cooling demand, and the
-              age of the battery. HonestRange computes each one from first principles rather
-              than discounting WLTP by a flat percentage. See the{" "}
+              Your real driving range depends on four main factors the lab test doesn&apos;t
+              fully consider: how fast you drive, the outside temperature, how much you use
+              heating or cooling, and how old the battery is. HonestRange calculates each of
+              these from the ground up, instead of just taking a set percentage off the WLTP
+              number. Check out the{" "}
               <Link href="/data/real-vs-wltp-range-gap" className="text-emerald-600 hover:text-emerald-700 font-medium">real vs WLTP range gap data</Link>{" "}
-              for how much the gap varies across models.
+              to see how much the difference can be for different models.
             </p>
 
             <h2>The physics: speed, drag and mass</h2>
             <p>
-              At any road speed, the motor must overcome two forces: <strong>aerodynamic
-              drag</strong>, which rises with the cube of speed, and <strong>rolling
-              resistance</strong>, which is roughly constant. At 30 mph, rolling resistance
-              dominates; by 70 mph, aero drag is several times larger. That&apos;s why
-              motorway range is always shorter than town range. There&apos;s no fault or
-              trick, just physics.
+              When you drive, the motor has to fight two main forces: <strong>aerodynamic
+              drag</strong>, which gets much stronger as you go faster, and <strong>rolling
+              resistance</strong>, which stays about the same. At 30 mph, rolling resistance
+              matters most, but at 70 mph, aerodynamic drag is much bigger. That&apos;s why
+              you get fewer miles on the motorway than in town. It&apos;s simply how physics works.
             </p>
             <p>
-              Mass matters too, especially on hilly routes. A heavier car needs more energy
-              to climb a gradient, and regenerative braking recovers only part of that on
-              the descent. Our model uses each car&apos;s kerb weight, drag coefficient and
-              frontal area. See the full equations on the{" "}
+              Weight is important too, especially if you drive on hilly roads. Heavier cars
+              use more energy to go uphill, and while regenerative braking helps on the way
+              down, it doesn&apos;t get all that energy back. Our model takes into account each
+              car&apos;s weight, drag, and size. You can find the full equations on the{" "}
               <Link href="/methodology" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 methodology page
               </Link>.
@@ -88,70 +87,72 @@ export default function EvRangeExplained() {
 
             <h2>Temperature and cabin heating</h2>
             <p>
-              Cold weather hits range from two directions. First, cold air is denser, which
-              raises aerodynamic drag at any speed. Second, the cabin heater draws power the
-              battery would otherwise spend on miles.
+              Cold weather affects your range in two ways. First, cold air is thicker, so
+              your car faces more aerodynamic drag at any speed. Second, using the cabin
+              heater takes power from the battery that could have been used for driving.
             </p>
             <p>
-              A resistive PTC heater can pull several kilowatts; a heat pump does the same
-              job for roughly half the energy above about −5 °C. That&apos;s why our{" "}
+              A standard electric heater can use several kilowatts, while a heat pump does
+              the same job using about half as much energy when it&apos;s warmer than -5°C.
+              That&apos;s why our{" "}
               <Link href="/questions/do-heat-pumps-in-evs-actually-save-range" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 heat pump comparison
               </Link>{" "}
-              shows a visible winter-range advantage for heat-pump cars.
+              shows that cars with heat pumps do better in winter.
             </p>
 
             <h2>Battery degradation and state of health</h2>
             <p>
-              Every EV battery loses capacity over time. A pack that started at 60 kWh
-              usable might hold 54 kWh after five years, so its range ceiling drops
-              proportionally. Liquid-cooled packs typically degrade a couple of percent a
-              year; air-cooled packs like the early Nissan Leaf lose more.
+              All EV batteries lose some capacity as they age. For example, a battery that
+              started with 60 kWh might only hold 54 kWh after five years, so the maximum
+              range drops too. Liquid-cooled batteries usually lose a few percent each year,
+              while air-cooled ones, like in the early Nissan Leaf, lose more.
             </p>
             <p>
-              Our model estimates state of health from the car&apos;s age and mileage using
-              an exponential-approach curve calibrated per chemistry and cooling type. You
-              can set the exact age and odometer on any{" "}
+              Our model works out battery health based on the car&apos;s age and mileage,
+              using a curve that matches each battery type and cooling system. You can enter
+              your car&apos;s age and mileage on any{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
               </Link>{" "}
-              to see the resulting real range. For more, see{" "}
+              to see your real range. For more details, check out{" "}
               <Link href="/questions/how-much-battery-degradation-is-normal-after-5-years" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                how much degradation is normal
+                how much battery degradation is normal
               </Link>.
             </p>
 
             <h2>Motorway vs. town: the practical gap</h2>
             <p>
-              Because drag rises with the cube of speed, the energy to maintain 70 mph is
-              roughly double that at 50 mph from drag alone. Add a headwind and the
-              effective airspeed climbs further. Every{" "}
+              Since aerodynamic drag increases quickly as you go faster, it takes about
+              twice as much energy to keep 70 mph as it does to keep 50 mph, just from drag.
+              If you have a headwind, it&apos;s even harder. On every{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 car page
-              </Link>{" "}
-              shows separate mild, winter and motorway range cards, not one headline
-              figure that hides the spread. See{" "}
+              </Link>
+              , you&apos;ll see separate range estimates for mild weather, winter, and
+              motorway driving, instead of just one number. For a real example, see{" "}
               <Link href="/questions/how-far-can-an-electric-car-really-go-on-the-motorway" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                how far can an EV go on the motorway
-              </Link>{" "}
-              for a worked example, or our{" "}
+                how far an EV can go on the motorway
+              </Link>
+              , or check our{" "}
               <Link href="/guides/ev-road-trip-planning-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                EV road trip planning guide
+                EV road trip guide
               </Link>{" "}
-              for practical long-distance advice.
+              for tips on long journeys.
             </p>
 
             <h2>What you can control</h2>
             <p>
-              You can&apos;t change physics, but you can manage it. Preheating the cabin
-              while still plugged in spends grid energy instead of range.
-              Keeping speed at 60 rather than 70 on the motorway can add meaningful
-              miles. And choosing a car whose drag coefficient and mass suit your driving
-              pattern matters more than chasing the biggest battery. Use the{" "}
+              You can&apos;t change the laws of physics, but you can work with them. If you
+              preheat your car while it&apos;s still plugged in, you use electricity from the
+              grid instead of your battery. Driving at 60 mph instead of 70 on the motorway
+              can give you more miles. Picking a car with the right shape and weight for your
+              driving habits is often better than just looking for the biggest battery. Use
+              our{" "}
               <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 model comparison
               </Link>{" "}
-              to see which cars hold up best in the conditions you actually drive.
+              to see which cars perform best in your real-world conditions.
             </p>
           </article>
         </div>
@@ -190,7 +191,7 @@ export default function EvRangeExplained() {
             See real range for your car
           </h2>
           <p className="mt-2 text-emerald-100">
-            Pick a model, set your age and mileage, and see physics-based mild, winter and motorway range.
+            Pick a model, set your age and mileage, and see physics-based mild, winter, and motorway range.
           </p>
           <Link
             href="/cars"

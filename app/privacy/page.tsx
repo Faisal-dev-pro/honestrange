@@ -5,7 +5,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Privacy Policy | HonestRange",
   description:
-    "UK GDPR-compliant privacy policy for HonestRange. How we collect, use and protect your data.",
+    "Collection, use, and protection of personal data by HonestRange in accordance with the UK GDPR.",
 };
 
 export default function PrivacyPolicy() {
@@ -36,7 +36,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            How HonestRange collects, uses and protects your personal data under the UK General Data Protection Regulation (UK GDPR).
+            Collection, use, and protection of personal data by HonestRange in accordance with the UK General Data Protection Regulation (UK GDPR).
           </p>
         </div>
       </div>
@@ -45,56 +45,56 @@ export default function PrivacyPolicy() {
       <div className="mx-auto max-w-3xl px-5 py-10">
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <article className="prose-basic">
-            <h2>Who operates this site</h2>
+            <h2>Who operates this site?</h2>
             <p>
-              HonestRange is operated by F S Khan, a BEV researcher. If you have any questions about this privacy policy or how your data is handled, you can contact us at{" "}
+              HonestRange is operated by Mr Khan, a BEV researcher. For any questions regarding this privacy policy or data handling practices, please contact{" "}
               <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>.
             </p>
 
             <h2>What data we collect</h2>
             <p>
-              We collect as little personal data as possible. Our analytics are provided by Plausible, which is a cookieless, privacy-first analytics service. Plausible does not collect any personal data, does not use cookies, and does not track you across websites. All analytics data is aggregated and anonymised.
+              HonestRange collects minimal personal data. Analytics are provided by Plausible, a cookieless, privacy-focused analytics service. Plausible does not collect personal data, use cookies, or track users across websites. All analytics data is aggregated and anonymised.
             </p>
             <p>
-              If you submit a lead form (for example, to request an installer enquiry or to subscribe to our newsletter), we collect the information you provide, which may include your name, email address and postcode. We use your postcode solely to match you with relevant local installers. We do not collect any data beyond what you voluntarily submit through these forms.
+              When a lead form is submitted, such as for an installer enquiry or newsletter subscription, the information provided may include name, email address, and postcode. The postcode is used exclusively to match users with relevant local installers. No data beyond what is voluntarily submitted through these forms is collected.
             </p>
 
             <h2>Legal basis for processing</h2>
             <p>
-              For website analytics via Plausible, our legal basis is legitimate interest. Plausible collects no personal data and sets no cookies, so this processing poses no risk to your rights and freedoms. For lead form submissions and newsletter sign-ups, our legal basis is your consent, which you provide when you submit the form. You may withdraw your consent at any time by contacting us at{" "}
+              The legal basis for website analytics via Plausible is legitimate interest. As Plausible collects no personal data and sets no cookies, this processing does not pose a risk to users&apos; rights and freedoms. For lead form submissions and newsletter sign-ups, the legal basis is user consent, provided upon form submission. Consent may be withdrawn at any time by contacting{" "}
               <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>.
             </p>
 
             <h2>Cookies</h2>
             <p>
-              HonestRange uses Plausible for analytics, which is entirely cookieless. However, this site may display advertising through Google AdSense, which sets its own cookies for the purpose of ad personalisation and measurement. You can learn more about Google AdSense cookies and opt out of personalised advertising through{" "}
-              <a href="https://adssettings.google.com" className="text-emerald-600 hover:text-emerald-700 font-medium" target="_blank" rel="noopener noreferrer">Google&apos;s ad settings</a>. For full details on cookie usage across this site, please see our{" "}
+              HonestRange utilizes Plausible for analytics, which operates without cookies. The site may also display advertising through Google AdSense, which sets cookies for ad personalisation and measurement. Further information about Google AdSense cookies and options to opt out of personalised advertising are available through{" "}
+              <a href="https://adssettings.google.com" className="text-emerald-600 hover:text-emerald-700 font-medium" target="_blank" rel="noopener noreferrer">Google&apos;s ad settings</a>. For comprehensive details on cookie usage, refer to the{" "}
               <Link href="/cookies" className="text-emerald-600 hover:text-emerald-700 font-medium">Cookie Policy</Link>.
             </p>
 
             <h2>Third-party services</h2>
             <p>
-              We use a small number of trusted third-party services to operate this site. Vercel provides hosting and content delivery. Plausible provides privacy-first, cookieless analytics. Resend handles transactional emails such as installer enquiry confirmations. Google AdSense may serve advertising on the site when enabled. Supabase provides our database infrastructure. Each of these services processes data in accordance with their own privacy policies, and we have chosen them with data protection in mind.
+              A limited number of trusted third-party services are used to operate this site. Vercel provides hosting and content delivery. Plausible supplies privacy-focused, cookieless analytics. Resend manages transactional emails, such as installer enquiry confirmations. Google AdSense may serve advertising when enabled. Supabase provides database infrastructure. Each service processes data in accordance with its own privacy policy, and all have been selected with data protection considerations.
             </p>
 
             <h2>Data retention</h2>
             <p>
-              Lead form submissions (including installer enquiries and newsletter sign-ups) are retained for up to two years, after which they are deleted. Analytics data collected by Plausible is aggregated and anonymised, meaning it cannot be linked back to any individual at any point.
+              Lead form submissions, including installer enquiries and newsletter sign-ups, are retained for up to two years before deletion. Analytics data collected by Plausible is aggregated and anonymised, ensuring it cannot be linked to any individual.
             </p>
 
             <h2>Your rights under UK GDPR</h2>
             <p>
-              Under the UK General Data Protection Regulation, you have the right to access the personal data we hold about you, to request rectification of any inaccurate data, to request erasure of your data, to receive your data in a portable format, and to object to processing based on legitimate interest. If you believe we have not handled your data correctly, you also have the right to lodge a complaint with the Information Commissioner&apos;s Office (ICO) at{" "}
+              Under the UK General Data Protection Regulation, individuals have the right to access personal data held about them, request rectification of inaccurate data, request erasure, receive data in a portable format, and object to processing based on legitimate interest. If data has not been handled correctly, individuals also have the right to lodge a complaint with the Information Commissioner&apos;s Office (ICO) at{" "}
               <a href="https://ico.org.uk" className="text-emerald-600 hover:text-emerald-700 font-medium" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.
             </p>
             <p>
-              To exercise any of these rights, please contact us at{" "}
-              <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>. We will respond to your request within one month.
+              To exercise any of these rights, contact{" "}
+              <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>. Responses to such requests will be provided within one month.
             </p>
 
             <h2>Contact</h2>
             <p>
-              If you have any questions about this privacy policy or wish to exercise your data protection rights, please contact F S Khan at{" "}
+              For questions regarding this privacy policy or to exercise data protection rights, contact Mr Khan at{" "}
               <a href="mailto:contact@honestrange.co.uk" className="text-emerald-600 hover:text-emerald-700 font-medium">contact@honestrange.co.uk</a>.
             </p>
 

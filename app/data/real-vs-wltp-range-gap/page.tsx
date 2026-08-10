@@ -151,9 +151,7 @@ export default async function RealVsWltpRangeGap() {
             Real-world EV range: every model at motorway, suburban and winter speeds
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            Physics-based range for every popular used EV in the UK at real
-            driving speeds and temperatures, shown alongside the official WLTP
-            lab figure so you can see what to expect on actual roads.
+            Physics-based range estimates for every popular used EV in the UK at representative driving speeds and temperatures, presented alongside the official WLTP laboratory figure to illustrate expected real-world performance.
           </p>
         </div>
       </div>
@@ -164,36 +162,22 @@ export default async function RealVsWltpRangeGap() {
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <article className="prose-basic">
             <p>
-              WLTP is a standardised laboratory test designed to give a
-              repeatable, comparable figure across all cars. It includes speeds
-              up to 131 km/h (81 mph), a loaded vehicle weight, and aerodynamic
-              drag derived from real coast-down measurements. But its average
-              speed is around 29 mph, so the resulting figure naturally sits
-              above what most drivers see at sustained motorway pace or in cold
-              weather. Neither number is wrong; they just answer different
-              questions.
+              The Worldwide Harmonized Light Vehicles Test Procedure (WLTP) is a standardized laboratory assessment intended to provide a repeatable and comparable range figure for all vehicles. The test incorporates speeds up to 131 km/h (81 mph), accounts for loaded vehicle weight, and uses aerodynamic drag values derived from coast-down measurements. However, the average speed during WLTP testing is approximately 29 mph, which typically results in range estimates that exceed those observed during sustained motorway driving or in cold weather. Both the WLTP and real-world figures are valid, but they address different aspects of vehicle performance.
             </p>
             <p>
-              The table below shows physics-computed range for each car at three
-              real driving conditions: mild suburban (50 mph, 15&deg;C), cold
-              winter (55 mph, 2&deg;C), and motorway cruise (70 mph, 10&deg;C),
-              alongside the official WLTP figure for comparison. The
-              &ldquo;Gap vs WLTP&rdquo; column shows the difference under mild
-              real-world conditions, so you can calibrate your expectations for
-              a used example with typical battery age.
+              The following table presents physics-based range estimates for each vehicle under three real-world driving scenarios: mild suburban (50 mph, 15&deg;C), cold winter (55 mph, 2&deg;C), and motorway cruise (70 mph, 10&deg;C), alongside the official WLTP figure for comparison. The &ldquo;Gap vs WLTP&rdquo; column quantifies the difference under mild real-world conditions, enabling users to adjust expectations for a used vehicle with typical battery aging.
             </p>
             <p>
-              All data is computed live from the{" "}
+              All data are generated in real time using the{" "}
               <Link
                 href="/methodology"
                 className="text-emerald-600 hover:text-emerald-700 font-medium"
               >
                 HonestRange physics model
-              </Link>{" "}
-              using actual vehicle parameters: mass, aerodynamic drag,
+              </Link>
+              , which incorporates actual vehicle parameters such as mass, aerodynamic drag,
               battery chemistry, thermal management, and drivetrain efficiency.
-              Each car assumes typical age and mileage for a used example
-              (year of introduction to 2026, at 8,000 miles per year).
+              Each vehicle is modeled with typical age and mileage for a used example, defined as the year of introduction through 2026 and an average of 8,000 miles per year.
             </p>
           </article>
         </div>
@@ -273,25 +257,13 @@ export default async function RealVsWltpRangeGap() {
           <article className="prose-basic">
             <h2>What this means</h2>
             <p>
-              Because WLTP averages across a mix of speeds, cars with high
-              aerodynamic drag lose proportionally more range at sustained
-              motorway pace than the lab figure alone would suggest. That
-              doesn&apos;t make the WLTP number wrong; it just means the gap
-              between the lab result and a 70 mph cruise varies a lot from car
-              to car.
+              Since the WLTP test averages a range of speeds, vehicles with high aerodynamic drag experience a proportionally greater reduction in range at sustained motorway speeds than the laboratory figure alone would indicate. The WLTP value remains accurate for its intended context, but the discrepancy between laboratory results and real-world motorway performance varies significantly among different models.
             </p>
             <p>
-              Large, heavy SUVs with big frontal areas see the biggest
-              difference at motorway speeds. Their WLTP figures are perfectly
-              valid for the test they measure, but a sustained 70 mph cruise on
-              the M1 in February is a much tougher ask than the mixed-speed lab
-              cycle.
+              Large, heavy SUVs with substantial frontal areas exhibit the greatest disparity between WLTP and real-world range at motorway speeds. While their WLTP figures are valid within the context of the test, maintaining a constant 70 mph on a motorway during winter presents a significantly more demanding scenario than the mixed-speed laboratory cycle.
             </p>
             <p>
-              Aerodynamically efficient cars, the Tesla Model 3 and the
-              Hyundai Ioniq, hold up best. Their slippery shapes mean
-              real-world range stays closer to the WLTP figure across a wider
-              range of speeds and conditions.
+              Aerodynamically efficient vehicles, such as the Tesla Model 3 and Hyundai Ioniq, demonstrate the smallest deviation from WLTP range estimates. Their streamlined designs enable real-world range to remain closer to the WLTP figure across a broader spectrum of speeds and environmental conditions.
             </p>
             <p>
               For the full details on how these numbers are calculated, see the{" "}
@@ -345,8 +317,7 @@ export default async function RealVsWltpRangeGap() {
             See the full picture for any car
           </h2>
           <p className="mt-2 text-emerald-100">
-            Set your own age, mileage, and driving conditions to see what range
-            you&apos;ll really get.
+            Adjust age, mileage, and driving conditions to determine the expected range for a specific vehicle.
           </p>
           <Link
             href="/cars"
