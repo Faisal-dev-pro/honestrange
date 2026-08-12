@@ -182,6 +182,12 @@ export default function EvRangeExplained() {
             <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               TCO comparison tool
             </Link>
+            <Link href="/data/model-vs-owner-efficiency" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Model vs owner-reported efficiency
+            </Link>
+            <Link href="/guides/real-world-ev-efficiency-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Real-world EV efficiency UK
+            </Link>
           </div>
         </div>
 

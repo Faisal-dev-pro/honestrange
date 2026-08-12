@@ -355,6 +355,20 @@ export default async function Home() {
                     Ranking electric vehicles by the extent of discrepancy between official and actual range.
                   </p>
                 </Link>
+                <Link
+                  href="/data/model-vs-owner-efficiency"
+                  className="group flex flex-col rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-100 transition-all duration-200 hover:shadow-md hover:ring-gray-200"
+                >
+                  <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-sky-500 to-sky-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    Data
+                  </span>
+                  <p className="mt-3 font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">
+                    Model versus owner-reported efficiency
+                  </p>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Physics-model predictions compared with real-world figures from UK EV owners.
+                  </p>
+                </Link>
               </Reveal>
             </div>
           </section>

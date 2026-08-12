@@ -80,6 +80,20 @@ const GUIDES = [
     badgeColor: "from-sky-500 to-sky-700",
   },
   {
+    href: "/data/model-vs-owner-efficiency",
+    title: "Model vs owner-reported efficiency",
+    description: "Our physics model predictions compared side by side with real-world efficiency figures reported by UK EV owners on Reddit.",
+    badge: "Data",
+    badgeColor: "from-sky-500 to-sky-700",
+  },
+  {
+    href: "/guides/real-world-ev-efficiency-uk",
+    title: "Real-world EV efficiency UK",
+    description: "What UK owners actually get: summer vs winter, motorway vs urban, heat pump vs PTC, and aerodynamic cars vs SUVs.",
+    badge: "Efficiency",
+    badgeColor: "from-sky-500 to-sky-700",
+  },
+  {
     href: "/guides/best-ev-chargers-uk",
     title: "Best home EV chargers UK 2026",
     description: "Compare Ohme, Zappi, Wallbox, Hypervolt, and Pod Point. See real prices, smart tariff support, and which charger saves you the most.",
