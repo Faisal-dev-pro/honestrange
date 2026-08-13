@@ -13,9 +13,49 @@ export const metadata: Metadata = {
 };
 
 export default function EvTariffsCompared() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the best EV tariffs in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best UK EV tariffs offer cheap off-peak charging rates from major suppliers including Octopus, EDF, E.ON, OVO, and British Gas. The cheapest rates start from around 7p/kWh off-peak, with EDF GoElectric and Intelligent Octopus Go among the most popular options."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does British Gas's EV tariff compare to other providers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "British Gas offers its EV Power tariff at around 9p/kWh off-peak from midnight to 5am, but rates vary and may change. This page compares all major UK EV tariffs side by side with real off-peak and peak rates so you can see how British Gas stacks up against Octopus, EDF, E.ON, and OVO."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the cheapest EV electricity tariff in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The cheapest off-peak EV tariffs in 2026 start from around 7p/kWh, with EDF GoElectric offering one of the lowest headline rates. The best tariff for you depends on your usage patterns, daytime electricity consumption, and whether you have a smart charger compatible with smart scheduling tariffs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a smart charger to get an EV tariff?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most dedicated EV tariffs require at least a smart meter, and simple tariffs work with any home charger. However, smart tariffs like Intelligent Octopus Go and E.ON Next Drive Smart require a compatible smart charger or car that can communicate with the supplier's system to unlock additional cheap charging slots."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

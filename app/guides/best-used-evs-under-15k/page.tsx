@@ -13,9 +13,41 @@ export const metadata: Metadata = {
 };
 
 export default function BestUsedEvsUnder15k() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the best electric cars under £15,000 in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Popular used EVs available under £15k include the Nissan Leaf, Renault Zoe, MG ZS EV, Hyundai Kona Electric, and BMW i3. We rank them by real-world winter range using physics-based modelling rather than WLTP figures, which gives a more honest picture of what each car can actually do."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which affordable electric cars have the best real-world range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best range for the money depends on the car's aerodynamics, battery size, and age-related degradation. Physics-based modelling that accounts for cold weather, heater use, and motorway speeds gives far more accurate results than the WLTP sticker number, which can overstate real range by 20-30%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I check before buying a used EV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The most important check is battery state of health (SoH), which tells you how much capacity remains. Also check the service history, charging port and cable condition, and rapid charging capability. Battery degradation varies significantly by chemistry and thermal management system — liquid-cooled batteries generally hold up better than air-cooled ones."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

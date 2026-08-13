@@ -13,9 +13,49 @@ export const metadata: Metadata = {
 };
 
 export default function EvLeasingVsBuyingUk() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is salary sacrifice better than PCP for an electric car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most higher-rate taxpayers, salary sacrifice saves significantly more than PCP because you avoid income tax and National Insurance on the salary you give up, and the benefit-in-kind rate on EVs is very low (currently 2-3%). PCP can make sense if you are a basic-rate taxpayer or your employer does not offer a scheme."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I lease or buy an electric car in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your tax situation and how long you plan to keep the car. Salary sacrifice is usually cheapest for employed drivers. Buying a used EV outright avoids monthly payments and gives the best long-term value if you keep it for several years."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to lease an electric car in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Personal lease (PCH) deals for popular EVs typically start from around £250 to £400 per month depending on the model. Salary sacrifice is often cheaper because of the tax savings, with effective monthly costs sometimes 30 to 40 percent lower than an equivalent personal lease."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the current BIK rates for electric cars?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The benefit-in-kind rate for fully electric company cars is 2% in 2024/25, rising to 3% in 2025/26 and 4% in 2026/27. Even at these levels, salary sacrifice EVs remain substantially cheaper than petrol company cars."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

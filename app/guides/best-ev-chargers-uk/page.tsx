@@ -13,9 +13,49 @@ export const metadata: Metadata = {
 };
 
 export default function BestEvChargersUk() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the best home EV chargers in the UK in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The most popular home EV chargers in the UK are the Ohme Home Pro, Myenergi Zappi, Wallbox Pulsar Max, Hypervolt Home 3, and Pod Point Solo 3S. The best choice depends on whether you want smart tariff integration, solar compatibility, or the lowest upfront price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Zappi compare to the Hypervolt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Zappi is best for homes with solar panels because it can divert excess solar energy to your car. The Hypervolt Home 3 is cheaper, offers strong smart tariff support, and has a sleek design. Both charge at up to 7.4 kW on a single-phase supply."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which is better, Zappi or Ohme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Ohme Home Pro has the best smart tariff integration, automatically charging at the cheapest rates on Octopus, OVO, and other time-of-use tariffs. The Zappi is the better choice if you have solar panels and want to maximise self-consumption. Both are reliable choices for UK homes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a home EV charger cost in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A home EV charger typically costs between £500 and £1,000 for the unit, plus £300 to £500 for standard installation. The OZEV grant covers up to £350 towards installation costs for eligible homeowners and renters. Total fitted cost is usually £800 to £1,200."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

@@ -14,9 +14,49 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseEvsUk() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What Chinese electric cars are available in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As of 2026, Chinese EV brands selling in the UK include BYD (Atto 3, Dolphin, Seal), MG (MG4 EV, MG ZS EV, MG5 EV), Leapmotor (T03, C10), GWM Ora (Funky Cat), and Xpeng (G6, P7). Many are priced competitively against European and Japanese alternatives."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the cheapest Chinese EV in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The cheapest Chinese electric car available in the UK is the Leapmotor T03, starting from around £16,000. The MG4 EV and BYD Dolphin are also affordable options starting from the low £20,000s. On the used market, early MG ZS EVs can be found from around £12,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Chinese EV brands sell cars in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The main Chinese EV brands in the UK are BYD, MG (owned by SAIC), Leapmotor (partnered with Stellantis), GWM Ora, and Xpeng. BYD and MG have the widest dealer networks and highest sales volumes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are Chinese electric cars safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Chinese EVs sold in the UK have received strong Euro NCAP safety ratings. The MG4 EV scored 4 stars, while the BYD Atto 3 and Xpeng G6 achieved 5 stars. All vehicles must meet the same UK safety regulations regardless of where they are manufactured."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

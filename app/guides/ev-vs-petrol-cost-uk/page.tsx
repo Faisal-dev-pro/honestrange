@@ -13,9 +13,49 @@ export const metadata: Metadata = {
 };
 
 export default function EvVsPetrolCostUk() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much cheaper is an electric car to run than petrol in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a cheap overnight EV tariff (around 7p per kWh), an electric car costs roughly 1 to 2 pence per mile to run, compared to 12 to 18 pence per mile for a typical petrol car. That is an annual saving of around £1,000 to £1,500 for an average driver doing 8,000 miles per year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the running costs of an EV compared to a petrol car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "EV running costs include electricity, road tax (VED), insurance, and servicing. Electricity is the biggest variable: home charging on an off-peak tariff is far cheaper than public charging. Servicing costs are lower because EVs have fewer moving parts. Road tax for EVs increases from 2025."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it worth switching from petrol to electric in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most UK drivers who can charge at home on an off-peak tariff, an EV will save money compared to a petrol car. The savings are largest if you drive 8,000 or more miles per year. If you rely entirely on public rapid chargers, the cost advantage is smaller and may disappear for some models."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to charge an electric car at home in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a dedicated EV tariff with off-peak rates of around 7p per kWh, charging a typical 60 kWh battery from 10 to 80 percent costs about £3. On a standard domestic tariff at around 24p per kWh, the same charge costs about £10. Smart chargers can automatically schedule charging during the cheapest hours."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

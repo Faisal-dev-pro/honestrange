@@ -10,9 +10,49 @@ export const metadata: Metadata = {
 };
 
 export default function BestSmallEVsUK() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best small electric car in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best small EV depends on whether you are buying new or used. New, the BYD Dolphin and MINI Cooper Electric offer strong real-world range for their size. Used, the Renault Zoe and BMW i3 remain popular choices under £15,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the cheapest small electric cars available in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The cheapest new small EVs start from around £16,000 for the Leapmotor T03. On the used market, early Nissan Leafs and Renault Zoes can be found from around £6,000 to £8,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which compact electric cars have the best range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Among small EVs, the BYD Dolphin and Hyundai Kona Electric offer the best real-world range for their class, typically achieving 180 to 220 miles in mild conditions. Smaller cars like the Fiat 500e and MINI Cooper Electric trade some range for urban agility."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are small electric cars good for city driving?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Small EVs are excellent for city driving. Their compact dimensions make parking easy, and low-speed driving is where EVs are most efficient, typically achieving 4 to 5 miles per kWh. Regenerative braking also recovers more energy in stop-start traffic."
+        }
+      }
+    ]
+  };
+
   return (
     <>
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

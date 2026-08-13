@@ -13,9 +13,49 @@ export const metadata: Metadata = {
 };
 
 export default function EvRangeExplained() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the real-world range of an electric car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Real-world EV range depends on your speed, the outside temperature, how much you use heating or air conditioning, and the age of the battery. Most modern EVs achieve 150 to 250 miles in mild weather at moderate speeds, but this can drop by 20 to 30 percent on the motorway or in winter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does using climate control or heated seats reduce electric car range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the cabin heater is one of the biggest drains on EV range, especially in winter. A standard resistive heater can use 2 to 4 kW, reducing range by 10 to 20 percent on a typical journey. Heat pumps use roughly half the energy. Heated seats use very little power compared to heating the whole cabin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is WLTP range different from real-world range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WLTP is a laboratory test with an average speed of about 29 mph and moderate temperatures. Real driving at motorway speeds or in cold weather uses significantly more energy. The gap between WLTP and real range varies by car shape and weight, with large SUVs showing the biggest difference."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much range do EVs lose in winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most EVs lose 15 to 30 percent of their range in cold weather, depending on the temperature and whether the car has a heat pump. The two main causes are denser cold air increasing aerodynamic drag and the cabin heater drawing power from the battery."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">

@@ -10,9 +10,49 @@ export const metadata: Metadata = {
 };
 
 export default function EVChargerInstallationCostGuide() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does it cost to install an EV charger at home in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standard home EV charger installation in the UK typically costs between £800 and £1,500 fully fitted, including the charger unit and labour. The exact price depends on the charger you choose, cable run length, and whether your consumer unit needs upgrading. The OZEV grant can reduce this by up to £350."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a government grant for EV charger installation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the OZEV (Office for Zero Emission Vehicles) grant covers up to £350 towards the cost of installing a home EV charger. To qualify, you need a dedicated off-street parking space, and the charger must be installed by an OZEV-approved installer. Renters and flat owners can also apply."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to install a home EV charger?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standard installation typically takes 2 to 4 hours. This includes mounting the charger, running the cable from your consumer unit, and testing. More complex installations requiring longer cable runs or consumer unit upgrades may take a full day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does an EV charger installation include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standard installation includes the charger unit, wall mounting, cable run from your consumer unit (typically up to 10 metres), a dedicated circuit breaker, earthing, and commissioning. Your installer will also register the installation with your local building control authority."
+        }
+      }
+    ]
+  };
+
   return (
     <>
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">
