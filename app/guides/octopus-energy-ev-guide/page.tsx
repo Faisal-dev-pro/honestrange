@@ -14,9 +14,49 @@ export const metadata: Metadata = {
 };
 
 export default function OctopusEnergyEvGuide() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Octopus Energy EV tariff?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Octopus Energy offers two main EV tariffs: Intelligent Octopus Go, which gives you off-peak rates from around 5.5p/kWh by letting Octopus schedule your charging overnight, and standard Octopus Go, which offers a fixed cheap window (usually 23:30 to 05:30) at around 7p/kWh. Both require a smart meter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to charge an EV on Octopus Go?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Octopus Go at around 7p/kWh off-peak, charging a typical 60 kWh EV battery from 10% to 80% costs roughly £3. On Intelligent Octopus Go at around 5.5p/kWh, the same charge costs about £2.30. This compares to around £10 on a standard domestic tariff at 24p/kWh."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What chargers work with Intelligent Octopus Go?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Intelligent Octopus Go works with a range of compatible smart chargers and vehicles. Ohme chargers have the deepest integration, allowing Octopus to schedule charging automatically. Some vehicles with built-in smart charging, such as Tesla and certain Volkswagen Group models, can also connect directly without a specific charger brand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Octopus Energy good for EV drivers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Octopus Energy is widely considered the best energy supplier for EV drivers in the UK. Their off-peak EV rates are among the cheapest available, they offer the Electroverse app for public charging, and their Intelligent Go tariff can automatically schedule charging to minimise cost. They also offer EV leasing through salary sacrifice."
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">
