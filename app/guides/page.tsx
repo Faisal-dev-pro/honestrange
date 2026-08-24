@@ -107,6 +107,55 @@ const GUIDES = [
     badge: "Cost",
     badgeColor: "from-emerald-500 to-emerald-700",
   },
+  {
+    href: "/guides/best-small-evs-uk",
+    title: "Best small electric cars UK",
+    description: "The best small EVs you can buy new and used in the UK, with prices, real range figures, and running costs compared.",
+    badge: "Practical",
+    badgeColor: "from-violet-500 to-violet-700",
+  },
+  {
+    href: "/guides/chinese-evs-uk",
+    title: "Chinese electric cars UK",
+    description: "Every Chinese EV on sale in the UK: BYD, MG, Leapmotor, and more. Prices, range, safety ratings, and warranty compared.",
+    badge: "Practical",
+    badgeColor: "from-violet-500 to-violet-700",
+  },
+  {
+    href: "/guides/octopus-energy-ev-guide",
+    title: "Octopus Energy EV guide",
+    description: "Everything Octopus offers EV drivers: Intelligent Go, Octopus Go, Electroverse, compatible chargers, and whether it's worth switching.",
+    badge: "Charging",
+    badgeColor: "from-amber-500 to-amber-700",
+  },
+  {
+    href: "/guides/ev-charger-installation-cost",
+    title: "EV charger installation cost UK",
+    description: "How much does it cost to install a home EV charger? Typical prices from £800 to £1,500 fitted, plus grants and requirements.",
+    badge: "Charging",
+    badgeColor: "from-amber-500 to-amber-700",
+  },
+  {
+    href: "/guides/ev-charging-cables-guide",
+    title: "EV charging cables guide",
+    description: "Type 1 vs Type 2, tethered vs untethered, and what cable you actually need. A plain-English guide to EV charging connectors.",
+    badge: "Charging",
+    badgeColor: "from-amber-500 to-amber-700",
+  },
+  {
+    href: "/guides/charging-ev-without-driveway",
+    title: "How to charge an EV without a driveway",
+    description: "Every charging option for UK drivers without off-street parking: on-street chargers, workplace charging, public networks, and the honest cost comparison.",
+    badge: "Charging",
+    badgeColor: "from-amber-500 to-amber-700",
+  },
+  {
+    href: "/guides/best-evs-low-mileage",
+    title: "Best EVs for low mileage drivers",
+    description: "Is an EV worth it if you don't drive much? The best picks for low mileage, and the honest maths on when switching saves money.",
+    badge: "Practical",
+    badgeColor: "from-violet-500 to-violet-700",
+  },
 ] as const;
 
 export default function GuidesIndex() {

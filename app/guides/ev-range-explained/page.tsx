@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Real EV Range Explained: What Affects It & How Far You'll Actually Go",
   description:
-    "What really determines electric car range: speed, temperature, heating, battery age and driving style. Physics-based UK figures, not WLTP.",
+    "What really determines electric car range: winter cold, speed, heating, battery age and driving style. How much range do EVs lose in winter? Physics-based UK figures, not WLTP.",
 };
 
 export default function EvRangeExplained() {
@@ -125,20 +125,30 @@ export default function EvRangeExplained() {
               </Link>.
             </p>
 
-            <h2>Temperature and cabin heating</h2>
+            <h2>EV winter range: how much do you lose in the cold?</h2>
             <p>
-              Cold weather affects your range in two ways. First, cold air is thicker, so
+              Most electric cars lose between 15 and 30 percent of their range in winter.
+              A car with a WLTP range of 300 miles might manage 210 to 255 miles on a cold
+              day, depending on the temperature, whether it has a heat pump, and how much
+              motorway driving you do.
+            </p>
+            <p>
+              Cold weather affects your range in two ways. First, cold air is denser, so
               your car faces more aerodynamic drag at any speed. Second, using the cabin
               heater takes power from the battery that could have been used for driving.
             </p>
             <p>
-              A standard electric heater can use several kilowatts, while a heat pump does
-              the same job using about half as much energy when it&apos;s warmer than -5°C.
+              A standard resistive heater can draw 2 to 4 kW continuously, while a heat pump does
+              the same job using roughly half as much energy when it&apos;s warmer than -5°C.
               That&apos;s why our{" "}
               <Link href="/questions/do-heat-pumps-in-evs-actually-save-range" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 heat pump comparison
               </Link>{" "}
-              shows that cars with heat pumps do better in winter.
+              shows that cars with heat pumps do noticeably better in winter. Check{" "}
+              <Link href="/questions/how-much-range-do-you-lose-in-an-ev-in-winter" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                how much range EVs lose in winter
+              </Link>{" "}
+              for model-by-model figures.
             </p>
 
             <h2>Battery degradation and state of health</h2>

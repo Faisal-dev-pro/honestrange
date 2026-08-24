@@ -7,9 +7,9 @@ import { Navbar } from "@/components/home/Navbar";
 // "PCP vs buying EV", "should I lease or buy an electric car UK"
 
 export const metadata: Metadata = {
-  title: "EV Leasing vs Buying UK 2026: Salary Sacrifice, PCP & Used",
+  title: "EV Leasing vs Buying UK 2026: Salary Sacrifice, PCP & Lease Comparison",
   description:
-    "Should you lease, PCP, salary sacrifice, or buy a used EV? Real cost comparisons for UK drivers. No dealer spin.",
+    "Electric car lease comparison: should you salary sacrifice, PCP, lease, or buy a used EV? Real cost comparisons for UK drivers including BIK rates to 2030.",
 };
 
 export default function EvLeasingVsBuyingUk() {

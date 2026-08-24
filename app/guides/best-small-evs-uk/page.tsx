@@ -5,7 +5,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Best Small Electric Cars UK 2026: New and Used | HonestRange",
   description:
-    "The best small EVs you can buy in the UK in 2026, from the £16,000 Leapmotor T03 to premium picks like the MINI Cooper Electric. Plus the best used small EVs under £15k.",
+    "The best small electric cars in the UK in 2026 with prices: from the £16,000 Leapmotor T03 to premium picks like the MINI Cooper Electric. Cheapest new and used small EVs compared.",
   keywords: ["small ev cars", "best ev cars", "best small electric cars uk"],
 };
 
@@ -283,6 +283,17 @@ export default function BestSmallEVsUK() {
               </tbody>
             </table>
           </div>
+
+          {/* Cheapest section - targets "cheapest small electric car" queries */}
+          <h2>Cheapest small electric cars in the UK</h2>
+          <p>
+            If price is the deciding factor, these are the cheapest small electric cars
+            you can buy new in the UK right now: the Dacia Spring from around £15,000,
+            the Leapmotor T03 from around £16,000, and the Citroen e-C3 from around
+            £22,000. All three cost less than most petrol superminis once you factor in
+            the running cost savings over a few years. For used buyers, capable small EVs
+            start from under £8,000 — see the picks below.
+          </p>
 
           {/* Section 3 */}
           <h2>Best used small EVs under £15,000</h2>

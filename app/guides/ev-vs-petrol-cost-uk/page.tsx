@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "EV vs Petrol Running Cost UK (2026): Honest Comparison",
   description:
-    "How much cheaper is it to run an electric car than a petrol one in the UK? The answer depends on your tariff. We use real numbers from our physics model, not marketing claims.",
+    "EV vs petrol running costs compared: cost per mile, monthly bills, and total ownership. The answer depends on your tariff. Real UK figures from our physics model, not marketing claims.",
 };
 
 export default function EvVsPetrolCostUk() {
@@ -105,6 +105,20 @@ export default function EvVsPetrolCostUk() {
               figure, as it would not be accurate for most people.
             </p>
 
+            <h2>Cost per mile: electric car vs petrol</h2>
+            <p>
+              On a cheap overnight EV tariff at around 7p/kWh, a typical electric car
+              costs roughly 2 to 3p per mile for energy. A 40 mpg petrol car at current
+              pump prices of around 140p per litre costs about 16p per mile. That&apos;s a
+              five-to-one difference in the best case.
+            </p>
+            <p>
+              On a standard electricity rate at 24.50p/kWh, the EV cost rises to about
+              7 to 8p per mile, still half the cost of petrol. On public rapid chargers at
+              around 79p/kWh, the EV costs over 20p per mile, at which point it&apos;s not
+              far from petrol and the financial case for switching gets much weaker.
+            </p>
+
             <h2>Three charging scenarios compared</h2>
             <p>
               Every{" "}
@@ -165,6 +179,25 @@ export default function EvVsPetrolCostUk() {
               explains what you need, how much it costs, and how to find a cheap tariff.
             </p>
 
+            <h2>EV running costs: what you actually pay each month</h2>
+            <p>
+              Beyond the electricity bill, EV running costs include road tax, insurance,
+              servicing and tyres. Road tax is currently the standard VED rate of about
+              £190 per year. Insurance tends to be slightly higher than petrol equivalents
+              for the same car size, though this varies by model. Servicing is cheaper:
+              no oil changes, no exhaust, no clutch, and far fewer brake pad replacements
+              thanks to regenerative braking.
+            </p>
+            <p>
+              For a driver doing 10,000 miles a year on a cheap overnight tariff, the total
+              monthly running cost for a typical EV comes in at £60 to £100, compared to
+              £150 to £250 for a comparable petrol car. You can see the exact breakdown
+              for any model on our{" "}
+              <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                car pages
+              </Link>.
+            </p>
+
             <h2>When an EV doesn&apos;t save you money</h2>
             <p>
               We are one of the few sources willing to say this. If you cannot charge at home
@@ -215,6 +248,12 @@ export default function EvVsPetrolCostUk() {
             </Link>
             <Link href="/guides/ev-tariffs-compared" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV tariffs compared
+            </Link>
+            <Link href="/guides/best-evs-low-mileage" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best EVs for low mileage drivers
+            </Link>
+            <Link href="/guides/charging-ev-without-driveway" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              How to charge an EV without a driveway
             </Link>
           </div>
         </div>

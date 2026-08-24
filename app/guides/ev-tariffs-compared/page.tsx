@@ -214,6 +214,17 @@ export default function EvTariffsCompared() {
               charge at home, EV tariffs don&apos;t apply to you.
             </p>
 
+            <h2>Can you get an EV tariff without a smart meter?</h2>
+            <p>
+              Not really. Every dedicated EV tariff on this list requires a smart meter
+              to split your usage between off-peak and peak hours. Without one, the
+              supplier has no way of knowing when you charged. The good news is that smart
+              meter installation is free and most suppliers can fit one within a few weeks.
+              If you&apos;re on Economy 7 or Economy 10 without a smart meter, you do get
+              cheap overnight electricity, but the off-peak rates are typically higher
+              than dedicated EV tariffs and the windows are less flexible.
+            </p>
+
             <h2>How much you&apos;ll actually save</h2>
             <p>
               The difference between charging scenarios is stark. On a cheap off-peak EV
@@ -235,6 +246,24 @@ export default function EvTariffsCompared() {
               the annual electricity cost ranges from roughly £200 on a cheap tariff to £700
               on standard rate to over £2,250 on public rapids alone. The tariff is the
               variable that matters.
+            </p>
+
+            <h2>Cheapest EV tariff UK: the rates ranked</h2>
+            <p>
+              Purely on off-peak price per kWh, the cheapest EV tariffs in the UK right
+              now rank like this: EDF GoElectric leads at 6.99p/kWh, followed by
+              Intelligent Octopus Go and E.ON Next Drive Smart at around 8p/kWh, then
+              Good Energy EV Charge also at around 8p/kWh, with E.ON Next Drive and
+              British Gas EV Power at around 9p/kWh. OVO Charge Anytime sits outside this
+              ranking because it uses a flat monthly fee instead of a per-kWh rate.
+            </p>
+            <p>
+              But the cheapest off-peak rate isn&apos;t always the cheapest overall. Your
+              daytime electricity rate matters too: EDF&apos;s rock-bottom night rate comes
+              with a higher-than-average day rate. If you work from home or use a lot of
+              electricity during the day, a tariff with a slightly higher off-peak rate
+              but lower daytime rate could save you more on the total bill. Always compare
+              the whole tariff, not just the EV rate.
             </p>
 
             <h2>Which tariff suits you</h2>

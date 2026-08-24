@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Home EV Charging Guide UK: Costs, Tariffs & What You Need",
   description:
-    "Everything you need to know about charging an EV at home in the UK: installation, costs, tariffs and how to get the cheapest miles. Honest advice.",
+    "Everything you need to know about charging an EV at home in the UK: installation costs, tariffs, 7 kW vs 22 kW, and how to charge without a driveway. Honest advice.",
 };
 
 export default function HomeEvChargingGuide() {
@@ -116,13 +116,19 @@ export default function HomeEvChargingGuide() {
               market). For the vast majority of buyers, 7 kW is the right choice.
             </p>
 
-            <h2>What if you can&apos;t charge at home?</h2>
+            <h2>How to charge an EV without a driveway</h2>
             <p>
-              Without off-street parking, a home charger may not be an option. You can still
-              run an EV, plenty of people do, but your running cost depends heavily on what
-              charging you can access. Workplace AC charging, on-street lamppost chargers,
-              and supermarket destination chargers are the next best options; relying solely
-              on public rapid chargers changes the cost equation significantly.
+              Without off-street parking, a home wallbox is not an option. But you can still
+              run an EV — plenty of people do. Your main alternatives are workplace charging,
+              on-street lamppost chargers (councils across the UK are rolling these out),
+              supermarket destination chargers, and community charging hubs. Some local
+              authorities also offer grants for on-street residential charging points.
+            </p>
+            <p>
+              The running cost depends heavily on which of these you can access regularly.
+              Workplace and destination AC chargers are the next best thing to home charging.
+              Relying solely on public rapid chargers changes the cost equation significantly
+              and may erode the financial advantage of an EV.
             </p>
             <p>
               We cover this honestly in{" "}
