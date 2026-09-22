@@ -37,7 +37,7 @@ const faqJsonLd = {
       name: "What is the eVED pay-per-mile scheme?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "eVED launches in April 2028. Electric car owners will pay 3p per mile on top of the standard £200 annual VED. Plug-in hybrids pay 1.5p per mile. You estimate your annual mileage when renewing, then reconcile actual miles at year-end. There is no GPS tracking — mileage is verified through MOT readings.",
+        text: "eVED launches in April 2028. Electric car owners will pay 3p per mile on top of the standard £200 annual VED. Plug-in hybrids pay 1.5p per mile. You estimate your annual mileage when renewing, then reconcile actual miles at year-end. There is no GPS tracking. Mileage is verified through MOT readings.",
       },
     },
   ],
@@ -99,19 +99,17 @@ export default function EvRoadTaxUk() {
             <h2>Do electric cars pay road tax in the UK?</h2>
             <p>
               Yes. Since 1 April 2025, all electric cars registered in the UK pay
-              Vehicle Excise Duty (VED), commonly known as road tax. Before that
-              date, battery electric vehicles were exempt. The change was announced
-              in the Autumn Statement 2022 and brought EVs into the same VED
-              framework as petrol and diesel cars, though at lower rates.
+              Vehicle Excise Duty (VED), commonly known as road tax. Before that, EVs paid
+              nothing. The Autumn Statement 2022 changed that, pulling electric
+              cars into the same system as petrol and diesel but at lower rates.
             </p>
 
             <h2>Current EV road tax rates (2025/26 and 2026/27)</h2>
             <p>
               The rates are straightforward. In the first year of registration, a
               new zero-emission car pays <strong>£10</strong>. From the second year
-              onwards, the annual rate is <strong>£200</strong>. That&apos;s the
-              standard rate — the same flat amount regardless of the car&apos;s
-              value, battery size or efficiency.
+              onwards, the annual rate is <strong>£200</strong>. That&apos;s a flat rate. Doesn&apos;t matter what the car cost
+              new, how big the battery is, or how efficient it is.
             </p>
             <p>
               Cars registered between 1 April 2017 and 31 March 2025, which
@@ -133,24 +131,23 @@ export default function EvRoadTaxUk() {
             <p>
               This catches quite a few popular EVs. A Tesla Model Y Long Range,
               a BMW iX, a Mercedes EQC, and any Porsche Taycan all had list prices
-              above £50,000. When buying used, the supplement follows the car — if
-              it was over £50,000 new and is within its first six years, the
-              supplement still applies even though the used price may be far lower.
+              above £50,000. When buying used, the supplement follows the car. If
+              it was over £50,000 new and still within its first six years, you
+              pay the supplement even if the used price is now half that.
               Check the V5C or ask the dealer for the original list price.
             </p>
 
             <h2>What used EV buyers need to know about VED</h2>
             <p>
-              If you&apos;re buying a used EV — which is what most of our readers
-              are doing — the key points are simple. The car will already be
+              If you&apos;re buying a used EV, and that&apos;s most of you,
+              the key points are simple. The car will already be
               registered, so you won&apos;t pay the £10 first-year rate. You&apos;ll
               pay the annual rate when you tax it, which is £195 or £200 depending
               on whether it was first registered before or after April 2025. Check
               whether the expensive car supplement applies.
             </p>
             <p>
-              In the context of total running cost, VED is a relatively small line
-              item compared to{" "}
+              On the total running cost spreadsheet, VED is a small line compared to{" "}
               <Link href="/guides/ev-vs-petrol-cost-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 electricity versus petrol savings
               </Link>{" "}
@@ -178,15 +175,14 @@ export default function EvRoadTaxUk() {
               roughly <strong>£255</strong> in eVED charges, making the total
               annual bill about <strong>£455</strong> (or £895 if the expensive
               car supplement applies). That&apos;s still well below the VED paid
-              by most petrol and diesel cars, but it&apos;s a meaningful addition
-              to running costs.
+              by most petrol and diesel cars, but it adds up.
             </p>
             <p>
               The system works on estimated mileage: you declare your expected
               annual mileage when renewing VED, pay accordingly (monthly,
               six-monthly or annually), then reconcile against actual mileage at
-              year-end. There is <strong>no GPS tracking</strong> — mileage is
-              verified through MOT readings for cars over three years old and
+              year-end. There is <strong>no GPS tracking</strong>. Mileage is
+              checked through MOT readings for cars over three years old and
               anniversary checks for newer cars. Low-mileage drivers benefit;
               high-mileage drivers pay more.
             </p>
@@ -196,8 +192,8 @@ export default function EvRoadTaxUk() {
               Even with the new charges, EVs remain cheaper on VED than most
               conventional cars. A new petrol car emitting 130 g/km of CO₂ pays
               around £240 in its first year and then the same £200 standard rate.
-              Higher-emission cars pay significantly more in year one — up to
-              £2,745 for the most polluting vehicles. Over a typical ownership
+              Higher-emission cars pay much more in year one, up to
+              £2,745 for the dirtiest. Over a typical ownership
               period, an EV owner pays less in VED than an equivalent petrol owner.
             </p>
             <p>
@@ -227,9 +223,8 @@ export default function EvRoadTaxUk() {
             </p>
             <p>
               <strong>2029/30 onwards:</strong> eVED rates rise with CPI inflation
-              annually. The government has committed to maintaining EV tax
-              advantages over ICE vehicles, but the gap will continue to narrow as
-              the fleet electrifies.
+              annually. The government says it&apos;ll keep EVs cheaper on tax than
+              petrol and diesel, but the gap will keep narrowing.
             </p>
           </article>
         </div>
@@ -265,7 +260,7 @@ export default function EvRoadTaxUk() {
             See the full running cost picture
           </h2>
           <p className="mt-2 text-emerald-100">
-            VED is one line item. Compare total cost of ownership — charging, tax, insurance and depreciation — for any model.
+            VED is one line item. Compare total cost of ownership, including charging, tax, insurance and depreciation, for any model.
           </p>
           <Link
             href="/compare"

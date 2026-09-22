@@ -22,7 +22,7 @@ const faqJsonLd = {
       name: "How long is an EV battery warranty in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most EV manufacturers offer 8 years or 100,000 miles on the battery, guaranteeing at least 70% state of health. Hyundai and Kia lead with 10 years or 100,000 miles. MG offers 7 years or 80,000 miles. BYD offers 8 years or 155,000 miles. The warranty typically transfers to subsequent owners automatically.",
+        text: "Most EV manufacturers offer 8 years or 100,000 miles on the battery, guaranteeing at least 70% state of health. Hyundai and Kia lead with 10 years or 100,000 miles. MG offers 7 years or 80,000 miles. BYD offers 8 years or 155,000 miles. The warranty usually transfers to new owners automatically.",
       },
     },
     {
@@ -30,7 +30,7 @@ const faqJsonLd = {
       name: "Does EV battery warranty transfer to a second owner in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, most EV battery warranties in the UK transfer automatically to the second owner. The warranty period starts from the car's original registration date, not the date of second-hand purchase. Always verify with the specific manufacturer, as terms can vary.",
+        text: "Yes, most EV battery warranties in the UK transfer automatically to the second owner. The warranty period starts from the car's original registration date, not the date of second-hand purchase. Check with the manufacturer, as terms can vary.",
       },
     },
     {
@@ -38,7 +38,7 @@ const faqJsonLd = {
       name: "What happens when my EV battery warranty expires?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "When the warranty expires, you are responsible for any battery issues. However, most EV batteries last well beyond the warranty period — a typical modern EV battery retains 80-90% capacity after 8 years. Battery replacement costs have fallen significantly and continue to drop. The risk of needing a full replacement within 10-15 years of normal use is low.",
+        text: "When the warranty expires, you are responsible for any battery issues. But most EV batteries last well past the warranty period. A typical modern EV battery keeps 80-90% capacity after 8 years. Replacement costs have dropped a lot and keep falling. The risk of needing a full replacement within 10-15 years of normal use is low.",
       },
     },
   ],
@@ -102,7 +102,7 @@ export default function EvBatteryWarrantyUk() {
             <p>
               Almost every EV manufacturer offers a separate battery warranty that
               is longer than the standard vehicle warranty. The battery warranty
-              typically guarantees a minimum state of health (SOH) — usually 70% —
+              typically guarantees a minimum state of health (SOH), usually 70%,
               within a set period and mileage limit, whichever comes first.
             </p>
             <p>
@@ -110,74 +110,74 @@ export default function EvBatteryWarrantyUk() {
               commonly found in the used market:
             </p>
             <p>
-              <strong>Hyundai</strong> — 10 years / 100,000 miles, 70% SOH
+              <strong>Hyundai.</strong>10 years / 100,000 miles, 70% SOH
               guarantee. The longest warranty period of any mainstream brand. Covers
               the Kona Electric, Ioniq 5, Ioniq 6 and the original Ioniq Electric.
             </p>
             <p>
-              <strong>Kia</strong> — 10 years / 100,000 miles, 70% SOH guarantee.
+              <strong>Kia.</strong>10 years / 100,000 miles, 70% SOH guarantee.
               Matches Hyundai (same group). Covers the e-Niro, EV6 and Soul EV.
               Kia&apos;s standard vehicle warranty is also an industry-leading 7
               years.
             </p>
             <p>
-              <strong>Tesla</strong> — 8 years / 100,000 miles (Model 3 Standard
+              <strong>Tesla.</strong>8 years / 100,000 miles (Model 3 Standard
               Range), 8 years / 120,000 miles (Model 3 Long Range, Model Y), or
               8 years / 150,000 miles (Model S, Model X). 70% SOH guarantee.
               Higher-mileage limits on long-range and premium models make Tesla
               competitive for high-mileage buyers.
             </p>
             <p>
-              <strong>Nissan</strong> — 8 years / 100,000 miles, 70% SOH guarantee.
+              <strong>Nissan.</strong>8 years / 100,000 miles, 70% SOH guarantee.
               Covers the Leaf (all variants) and Ariya. Note that early Leafs
-              (2011–2017) had shorter original warranties — check the specific
+              (2011–2017) had shorter original warranties, so check the specific
               model year. Nissan now offers a 6-year vehicle warranty on new models.
             </p>
             <p>
-              <strong>BMW</strong> — 8 years / 100,000 miles, 70% SOH guarantee.
+              <strong>BMW.</strong>8 years / 100,000 miles, 70% SOH guarantee.
               Covers the i3, i4, iX and iX1. The i3 is particularly relevant in
               the used market, with early models now approaching the end of their
               warranty period.
             </p>
             <p>
-              <strong>Volkswagen Group (VW, Audi, Skoda, Cupra)</strong> — 8 years
+              <strong>Volkswagen Group (VW, Audi, Skoda, Cupra).</strong>8 years
               / 100,000 miles, 70% SOH guarantee across the group. Covers the
               ID.3, ID.4, ID.5, Audi Q4 e-tron, Skoda Enyaq and Cupra Born. All
               built on the same MEB platform with the same battery supplier.
             </p>
             <p>
-              <strong>Mercedes-Benz</strong> — 8 years / 100,000 miles on most
+              <strong>Mercedes-Benz.</strong>8 years / 100,000 miles on most
               models, with some premium models offering up to 10 years / 155,000
               miles. 70% SOH guarantee. Covers the EQA, EQB, EQC, EQE and EQS.
             </p>
             <p>
-              <strong>Stellantis (Peugeot, Vauxhall, Fiat)</strong> — 8 years /
+              <strong>Stellantis (Peugeot, Vauxhall, Fiat).</strong>8 years /
               100,000 miles, 70% SOH guarantee. Covers the Peugeot e-208 and
               e-2008, Vauxhall Corsa-e and Mokka-e, and Fiat 500e. All share
               the same e-CMP or STLA platform batteries.
             </p>
             <p>
-              <strong>Renault</strong> — 8 years / 100,000 miles, 70% SOH
+              <strong>Renault.</strong>8 years / 100,000 miles, 70% SOH
               guarantee. Covers the Zoe, Megane E-Tech and Renault 5 E-Tech. Note
               that some early Zoes had battery lease arrangements rather than
-              outright ownership — check this carefully on used purchases as it
+              outright ownership. Check this carefully on used purchases because it
               affects the warranty position.
             </p>
             <p>
-              <strong>MG</strong> — 7 years / 80,000 miles. MG offers a generous
+              <strong>MG.</strong>7 years / 80,000 miles. MG offers a generous
               vehicle warranty but the battery warranty has the shortest mileage
               limit of any major brand. If you drive more than about 11,400 miles
               per year, you&apos;ll hit the mileage cap before the time limit.
               Covers the MG4, MG5 and ZS EV.
             </p>
             <p>
-              <strong>BYD</strong> — 8 years / 155,000 miles. BYD&apos;s Blade
-              Battery (LFP chemistry) has an exceptionally high mileage limit,
+              <strong>BYD.</strong>8 years / 155,000 miles. BYD&apos;s Blade
+              Battery (LFP chemistry) has the highest mileage limit on this list,
               making it one of the best warranties for high-mileage drivers. Covers
               the Dolphin, Atto 3 and Seal.
             </p>
             <p>
-              <strong>MINI</strong> — 8 years / 100,000 miles, 70% SOH guarantee.
+              <strong>MINI.</strong>8 years / 100,000 miles, 70% SOH guarantee.
               Covers the MINI Electric (Cooper SE).
             </p>
 
@@ -190,9 +190,8 @@ export default function EvBatteryWarrantyUk() {
               battery warranty, you have four years of coverage remaining.
             </p>
             <p>
-              Always verify this with the specific manufacturer or dealer before
-              buying. Some may require registration of the change of ownership.
-              Keep the service records — a warranty claim is easier to process with
+              Check with the manufacturer or dealer before you buy. Some may require registration of the change of ownership.
+              Keep the service records. A warranty claim is easier with
               a documented history.
             </p>
 
@@ -206,8 +205,8 @@ export default function EvBatteryWarrantyUk() {
             <p>
               What they generally don&apos;t cover: damage from accidents, water
               immersion, unauthorised modifications, or use of non-approved charging
-              equipment. Normal degradation above the 70% threshold is not covered
-              — a battery at 72% SOH after seven years is within spec and would not
+              equipment. Normal degradation above the 70% threshold is not covered.
+              A battery at 72% SOH after seven years is within spec and would not
               qualify for a warranty claim.
             </p>
 
@@ -225,10 +224,9 @@ export default function EvBatteryWarrantyUk() {
               have 80 to 88% of its original capacity.
             </p>
             <p>
-              Battery replacement costs have fallen significantly and continue to
-              drop. A full pack replacement for a Nissan Leaf currently costs
+              Battery replacement costs have dropped a lot and keep falling. A full pack replacement for a Nissan Leaf currently costs
               around £5,000 to £8,000; for larger batteries in premium cars, £10,000
-              to £20,000. But full replacements are rare — individual cell or module
+              to £20,000. But full replacements are rare. Individual cell or module
               replacement is more common and much cheaper. The risk of needing a
               full replacement within 10 to 15 years of normal use is low.
             </p>

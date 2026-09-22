@@ -22,7 +22,7 @@ const faqJsonLd = {
       name: "Do electric cars depreciate faster than petrol cars?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Historically yes — EVs depreciated faster than petrol equivalents, losing up to 60% of value in three years during the 2022–2024 period. But the trend is reversing: three-year-old EVs posted 9.4% price growth in mid-2026, and used EV sales surged 67% year-on-year. The worst depreciation hit early adopters; today's used buyers benefit from it.",
+        text: "Historically yes. EVs depreciated faster than petrol equivalents, losing up to 60% of value in three years during the 2022–2024 period. But the trend is reversing: three-year-old EVs posted 9.4% price growth in mid-2026, and used EV sales surged 67% year-on-year. The worst depreciation hit early adopters; today's used buyers benefit from it.",
       },
     },
     {
@@ -92,9 +92,9 @@ export default function EvDepreciationUk() {
             <h2>The big picture: EVs depreciated fast, but the market is turning</h2>
             <p>
               Between 2022 and 2024, used EV prices fell sharply. Average used EV
-              prices dropped from around £39,000 to roughly £20,000 — a decline
-              driven by a flood of lease returns, falling new EV prices, and buyer
-              uncertainty about battery life. Premium models were hit hardest, with
+              prices dropped from around £39,000 to roughly £20,000. A flood of
+              lease returns, falling new EV prices and buyer worry about battery
+              life all drove the crash. Premium models were hit hardest, with
               some losing over £20,000 in value.
             </p>
             <p>
@@ -110,7 +110,7 @@ export default function EvDepreciationUk() {
             <p>
               Premium and niche models depreciated most severely. The Jaguar
               I-PACE, Mercedes EQC and early Porsche Taycan models lost the most
-              in absolute terms — some Taycans shed up to £40,000 from their peak
+              in absolute terms. Some Taycans shed up to £40,000 from their peak
               values. These cars were expensive when new, sold in relatively small
               numbers, and faced competition from newer models with better range
               and technology.
@@ -130,12 +130,11 @@ export default function EvDepreciationUk() {
               Tesla&apos;s over-the-air updates, Supercharger network and brand
               recognition give buyers confidence that a used Tesla will continue
               to be supported. Three-year-old Model 3s typically sell for £18,000
-              to £26,000 depending on variant, representing more moderate
-              depreciation than most competitors.
+              to £26,000 depending on variant, which is better than most rivals.
             </p>
             <p>
               Among non-Tesla models, the Hyundai Ioniq 5 and Kia EV6 hold value
-              well — strong reviews, 800V architecture for fast charging, and
+              well. Strong reviews, 800V architecture for fast charging and
               generous warranties help. At the budget end, the Nissan Leaf and
               Renault Zoe have already depreciated heavily and are now stabilising,
               making them excellent value at £9,000 to £14,000. See our{" "}
@@ -148,8 +147,8 @@ export default function EvDepreciationUk() {
             <h2>What drives EV depreciation?</h2>
             <p>
               Several factors are specific to electric cars. <strong>Battery
-              degradation anxiety</strong> has been the biggest drag — buyers
-              worry about paying full price for a car with a diminished battery.
+              degradation anxiety</strong> has been the biggest drag. Buyers
+              worry about paying full price for a car with a smaller battery.
               In reality, most modern EVs retain 85 to 92% battery health after
               five years (see{" "}
               <Link href="/questions/how-much-battery-degradation-is-normal-after-5-years" className="text-emerald-600 hover:text-emerald-700 font-medium">
@@ -161,10 +160,10 @@ export default function EvDepreciationUk() {
             <p>
               <strong>Rapid model improvement</strong> also plays a role. A 2020
               EV with 200 miles of WLTP range competes against a 2024 model with
-              300 miles, faster charging and newer technology — the older car has
-              to drop its price significantly to compete. And <strong>fleet
+              300 miles, faster charging and newer technology. The older car has
+              to drop its price a lot to compete. And <strong>fleet
               and lease returns</strong> created a supply glut in 2023–2024 as
-              early corporate EV leases ended simultaneously.
+              early corporate EV leases all ended at once.
             </p>
             <p>
               On the other hand, EVs have lower maintenance costs, no timing belt
@@ -187,7 +186,7 @@ export default function EvDepreciationUk() {
               For a used buyer, the depreciation that hurt original owners is your
               gain. A three-year-old EV that cost £40,000 new and now sells for
               £20,000 gives you the same battery, the same efficiency, and the same
-              running cost advantage — at half the price. Combined with cheap{" "}
+              running cost advantage, at half the price. Combined with cheap{" "}
               <Link href="/guides/home-ev-charging-guide" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 home charging
               </Link>{" "}
@@ -200,7 +199,7 @@ export default function EvDepreciationUk() {
 
             <h2>Depreciation and total cost of ownership</h2>
             <p>
-              Depreciation is typically the largest single cost of car ownership —
+              Depreciation is typically the largest single cost of car ownership,
               bigger than fuel, insurance and tax combined. But it cuts both ways.
               If you buy a new EV, heavy depreciation works against you. If you
               buy used, it works for you: someone else absorbed the biggest loss,
@@ -251,7 +250,7 @@ export default function EvDepreciationUk() {
             Find the best value used EV for your needs
           </h2>
           <p className="mt-2 text-emerald-100">
-            Compare total cost of ownership — not just the sticker price — across every model in our catalogue.
+            Compare total cost of ownership, not just the sticker price, across every model in our catalogue.
           </p>
           <Link
             href="/compare"

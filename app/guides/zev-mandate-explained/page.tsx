@@ -30,7 +30,7 @@ const faqJsonLd = {
       name: "How does the ZEV mandate affect car prices?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The ZEV mandate creates downward pressure on new EV prices as manufacturers discount electric models to hit their sales targets. EV discounts have risen over 200% since the mandate took effect. At the same time, manufacturers may increase petrol and diesel prices to cross-subsidise EV sales. This makes new EVs cheaper and increases the supply of used EVs as more enter the market.",
+        text: "The ZEV mandate pushes new EV prices down because manufacturers discount electric models to hit their sales targets. EV discounts have risen over 200% since the mandate took effect. At the same time, manufacturers may increase petrol and diesel prices to cross-subsidise EV sales. This makes new EVs cheaper and increases the supply of used EVs as more enter the market.",
       },
     },
     {
@@ -102,7 +102,7 @@ export default function ZevMandateExplained() {
             <p>
               The Zero Emission Vehicle (ZEV) mandate is a UK government policy
               that requires car manufacturers to ensure a minimum percentage of
-              their new car sales are zero-emission — which in practice means
+              their new car sales are zero-emission, which in practice means
               battery electric. The mandate was introduced in January 2024 and
               sets escalating annual targets through to 2030.
             </p>
@@ -110,7 +110,7 @@ export default function ZevMandateExplained() {
               It applies to every manufacturer selling cars in the UK. If a
               manufacturer falls short of its target, it faces a fine of{" "}
               <strong>£15,000 per non-compliant vehicle</strong>. That&apos;s a
-              significant penalty — a manufacturer selling 100,000 cars and
+              serious amount of money. A manufacturer selling 100,000 cars and
               missing a 33% target by 5 percentage points would face a potential
               fine of £75 million.
             </p>
@@ -136,7 +136,7 @@ export default function ZevMandateExplained() {
 
             <h2>Are manufacturers hitting the targets?</h2>
             <p>
-              It&apos;s mixed. Some brands — Tesla, MG, BYD and Polestar — sell
+              It&apos;s mixed. Some brands, like Tesla, MG, BYD and Polestar, sell
               exclusively or predominantly electric and exceed targets easily.
               They can bank surplus credits or sell them to other manufacturers.
             </p>
@@ -149,7 +149,7 @@ export default function ZevMandateExplained() {
             </p>
             <p>
               The industry response has been aggressive discounting. EV discounts
-              have risen over 200% since the mandate took effect, significantly
+              have risen over 200% since the mandate took effect, far
               outpacing discounts on petrol and diesel cars. Manufacturers are
               willing to sell EVs at or below cost rather than pay £15,000 per
               car in fines.
@@ -158,16 +158,16 @@ export default function ZevMandateExplained() {
             <h2>The flexibility mechanisms</h2>
             <p>
               The mandate includes some breathing room. Manufacturers can borrow
-              credits from future years — up to 75% of their annual target in
+              credits from future years, up to 75% of their annual target in
               2024, declining to 25% by 2026. This lets them smooth out shortfalls
               but creates a debt they must repay through higher EV sales later.
             </p>
             <p>
               They can also trade credits. A manufacturer that exceeds its target
               (like Tesla) can sell surplus credits to one that falls short (like
-              a traditional brand with few EV models). This credit trading is a
-              significant revenue stream for pure-EV manufacturers and a real cost
-              for laggards.
+              a traditional brand with few EV models). This credit trading is
+              big money for pure-EV manufacturers and a real cost for the ones
+              falling behind.
             </p>
 
             <h2>What this means for new EV buyers</h2>
@@ -189,8 +189,8 @@ export default function ZevMandateExplained() {
             <h2>What this means for used EV buyers</h2>
             <p>
               The mandate&apos;s biggest impact on the used market is supply. As
-              manufacturers push more new EVs out the door — many on two-to-three-year
-              lease deals — those cars return to the used market in waves. This is
+              manufacturers push more new EVs out the door, many on two-to-three-year
+              lease deals, those cars return to the used market in waves. This is
               exactly what happened in 2023–2024, when a flood of lease returns
               drove used EV prices down sharply (see our{" "}
               <Link href="/guides/ev-depreciation-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
@@ -202,9 +202,9 @@ export default function ZevMandateExplained() {
               For used buyers, this is excellent. The mandate ensures a steady and
               growing supply of relatively young used EVs at competitive prices.
               A three-year-old EV that was originally discounted to hit the mandate
-              target, then returned from a lease, represents tremendous value —
+              target, then returned from a lease, is a genuinely good deal:
               modern technology, good battery health, and a price well below what
-              someone originally paid.
+              the first owner paid.
             </p>
             <p>
               The used EV market is already responding: sales surged 67%
@@ -217,7 +217,7 @@ export default function ZevMandateExplained() {
             <p>
               The ZEV mandate is part of the UK&apos;s broader net-zero strategy.
               Whether you agree with the policy or not, it&apos;s creating a
-              market dynamic that benefits EV buyers — particularly used buyers.
+              market dynamic that benefits EV buyers, especially used buyers.
               New EVs are being discounted, used supply is growing, and the
               economics of running an EV on a cheap{" "}
               <Link href="/guides/home-ev-charging-guide" className="text-emerald-600 hover:text-emerald-700 font-medium">
@@ -271,7 +271,7 @@ export default function ZevMandateExplained() {
             Ready to see the numbers?
           </h2>
           <p className="mt-2 text-emerald-100">
-            Compare total cost of ownership for any EV against a petrol equivalent — charging, tax, insurance and depreciation all included.
+            Compare total cost of ownership for any EV against a petrol equivalent. Charging, tax, insurance and depreciation all included.
           </p>
           <Link
             href="/compare"

@@ -38,7 +38,7 @@ const faqJsonLd = {
       name: "Does the EV battery warranty transfer to a second owner?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most EV battery warranties in the UK transfer automatically to subsequent owners. The warranty clock starts from the original registration date, not the purchase date. Check the specific manufacturer's terms — most offer 8 years or 100,000 miles on the battery, with Hyundai and Kia offering 10 years.",
+        text: "Most EV battery warranties in the UK transfer automatically to subsequent owners. The warranty clock starts from the original registration date, not the purchase date. Check the specific manufacturer's terms. Most offer 8 years or 100,000 miles on the battery, with Hyundai and Kia offering 10 years.",
       },
     },
   ],
@@ -103,7 +103,7 @@ export default function UsedEvBuyingChecklist() {
               Battery state of health (SOH) is the single most important number
               on a used EV. It tells you what percentage of the original capacity
               remains. A car with 90% SOH and a 64 kWh battery effectively has
-              57.6 kWh available — which directly determines your real-world range.
+              57.6 kWh available, which directly sets your real-world range.
             </p>
             <p>
               How to get the number depends on the brand. On a Nissan Leaf, count
@@ -132,7 +132,7 @@ export default function UsedEvBuyingChecklist() {
             <p>
               Most EV battery warranties transfer automatically to the second
               owner. The warranty clock starts from the car&apos;s original
-              registration date, not your purchase date — so a 2020 car with an
+              registration date, not your purchase date. So a 2020 car with an
               eight-year warranty has coverage until 2028 regardless of how many
               owners it has had.
             </p>
@@ -144,7 +144,7 @@ export default function UsedEvBuyingChecklist() {
               <Link href="/guides/ev-battery-warranty-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 EV battery warranty guide
               </Link>{" "}
-              — the differences matter when you&apos;re buying a car that&apos;s
+              . The differences matter when you&apos;re buying a car that&apos;s
               already several years old.
             </p>
             <p>
@@ -159,8 +159,7 @@ export default function UsedEvBuyingChecklist() {
               A car that spent its life as a taxi or private hire vehicle may have
               been rapid charged hundreds of times. Frequent DC rapid charging at
               50 kW or above generates more heat in the battery than slow home
-              charging, and over time this accelerates degradation — particularly
-              in air-cooled cars.
+              charging, and over time this speeds up degradation, especially in air-cooled cars.
             </p>
             <p>
               You can&apos;t always see this in the service history, but some
@@ -182,7 +181,7 @@ export default function UsedEvBuyingChecklist() {
             <p>
               For home charging, almost all EVs accept 7 kW AC through a Type 2
               connector, which is the UK standard. But check the car&apos;s maximum
-              AC charging speed — some budget models are limited to 3.6 kW or 6.6 kW
+              AC charging speed. Some budget models are capped at 3.6 kW or 6.6 kW
               on AC, meaning a 7 kW home charger won&apos;t deliver its full speed.
               See our{" "}
               <Link href="/guides/home-ev-charging-guide" className="text-emerald-600 hover:text-emerald-700 font-medium">
@@ -204,8 +203,8 @@ export default function UsedEvBuyingChecklist() {
               Check the MOT history online at gov.uk. EVs still need an MOT from
               three years old. Look for advisories on suspension, tyres and brakes.
               Brake disc corrosion is common on EVs because regenerative braking
-              means the physical brakes are used less often — this is cosmetic in
-              most cases but worth checking.
+              means the physical brakes barely get used. It&apos;s cosmetic
+              in most cases but worth a look.
             </p>
 
             <h2>Tyres: a hidden cost</h2>
@@ -219,7 +218,7 @@ export default function UsedEvBuyingChecklist() {
 
             <h2>The 12V battery</h2>
             <p>
-              Every EV has a small 12V battery that powers the auxiliary systems —
+              Every EV has a small 12V battery that powers everything else:
               lights, door locks, the computer that wakes up the main battery. When
               this dies, the car won&apos;t start, even with a fully charged main
               battery. It&apos;s a common failure point, especially on cars over
@@ -235,12 +234,12 @@ export default function UsedEvBuyingChecklist() {
               <Link href="/guides/real-world-ev-efficiency-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 real-world efficiency data
               </Link>
-              . A car showing significantly worse efficiency than expected may have
-              a battery or drivetrain issue.
+              . A car showing much worse efficiency than expected may have
+              a battery or drivetrain problem.
             </p>
             <p>
               Check that regenerative braking works smoothly across all settings.
-              Listen for any unusual noises from the motor or suspension — EVs are
+              Listen for unusual noises from the motor or suspension. EVs are
               quiet, so problems that would be masked by engine noise on a petrol
               car are easier to spot. Test the heater and air conditioning, which
               are the biggest auxiliary power draws. And verify that the charging
@@ -250,8 +249,8 @@ export default function UsedEvBuyingChecklist() {
 
             <h2>Cables and accessories</h2>
             <p>
-              A used EV should come with at least one charging cable — typically a
-              Type 2 to Type 2 cable for public AC chargers or home wallboxes.
+              A used EV should come with at least one charging cable. Usually
+              that&apos;s a Type 2 to Type 2 for public AC chargers or home wallboxes.
               Some also include a three-pin granny cable for emergency charging
               from a domestic socket. If either is missing, budget £150 to £300 for
               a replacement. Check that any included cables are in good condition
@@ -302,7 +301,7 @@ export default function UsedEvBuyingChecklist() {
             Found a car you like? Check the real range first
           </h2>
           <p className="mt-2 text-emerald-100">
-            See physics-based range estimates for your speed, temperature and driving style — not the marketing number.
+            See physics-based range estimates for your speed, temperature and driving style. Not the marketing number.
           </p>
           <Link
             href="/cars"
