@@ -9,7 +9,7 @@ import { Navbar } from "@/components/home/Navbar";
 export const metadata: Metadata = {
   title: "Home EV Charging Guide UK: Costs, Tariffs & What You Need",
   description:
-    "Everything you need to know about charging an EV at home in the UK: installation costs, tariffs, 7 kW vs 22 kW, and how to charge without a driveway. Honest advice.",
+    "Everything you need to know about charging an EV at home in the UK: requirements, installation costs, tariffs, 7 kW vs 22 kW, and how to charge without a driveway. Honest advice.",
 };
 
 export default function HomeEvChargingGuide() {
@@ -64,6 +64,54 @@ export default function HomeEvChargingGuide() {
                 do you need a home charger installed?
               </Link>{" "}
               for the full picture.
+            </p>
+
+            <h2>Home EV charger requirements: what you need before installation</h2>
+            <p>
+              Before you book an installer, there are a few things your property needs.
+              Most homes tick every box, but it&apos;s worth checking upfront so there
+              are no surprises on installation day.
+            </p>
+            <p>
+              <strong>Off-street parking.</strong> You need a driveway, garage, or
+              allocated parking bay where the charger can be wall-mounted within cable
+              reach of the car. A charging cable trailing across a public pavement is
+              not permitted under the Highways Act.
+            </p>
+            <p>
+              <strong>Adequate electrical supply.</strong> A 7 kW charger draws about
+              32 amps. Most UK homes have a 60 A or 80 A main fuse. If your home is
+              on an older 60 A supply, the installer may need to request an upgrade
+              from your distribution network operator (DNO) — this is free but can
+              take a few weeks.
+            </p>
+            <p>
+              <strong>Consumer unit with space for a dedicated circuit.</strong> The
+              charger needs its own MCB (miniature circuit breaker) in your consumer
+              unit. If the board is full, the installer can add a small secondary
+              board. Older fuse boxes may need replacing entirely, which adds to the
+              cost.
+            </p>
+            <p>
+              <strong>Wi-Fi signal at the charger location.</strong> All new home
+              chargers sold in the UK must be &ldquo;smart&rdquo; under the Electric
+              Vehicles (Smart Charge Points) Regulations 2021. They need a Wi-Fi
+              connection to schedule charging for off-peak hours and to comply with
+              the regulations. If your Wi-Fi doesn&apos;t reach the driveway, a
+              plug-in range extender usually solves it.
+            </p>
+            <p>
+              <strong>Certified installer.</strong> Home charger installation is
+              notifiable electrical work under Part P of the Building Regulations.
+              Your installer must be registered with a competent person scheme such
+              as NICEIC, NAPIT, or ELECSA. They&apos;ll handle the DNO notification
+              and issue you an electrical installation certificate.
+            </p>
+            <p>
+              For a detailed breakdown of what each of these costs, see our{" "}
+              <Link href="/guides/ev-charger-installation-cost" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                EV charger installation cost guide
+              </Link>.
             </p>
 
             <h2>Installation: what it costs and what&apos;s involved</h2>
