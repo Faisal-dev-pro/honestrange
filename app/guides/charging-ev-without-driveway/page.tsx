@@ -258,6 +258,9 @@ export default function ChargingEvWithoutDriveway() {
             <Link href="/guides/ev-charger-installation-cost" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV charger installation cost
             </Link>
+            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best used EVs under £15,000
+            </Link>
           </div>
         </div>
 

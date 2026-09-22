@@ -198,6 +198,12 @@ export default function EvRoadTripPlanningUk() {
             <Link href="/questions/is-it-worth-preheating-your-ev-in-winter" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               Is it worth preheating in winter?
             </Link>
+            <Link href="/data/real-vs-wltp-range-gap" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Real vs WLTP range gap data
+            </Link>
+            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best used EVs under £15,000
+            </Link>
           </div>
         </div>
 

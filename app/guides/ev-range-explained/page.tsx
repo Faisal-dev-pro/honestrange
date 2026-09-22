@@ -168,7 +168,12 @@ export default function EvRangeExplained() {
               to see your real range. For more details, check out{" "}
               <Link href="/questions/how-much-battery-degradation-is-normal-after-5-years" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 how much battery degradation is normal
-              </Link>.
+              </Link>
+              . If you&apos;re looking at a used Leaf specifically, read{" "}
+              <Link href="/questions/is-a-used-nissan-leaf-battery-still-any-good" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                is a used Nissan Leaf battery still any good
+              </Link>{" "}
+              — air-cooled packs degrade differently to liquid-cooled ones.
             </p>
 
             <h2>Motorway vs. town: the practical gap</h2>
@@ -237,6 +242,12 @@ export default function EvRangeExplained() {
             </Link>
             <Link href="/guides/real-world-ev-efficiency-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               Real-world EV efficiency UK
+            </Link>
+            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best used EVs under £15,000
+            </Link>
+            <Link href="/questions/is-a-used-nissan-leaf-battery-still-any-good" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Is a used Nissan Leaf battery still any good?
             </Link>
           </div>
         </div>

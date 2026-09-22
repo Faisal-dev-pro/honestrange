@@ -45,6 +45,14 @@ export default function BestSmallEVsUK() {
           "@type": "Answer",
           "text": "Small EVs are excellent for city driving. Their compact dimensions make parking easy, and low-speed driving is where EVs are most efficient, typically achieving 4 to 5 miles per kWh. Regenerative braking also recovers more energy in stop-start traffic."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Which small electric car has the longest range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Renault 5 E-Tech and Skoda Epiq both offer around 250 miles of WLTP range, the highest among small electric cars in the UK. In real-world conditions at mixed speeds, expect around 180 to 200 miles. The BYD Dolphin and Hyundai Inster also offer strong real-world range for their size."
+        }
       }
     ]
   };
@@ -83,6 +91,19 @@ export default function BestSmallEVsUK() {
 
       <main className="mx-auto max-w-3xl px-5 py-10">
         <article className="prose-basic">
+          {/* Section 0 - targets "small electric car" / "small electric cars" queries */}
+          <h2>Small electric cars: the best options in the UK right now</h2>
+          <p>
+            Small electric cars have become the fastest-growing segment of the
+            UK EV market. They suit the way most people actually drive: short
+            commutes, school runs, supermarket trips, and the occasional longer
+            journey. With prices starting from around £15,000 new and under
+            £8,000 used, a small electric car is now cheaper to buy and run than
+            many petrol equivalents. Below we rank every small electric car
+            worth considering in 2026, with honest range figures from our
+            physics model rather than optimistic WLTP claims.
+          </p>
+
           {/* Section 1 */}
           <h2>Why small EVs make sense</h2>
           <p>
@@ -324,7 +345,11 @@ export default function BestSmallEVsUK() {
             which means parts are plentiful and mechanics know the car
             well. Reliability is excellent, the boot is a decent size, and
             it drives comfortably. Just check battery health before buying,
-            as early models used passive cooling.
+            as early models used passive cooling — read{" "}
+            <Link href="/questions/is-a-used-nissan-leaf-battery-still-any-good" className="text-emerald-700 underline">
+              is a used Nissan Leaf battery still any good
+            </Link>{" "}
+            for what to look for.
           </p>
           <p>
             The <strong>VW e-Golf</strong> offers a premium feel at used
@@ -407,7 +432,11 @@ export default function BestSmallEVsUK() {
             aerodynamics play a bigger role at high speed, and smaller
             cars tend to have higher drag coefficients relative to their
             frontal area. Cold weather also has a proportionally larger
-            effect on a smaller battery.
+            effect on a smaller battery. See the{" "}
+            <Link href="/data/real-vs-wltp-range-gap" className="text-emerald-700 underline">
+              real vs WLTP range gap data
+            </Link>{" "}
+            to see how much the difference varies by model.
           </p>
           <p>
             Before buying, check the real-world range at your typical
@@ -469,6 +498,22 @@ export default function BestSmallEVsUK() {
           >
             <span className="text-sm font-semibold text-gray-900">
               Leasing vs buying an EV
+            </span>
+          </Link>
+          <Link
+            href="/data/real-vs-wltp-range-gap"
+            className="rounded-lg border border-gray-200 p-4 hover:border-emerald-300 hover:bg-emerald-50 transition-colors"
+          >
+            <span className="text-sm font-semibold text-gray-900">
+              Real vs WLTP range gap data
+            </span>
+          </Link>
+          <Link
+            href="/questions/is-a-used-nissan-leaf-battery-still-any-good"
+            className="rounded-lg border border-gray-200 p-4 hover:border-emerald-300 hover:bg-emerald-50 transition-colors"
+          >
+            <span className="text-sm font-semibold text-gray-900">
+              Is a used Nissan Leaf battery still any good?
             </span>
           </Link>
         </div>

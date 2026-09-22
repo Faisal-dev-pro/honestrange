@@ -326,6 +326,12 @@ export default function RealWorldEvEfficiencyUk() {
             >
               EV vs petrol cost comparison
             </Link>
+            <Link
+              href="/guides/best-used-evs-under-15k"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              Best used EVs under £15,000
+            </Link>
           </div>
         </div>
 

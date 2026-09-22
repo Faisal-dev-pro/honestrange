@@ -155,7 +155,11 @@ export default function BestUsedEvsUnder15k() {
               The bigger-battery Leaf gives you a lot of range for the money, but
               there&apos;s a catch: the battery is air-cooled. That means degradation
               can be more aggressive, especially if the previous owner relied on rapid
-              charging. Check the battery health bars carefully before buying.{" "}
+              charging. Check the battery health bars carefully before buying. Read{" "}
+              <Link href="/questions/is-a-used-nissan-leaf-battery-still-any-good" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                is a used Nissan Leaf battery still any good
+              </Link>{" "}
+              for the full picture.{" "}
               <Link href="/cars/nissan-leaf-eplus-62-2019" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 See the Leaf e+&apos;s real range
               </Link>.
@@ -188,7 +192,10 @@ export default function BestUsedEvsUnder15k() {
               The cheapest entry point on this list. The 40 kWh battery is modest and,
               like the e+, air-cooled, so degradation is the thing to watch. A good
               first EV if your daily mileage is low, but check that battery health
-              reading before you commit.{" "}
+              reading before you commit — see our{" "}
+              <Link href="/questions/is-a-used-nissan-leaf-battery-still-any-good" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                Nissan Leaf battery guide
+              </Link>.{" "}
               <Link href="/cars/nissan-leaf-40-2018" className="text-emerald-600 hover:text-emerald-700 font-medium">
                 See the Leaf 40&apos;s real range
               </Link>.
@@ -303,6 +310,12 @@ export default function BestUsedEvsUnder15k() {
             </Link>
             <Link href="/guides/ev-grants-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               EV grants guide
+            </Link>
+            <Link href="/data/real-vs-wltp-range-gap" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Real vs WLTP range gap data
+            </Link>
+            <Link href="/guides/best-small-evs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best small electric cars UK
             </Link>
           </div>
         </div>
