@@ -89,7 +89,7 @@ export default function EvSalarySacrificeUk() {
             Salary sacrifice is the cheapest way to get a new electric car in the
             UK right now. The tax break is enormous, it stacks with the £3,750
             government grant, and the BIK rate is still just 4%. Here&apos;s how
-            it works in plain English.
+            it works.
           </p>
         </div>
       </div>
