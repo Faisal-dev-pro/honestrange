@@ -2,61 +2,61 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/home/Navbar";
 
-// Cluster support article: Battery/Ownership cluster.
-// Targets: "electric vehicle battery", "how long do EV batteries last",
-// "EV battery degradation", "EV battery replacement cost UK",
-// "EV battery life", "electric car battery health",
-// "how to check EV battery health"
+// Cluster support article: Charging/Tariff cluster.
+// Targets: "best EV tariff UK 2026", "cheapest EV charging tariff",
+// "EV tariff comparison UK", "compare EV tariffs", "off-peak EV charging rates",
+// "EDF GoElectric vs Octopus Go", "Intelligent Octopus Go rate",
+// "best EV energy tariff", "cheapest way to charge EV at home"
 
 export const metadata: Metadata = {
-  title: "EV Battery Life UK: How Long They Last, Degradation and Replacement Costs",
+  title: "Best EV Tariffs UK 2026: Compare 10 Cheapest Charging Rates",
   description:
-    "How long do electric car batteries actually last? Real degradation data from 22,700 EVs, UK replacement costs by model, and how to check battery health before buying used.",
+    "Compare every UK EV charging tariff side by side. Off-peak rates from 6.18p/kWh. Honest comparison of Octopus, EDF, E.ON, British Gas, OVO and more.",
 };
 
-export default function EvBatteryLifeUk() {
+export default function EvTariffsCompared() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How long do electric car batteries last?",
+        "name": "What is the cheapest EV tariff in the UK in 2026?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Real-world data from over 22,700 EVs shows an average degradation rate of 2.3% per year. That means a typical EV battery retains about 82% capacity after 8 years and roughly 75% after 13 years. Most modern EV batteries will outlast the car itself."
+          "text": "The cheapest EV tariff in the UK is currently EDF Pod Power at around 6.18p/kWh off-peak, followed by EDF GoElectric at 6.66p/kWh. Both offer a seven-hour off-peak window from 11pm to 6am. But the cheapest off-peak rate isn't always the cheapest overall bill, as daytime rates vary between providers."
         }
       },
       {
         "@type": "Question",
-        "name": "How much does it cost to replace an EV battery in the UK?",
+        "name": "What is the best EV tariff in the UK?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "UK EV battery replacement typically costs between £5,000 and £15,000 depending on the car. A Nissan Leaf battery costs roughly £5,000 to £8,000, a Tesla Model 3 around £8,000 to £15,000, and premium EVs like the BMW iX can be £12,000 to £18,000. Costs are falling as battery technology improves."
+          "text": "The best EV tariff depends on your setup. If you have a compatible smart charger, Intelligent Octopus Go at 7.6p/kWh is hard to beat because it adds extra cheap slots beyond its core off-peak window. If you just want a simple cheap rate with no charger restrictions, EDF GoElectric at 6.66p/kWh is the strongest option."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I check EV battery health before buying used?",
+        "name": "How does Intelligent Octopus Go compare to EDF GoElectric?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Check the dashboard for a state of health (SoH) reading or usable capacity display. Use an OBD-II dongle with an EV-specific app to read detailed battery data. Ask for a dealer battery health report. Compare the displayed range at 80-90% charge against the car's original range rating. A professional EV specialist inspection gives the most reliable result."
+          "text": "EDF GoElectric has a lower headline off-peak rate (6.66p vs 7.6p/kWh) and works with any charger. Intelligent Octopus Go requires a compatible smart charger or EV but schedules extra cheap charging slots outside the main off-peak window. If you have compatible kit, Octopus often works out cheaper overall. If not, EDF is the simpler and cheaper choice."
         }
       },
       {
         "@type": "Question",
-        "name": "Does fast charging damage EV batteries?",
+        "name": "Do I need a smart charger for an EV tariff?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Frequent high-power DC fast charging does increase degradation. Data shows EVs that fast charge frequently at over 100 kW degrade at about 3% per year compared to 1.5% for cars that rarely fast charge. Occasional fast charging on long trips is fine. It's habitual daily fast charging that causes the most extra wear."
+          "text": "Not always. Simple EV tariffs like EDF GoElectric, E.ON Next Drive Fixed, British Gas EV Power and ScottishPower EV Saver work with any home charger. You just set a charge timer. Smart tariffs like Intelligent Octopus Go and E.ON Next Drive Smart need a compatible charger or car to unlock extra cheap slots. All EV tariffs require a smart meter."
         }
       },
       {
         "@type": "Question",
-        "name": "What percentage of battery health is acceptable for a used EV?",
+        "name": "Is it worth switching to an EV tariff?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For a used EV, 85% or above state of health is good. Between 80% and 85% is acceptable for a car with higher mileage or age. Below 75-80% suggests heavier degradation and should be reflected in the price. Most manufacturer warranties guarantee at least 70% capacity within 8 years."
+          "text": "Almost always yes. On a cheap EV tariff at 7p/kWh, a typical EV costs about 2p per mile to run. On the standard price cap rate of about 24.5p/kWh it costs 7-8p per mile, over three times more. For a driver doing 10,000 miles a year, that's roughly a £500 annual saving just from switching tariff."
         }
       }
     ]
@@ -79,21 +79,20 @@ export default function EvBatteryLifeUk() {
             <span className="text-gray-700 font-medium">Guide</span>
           </nav>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-sky-700 px-3 py-1 text-xs font-semibold text-white mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-700 px-3 py-1 text-xs font-semibold text-white mb-4">
             <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-              <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M10 6v4l2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M11 2L3 12h7l-1 6 8-10h-7l1-6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Data
+            Charging
           </span>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
-            EV battery life: how long they last, degradation and replacement costs
+            Best EV tariffs UK 2026: compare the cheapest charging rates
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            Battery anxiety is the number one worry for EV buyers. Here&apos;s what the
-            real data says: how fast batteries degrade, what affects their lifespan,
-            what a replacement actually costs, and how to check health before buying used.
+            The tariff you charge on matters more than the car you drive. We&apos;ve
+            compared every major UK EV tariff side by side: off-peak rates, hours,
+            exit fees, what kit you need and what you&apos;ll actually pay.
           </p>
         </div>
       </div>
@@ -102,286 +101,425 @@ export default function EvBatteryLifeUk() {
       <div className="mx-auto max-w-3xl px-5 py-10">
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <article className="prose-basic">
-            <h2>How long do EV batteries actually last?</h2>
+            <h2>Why your tariff matters more than your car</h2>
             <p>
-              Longer than most people think. A major study by fleet analytics company
-              Geotab, covering over 22,700 real-world EVs across 21 models, found an
-              average battery degradation rate of <strong>2.3% per year</strong>.
-              That means after 8 years, a typical EV battery still has about 82% of
-              its original capacity. After 13 years, it&apos;s still got roughly 75%.
+              The single biggest lever on EV running costs isn&apos;t battery size,
+              motor efficiency or how many miles you drive. It&apos;s the price you
+              pay per kilowatt-hour. A cheap off-peak tariff at 7p/kWh means a
+              60 kWh car costs about £4 to charge from empty. The same car on the
+              standard price cap rate costs roughly £15. On a public rapid charger,
+              it&apos;s closer to £45.
             </p>
             <p>
-              To put that in real terms: an EV that started with 250 miles of range
-              would still have about 205 miles after 8 years and roughly 190 miles
-              after 13 years. For most daily driving, that&apos;s more than enough.
-            </p>
-            <p>
-              Earlier Geotab studies found even lower degradation rates of about
-              1.8% per year. The slightly higher 2.3% figure in the latest data is
-              partly because more drivers now use DC fast charging more often. But
-              the overall message is the same: modern EV batteries are built to
-              outlast the car.
+              Two identical cars, same mileage, wildly different monthly bills. The
+              only difference is the tariff. That&apos;s why we built tariff
+              comparison into every{" "}
+              <Link href="/cars" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                car page
+              </Link>{" "}
+              on HonestRange.
             </p>
 
-            <h2>What affects battery degradation?</h2>
+            <h2>Every UK EV tariff compared</h2>
             <p>
-              Not all batteries degrade at the same rate. The Geotab data shows
-              several factors that make a real difference.
+              Here&apos;s every major EV-specific tariff available in autumn 2026.
+              Rates can vary by region and change with price cap updates, so always
+              check the supplier&apos;s site before signing up. We&apos;ve ranked them
+              by off-peak rate, cheapest first.
             </p>
 
-            <h3>Fast charging habits</h3>
-            <p>
-              This is the biggest factor. EVs that rarely use DC fast charging
-              degrade at about <strong>1.5% per year</strong>, giving a projected
-              88% state of health after 8 years. EVs that frequently fast charge at
-              over 100 kW degrade at about <strong>3% per year</strong>, dropping to
-              roughly 76% after 8 years. That&apos;s a big gap. Occasional fast
-              charging on long trips is fine. It&apos;s habitual daily fast charging
-              that does the damage, because it heats the battery more.
-            </p>
-
-            <h3>Climate</h3>
-            <p>
-              Hot weather accelerates degradation. EVs in hot climates (where more
-              than 35% of days are above 25°C) degrade about 0.4% faster per year
-              than those in mild climates. In the UK, this isn&apos;t a big concern.
-              Our weather is mild enough that heat-related degradation is minimal.
-            </p>
-
-            <h3>Charging habits: the 20-80% rule</h3>
-            <p>
-              You&apos;ve probably heard the advice to keep your battery between 20%
-              and 80%. The data backs this up, but the effect is smaller than people
-              think. Cars that spend most of their time charged above 80% degrade at
-              about 2% per year. Cars kept in the 20-80% range degrade at about
-              1.4-1.5% per year. That&apos;s a difference, but it&apos;s not dramatic.
-              Don&apos;t stress about charging to 100% for a long trip occasionally.
-              It&apos;s the habitual stuff that matters.
-            </p>
-
-            <h3>Battery chemistry</h3>
-            <p>
-              Different battery chemistries age differently. LFP (lithium iron
-              phosphate) batteries, used in cars like the Tesla Model 3 Standard
-              Range and BYD models, tend to handle full charges better and degrade
-              more slowly over time. NMC (nickel manganese cobalt) batteries, used
-              in most other EVs, offer higher energy density but are a bit more
-              sensitive to high charge states. Both types are proven to last well
-              beyond warranty periods.
-            </p>
-
-            <h2>Battery replacement costs in the UK</h2>
-            <p>
-              Let&apos;s be upfront: a full battery replacement isn&apos;t cheap.
-              But it&apos;s also something most EV owners will never need. Here are
-              typical UK costs by model:
-            </p>
-
+            {/* Comparison table */}
             <div className="overflow-x-auto -mx-2 sm:-mx-4">
-              <table className="w-full text-sm border-collapse min-w-[500px]">
+              <table className="w-full text-sm border-collapse min-w-[600px]">
                 <thead>
                   <tr className="border-b border-gray-200 text-left text-gray-500">
-                    <th className="py-3 px-2 font-semibold">Model</th>
-                    <th className="py-3 px-2 font-semibold">Typical replacement cost</th>
-                    <th className="py-3 px-2 font-semibold">Battery size</th>
+                    <th className="py-3 px-2 font-semibold">Tariff</th>
+                    <th className="py-3 px-2 font-semibold">Off-peak rate</th>
+                    <th className="py-3 px-2 font-semibold">Off-peak hours</th>
+                    <th className="py-3 px-2 font-semibold">Exit fee</th>
+                    <th className="py-3 px-2 font-semibold">Type</th>
                   </tr>
                 </thead>
                 <tbody className="text-gray-700">
                   <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Fiat 500e</td>
-                    <td className="py-3 px-2">&pound;3,000-&pound;5,000</td>
-                    <td className="py-3 px-2">42 kWh</td>
+                    <td className="py-3 px-2 font-medium">EDF Pod Power</td>
+                    <td className="py-3 px-2">6.18p/kWh</td>
+                    <td className="py-3 px-2">11pm-6am</td>
+                    <td className="py-3 px-2">&pound;75</td>
+                    <td className="py-3 px-2">Simple</td>
                   </tr>
                   <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">MINI Electric</td>
-                    <td className="py-3 px-2">&pound;3,000-&pound;5,000</td>
-                    <td className="py-3 px-2">32.6 kWh</td>
+                    <td className="py-3 px-2 font-medium">EDF GoElectric</td>
+                    <td className="py-3 px-2">6.66p/kWh</td>
+                    <td className="py-3 px-2">11pm-6am</td>
+                    <td className="py-3 px-2">&pound;75</td>
+                    <td className="py-3 px-2">Simple</td>
                   </tr>
                   <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Renault Zoe</td>
-                    <td className="py-3 px-2">&pound;4,500-&pound;9,000</td>
-                    <td className="py-3 px-2">52 kWh</td>
+                    <td className="py-3 px-2 font-medium">Octopus EV Saver</td>
+                    <td className="py-3 px-2">6.6p/kWh</td>
+                    <td className="py-3 px-2">11:30pm-5:30am</td>
+                    <td className="py-3 px-2">None</td>
+                    <td className="py-3 px-2">Smart</td>
                   </tr>
                   <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">Nissan Leaf</td>
-                    <td className="py-3 px-2">&pound;5,000-&pound;8,000</td>
-                    <td className="py-3 px-2">40-62 kWh</td>
+                    <td className="py-3 px-2 font-medium">Intelligent Octopus Go</td>
+                    <td className="py-3 px-2">7.6p/kWh</td>
+                    <td className="py-3 px-2">11:30pm-5:30am + smart slots</td>
+                    <td className="py-3 px-2">&pound;50</td>
+                    <td className="py-3 px-2">Smart</td>
                   </tr>
                   <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">VW ID.4 / ID.5</td>
-                    <td className="py-3 px-2">&pound;7,000-&pound;13,000</td>
-                    <td className="py-3 px-2">52-77 kWh</td>
+                    <td className="py-3 px-2 font-medium">Ecotricity EV</td>
+                    <td className="py-3 px-2">7.6-8.3p/kWh</td>
+                    <td className="py-3 px-2">12am-5am</td>
+                    <td className="py-3 px-2">&pound;100</td>
+                    <td className="py-3 px-2">Simple</td>
                   </tr>
                   <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">Tesla Model 3 / Y</td>
-                    <td className="py-3 px-2">&pound;8,000-&pound;15,000</td>
-                    <td className="py-3 px-2">57-75 kWh</td>
+                    <td className="py-3 px-2 font-medium">Good Energy EV Charge</td>
+                    <td className="py-3 px-2">8p/kWh</td>
+                    <td className="py-3 px-2">12am-5am</td>
+                    <td className="py-3 px-2">&pound;75</td>
+                    <td className="py-3 px-2">Simple</td>
                   </tr>
                   <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Hyundai Ioniq 6</td>
-                    <td className="py-3 px-2">&pound;7,000-&pound;12,000</td>
-                    <td className="py-3 px-2">53-77 kWh</td>
+                    <td className="py-3 px-2 font-medium">E.ON Next Drive Smart</td>
+                    <td className="py-3 px-2">8.1p/kWh</td>
+                    <td className="py-3 px-2">12am-6am + smart slots</td>
+                    <td className="py-3 px-2">None</td>
+                    <td className="py-3 px-2">Smart</td>
                   </tr>
                   <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">BMW iX</td>
-                    <td className="py-3 px-2">&pound;12,000-&pound;18,000</td>
-                    <td className="py-3 px-2">71-105 kWh</td>
+                    <td className="py-3 px-2 font-medium">Octopus Go</td>
+                    <td className="py-3 px-2">8.2p/kWh</td>
+                    <td className="py-3 px-2">12:30am-5:30am</td>
+                    <td className="py-3 px-2">None</td>
+                    <td className="py-3 px-2">Simple</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-2 font-medium">ScottishPower EV Saver</td>
+                    <td className="py-3 px-2">8.5p/kWh</td>
+                    <td className="py-3 px-2">12am-5am</td>
+                    <td className="py-3 px-2">&pound;50</td>
+                    <td className="py-3 px-2">Simple</td>
+                  </tr>
+                  <tr className="border-b border-gray-100 bg-gray-50/50">
+                    <td className="py-3 px-2 font-medium">British Gas EV Power</td>
+                    <td className="py-3 px-2">9.5p/kWh</td>
+                    <td className="py-3 px-2">12am-5am</td>
+                    <td className="py-3 px-2">&pound;200</td>
+                    <td className="py-3 px-2">Simple</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-2 font-medium">E.ON Next Drive Fixed</td>
+                    <td className="py-3 px-2">9.5p/kWh</td>
+                    <td className="py-3 px-2">12am-6am</td>
+                    <td className="py-3 px-2">None</td>
+                    <td className="py-3 px-2">Simple</td>
+                  </tr>
+                  <tr className="border-b border-gray-100 bg-gray-50/50">
+                    <td className="py-3 px-2 font-medium">OVO Charge Anytime</td>
+                    <td className="py-3 px-2">Flat fee</td>
+                    <td className="py-3 px-2">Any time (smart scheduled)</td>
+                    <td className="py-3 px-2">None</td>
+                    <td className="py-3 px-2">Smart</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-gray-400 mt-2">
-              Costs are estimates for full pack replacement in the UK. Module-level repairs
-              can be cheaper. Prices as of 2026.
+              Rates shown are typical for England and Wales. Scottish and regional rates may
+              differ slightly. Last checked October 2026.
             </p>
 
+            <h2>The tariffs explained</h2>
+
+            <h3>EDF Pod Power and GoElectric</h3>
             <p>
-              The general rule: budget about £100 per kWh of battery capacity. A
-              small 40 kWh battery costs roughly £4,000-£6,000 to replace. A large
-              100 kWh pack can be £10,000-£18,000. But module-level repairs, where
-              only the damaged cells are swapped, are often much cheaper than a full
-              pack replacement and are becoming more common.
+              EDF leads on price. Pod Power is the cheapest at 6.18p/kWh, but you
+              need a Pod Point charger. GoElectric is nearly as cheap at 6.66p/kWh
+              and works with any charger. Both give you seven hours off-peak from
+              11pm to 6am, which is the longest window of any simple tariff. You need
+              a smart meter and you&apos;ll pay a £75 exit fee if you leave early.
+              The trade-off is higher daytime rates, typically above the price cap.
+              If you use a lot of electricity during the day, the savings from the
+              cheap night rate can get eaten by the daytime premium.
             </p>
 
-            <h2>Should you actually worry about replacement?</h2>
+            <h3>Octopus EV Saver</h3>
             <p>
-              Probably not. Here&apos;s why.
+              A newer option from Octopus at 6.6p/kWh with no exit fee. You need a
+              compatible EV (not just a compatible charger) and a half-hourly smart
+              meter. The off-peak window runs from 11:30pm to 5:30am. It&apos;s a
+              smart tariff, so Octopus controls when your car charges within that
+              window. Worth checking their compatibility list before getting excited
+              about the price.
+            </p>
+
+            <h3>Intelligent Octopus Go</h3>
+            <p>
+              The most popular EV tariff in the UK, and for good reason. The core
+              off-peak rate is 7.6p/kWh from 11:30pm to 5:30am. But the real
+              advantage is the smart scheduling: Octopus talks to your charger or car
+              and adds extra cheap slots during the day when grid demand drops. You
+              set a &quot;ready by&quot; time and it handles the rest. You need a
+              compatible smart charger (Ohme, Wallbox, Hypervolt, Indra and others)
+              or a compatible EV. The exit fee is £50. If your car or charger is on
+              their list, this is the tariff to beat.
+            </p>
+
+            <h3>Octopus Go</h3>
+            <p>
+              The no-fuss Octopus option. At 8.2p/kWh with a five-hour off-peak
+              window from 12:30am to 5:30am, it works with any EV and any charger.
+              No exit fee, no compatibility lists. Just set your charge timer and
+              go. It&apos;s not the cheapest, but the zero exit fee and zero
+              restrictions make it a solid choice if you want simplicity.
+            </p>
+
+            <h3>Ecotricity EV</h3>
+            <p>
+              Ecotricity&apos;s EV tariff sits at about 7.6 to 8.3p/kWh depending
+              on your region, with off-peak from midnight to 5am (winter) or 1am
+              to 6am (summer). You&apos;ll need a smart meter, a home charger, and
+              proof of EV ownership. It&apos;s 100% green electricity if that
+              matters to you. The downside is a hefty £100 exit fee per fuel.
+            </p>
+
+            <h3>E.ON Next Drive Smart</h3>
+            <p>
+              Similar concept to Intelligent Octopus Go. The off-peak rate is
+              8.1p/kWh from midnight to 6am, plus smart-scheduled extra slots. E.ON
+              talks to your charger to find cheap windows outside the core hours.
+              No exit fee, which is a nice advantage over Octopus. You do need a
+              compatible EV and charger though, and E.ON&apos;s compatibility list
+              is more limited than Octopus&apos;s.
+            </p>
+
+            <h3>E.ON Next Drive Fixed</h3>
+            <p>
+              The simple version of E.ON&apos;s EV tariff. A fixed 9.5p/kWh from
+              midnight to 6am, six-hour window, no exit fee, works with any charger.
+              If your car isn&apos;t on E.ON&apos;s smart compatibility list, this
+              is your E.ON option. The rate is higher than the smart version but
+              the no-exit-fee, no-restrictions setup keeps it straightforward.
+            </p>
+
+            <h3>Good Energy EV Charge</h3>
+            <p>
+              About 8p/kWh from midnight to 5am. Requires a smart meter and EV
+              ownership (since April 2026 they actually check). The five-hour window
+              is shorter than some competitors. If you have a large battery and a
+              slow home charger, check whether five hours is enough for your typical
+              top-up. The exit fee is £75.
+            </p>
+
+            <h3>ScottishPower EV Saver</h3>
+            <p>
+              At 8.5p/kWh from midnight to 5am, it&apos;s a five-hour simple
+              tariff. You need a smart meter, a home charger and proof of EV
+              ownership. The £50 exit fee is mid-range. You also have to be on a
+              ScottishPower standard variable tariff first before switching to the
+              EV add-on, which means your daytime rate is whatever ScottishPower&apos;s
+              SVT is at the time.
+            </p>
+
+            <h3>British Gas EV Power</h3>
+            <p>
+              At 9.5p/kWh from midnight to 5am, British Gas isn&apos;t the
+              cheapest. If you have a Hive Mini Pro 3 charger, the rate drops to
+              about 7.1p/kWh, which makes it much more competitive. Without the
+              Hive discount though, you&apos;re paying more than EDF, Octopus and
+              E.ON for fewer off-peak hours. The exit fee is a steep £200 per fuel
+              on the 18-month fix. We&apos;d only recommend this if you&apos;re
+              already a British Gas customer with a Hive charger.
+            </p>
+
+            <h3>OVO Charge Anytime</h3>
+            <p>
+              OVO takes a completely different approach. Instead of a per-kWh off-peak
+              rate, you pay a flat monthly fee: £27.50 for up to about 700 miles or
+              £37.50 for about 1,000 miles. OVO&apos;s system schedules your charging
+              throughout the day whenever electricity is cheapest. You need a
+              compatible EV or charger and a half-hourly smart meter. Whether it
+              saves money depends on your mileage. High-mileage drivers can come out
+              ahead. Low-mileage drivers will almost certainly pay more than a
+              per-kWh tariff.
+            </p>
+
+            <h2>Simple vs smart tariffs: which is right for you?</h2>
+            <p>
+              There are two types of EV tariff and the difference matters.
             </p>
             <p>
-              Most EV batteries come with an <strong>8-year, 100,000-mile
-              warranty</strong> guaranteeing at least 70% capacity. Some
-              manufacturers go further: Hyundai and Kia offer 10 years, BYD offers
-              8 years or 155,000 miles. If the battery degrades below the guaranteed
-              level within that period, the manufacturer replaces it for free. Check
+              <strong>Simple tariffs</strong> give you a fixed off-peak window. You
+              set your car or charger timer to start at the right time, and it
+              charges at the cheap rate. Any charger works. You control the schedule.
+              EDF GoElectric, Octopus Go, E.ON Next Drive Fixed, British Gas EV
+              Power, ScottishPower EV Saver and Ecotricity are all simple tariffs.
+            </p>
+            <p>
+              <strong>Smart tariffs</strong> go further. Your supplier talks to your
+              charger or car and schedules charging automatically, often finding extra
+              cheap slots outside the main off-peak window. You set a &quot;ready
+              by&quot; time and the system handles the rest. Intelligent Octopus Go,
+              Octopus EV Saver, E.ON Next Drive Smart and OVO Charge Anytime are
+              smart tariffs.
+            </p>
+            <p>
+              Smart tariffs can save more overall because of the extra cheap slots,
+              but they need compatible hardware. If your car or charger isn&apos;t on
+              the list, a simple tariff is your only option. And that&apos;s fine.
+              Even the most basic EV tariff beats the standard rate by a mile.
+            </p>
+
+            <h2>What you need to sign up</h2>
+            <p>
+              Every EV tariff on this list needs a <strong>smart meter</strong>.
+              Either SMETS2 or a SMETS1 that&apos;s been enrolled onto the national
+              network. If you don&apos;t have one, your supplier will fit one for
+              free. It usually takes a few weeks.
+            </p>
+            <p>
+              You also need a <strong>home charger</strong>. A dedicated 7 kW
+              wallbox, not a three-pin plug. Some tariffs technically work with a
+              granny cable, but the charging speed is so slow you won&apos;t fill
+              the battery in the off-peak window. A proper home charger costs
+              £800 to £1,200 installed. See our{" "}
+              <Link href="/guides/home-ev-charging-guide" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                home charging guide
+              </Link>{" "}
+              and{" "}
+              <Link href="/guides/best-ev-chargers-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                best EV chargers
+              </Link>{" "}
+              for the full breakdown.
+            </p>
+            <p>
+              And you need <strong>off-street parking</strong>. A driveway, garage
+              or allocated bay where you can install a charger. If you can&apos;t
+              charge at home, EV tariffs don&apos;t help you. Check our guide on{" "}
+              <Link href="/guides/charging-ev-without-driveway" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                charging without a driveway
+              </Link>{" "}
+              for alternatives.
+            </p>
+
+            <h2>How much you&apos;ll actually save</h2>
+            <p>
+              The difference between charging at home on an EV tariff and charging
+              any other way is huge. Here&apos;s a typical 60 kWh car (something
+              like a{" "}
+              <Link href="/guides/best-family-evs-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                family EV
+              </Link>
+              ) charged from empty:
+            </p>
+            <p>
+              On a cheap EV tariff at 7p/kWh: about £4.20 per full charge,
+              roughly 2p per mile. On the standard price cap at about 24.5p/kWh:
+              roughly £14.70, about 7p per mile. On a public rapid charger at
+              79p/kWh: over £47, roughly 22p per mile. That last number is getting
+              close to petrol territory.
+            </p>
+            <p>
+              For a driver doing 10,000 miles a year in a car averaging 3.5 miles per
+              kWh, here&apos;s what the annual electricity bill looks like. On a
+              cheap EV tariff: about £200. On the standard rate: about £700. On
+              public rapids only: over £2,250. The tariff is the variable that
+              matters most. For a full picture of what it costs to run an EV, see
               our{" "}
-              <Link href="/guides/ev-battery-warranty-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                EV battery warranty comparison
+              <Link href="/guides/ev-charging-costs-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                EV charging costs guide
+              </Link>.
+            </p>
+
+            <h2>The cheapest off-peak rate isn&apos;t always the best deal</h2>
+            <p>
+              This is the bit most comparison sites skip. Your daytime electricity
+              rate matters just as much as your off-peak rate, sometimes more. EDF
+              GoElectric has a brilliant night rate, but the daytime rate is
+              typically higher than the standard cap. If you work from home, run a
+              heat pump or use a lot of electricity during the day, a tariff with a
+              slightly higher off-peak rate but a lower daytime rate could save you
+              more on your total bill.
+            </p>
+            <p>
+              Always compare the <em>whole</em> tariff, not just the EV headline
+              rate. Look at the daytime rate, the standing charge and the exit fee.
+              If you&apos;re locked into an 18-month fix with a £200 exit fee
+              (looking at you, British Gas), make sure you&apos;re happy with the
+              full package before committing.
+            </p>
+
+            <h2>Which tariff should you pick?</h2>
+            <p>
+              If your car and charger are on the Octopus or E.ON compatibility list,
+              start with <strong>Intelligent Octopus Go</strong>. The extra smart
+              slots on top of the 7.6p/kWh off-peak rate usually make it the
+              cheapest overall. No exit fee hassle with E.ON Next Drive Smart either,
+              so that&apos;s worth a look too.
+            </p>
+            <p>
+              If your car isn&apos;t compatible (common with older used EVs), go
+              for <strong>EDF GoElectric</strong> at 6.66p/kWh. No charger
+              restrictions, seven-hour window, and the lowest simple-tariff rate
+              available. Just check the daytime rate works for your household.
+            </p>
+            <p>
+              If you want <strong>zero restrictions and zero exit fees</strong>,{" "}
+              <strong>Octopus Go</strong> at 8.2p/kWh is the safest bet. Slightly
+              more expensive, but you can leave any time and it works with any setup.
+            </p>
+            <p>
+              If you drive <strong>high mileage</strong> (15,000+ miles a year) and
+              have compatible kit, run the numbers on <strong>OVO Charge
+              Anytime</strong>. Above a certain threshold the flat fee works out
+              cheaper per mile than any per-kWh tariff.
+            </p>
+            <p>
+              Whatever you choose, here&apos;s the honest truth: <em>any</em>{" "}
+              dedicated EV tariff is dramatically cheaper than the standard rate.
+              Getting onto one is the single most impactful thing you can do to cut
+              your{" "}
+              <Link href="/guides/ev-vs-petrol-cost-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                EV running costs
+              </Link>. Use the{" "}
+              <Link href="/compare" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                TCO comparison tool
               </Link>{" "}
-              for the full breakdown by manufacturer.
-            </p>
-            <p>
-              Beyond the warranty, the real-world data is reassuring. At 2.3%
-              degradation per year, a battery keeps about 75% capacity after 13
-              years. That&apos;s still a perfectly usable car. The number of EVs
-              that have actually needed a full battery replacement outside of
-              warranty is very small. Most of those are early Nissan Leafs, which
-              used air-cooled batteries. Modern liquid-cooled batteries hold up
-              much better.
+              to see exactly how tariff choice affects the total cost of ownership
+              for the car you&apos;re considering.
             </p>
 
-            <h2>How to check battery health before buying used</h2>
+            <h2>How to switch EV tariff</h2>
             <p>
-              If you&apos;re{" "}
-              <Link href="/guides/used-ev-buying-checklist" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                buying a used EV
-              </Link>, checking the battery health is the single most important
-              thing to get right. Here&apos;s how.
+              Switching is straightforward. Contact the new supplier and they&apos;ll
+              handle the transfer. The switch usually takes two to three weeks.
+              During the switch, you stay on your existing tariff, so there&apos;s no
+              gap. Just check any exit fees on your current tariff first. If you
+              don&apos;t have a smart meter yet, the new supplier will arrange one as
+              part of the sign-up.
+            </p>
+            <p>
+              One thing to watch: if you&apos;re switching from a combined gas and
+              electric deal, make sure you compare the full bundle, not just the
+              electricity rate. Some EV tariffs only cover electricity, so you&apos;ll
+              need separate gas from another supplier or a combined deal from the
+              same one.
             </p>
 
-            <h3>1. Check the dashboard</h3>
+            <h2>Can you combine an EV tariff with{" "}
+              <Link href="/guides/ev-salary-sacrifice-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                salary sacrifice
+              </Link>?</h2>
             <p>
-              Ask the seller to charge the car to at least 80% before you arrive.
-              Check the displayed range against the car&apos;s original range
-              rating. If a car with a 250-mile original range shows 210 miles at
-              90% charge, that&apos;s normal. If it shows 150 miles, something is
-              off. Some cars (like Teslas and newer Hyundais) show a state of health
-              percentage directly in the menus.
-            </p>
-
-            <h3>2. Use an OBD-II tool</h3>
-            <p>
-              A Bluetooth OBD-II dongle (about £25-£50) plugged into the car&apos;s
-              diagnostic port, paired with an EV-specific app, can read detailed
-              battery data: pack capacity, individual cell voltages, charge cycle
-              count and fast-charge history. Different apps work for different cars.
-              This gives you the most detailed picture short of a professional
-              inspection.
-            </p>
-
-            <h3>3. Get a professional battery health report</h3>
-            <p>
-              The gold standard. An EV specialist or the manufacturer&apos;s dealer
-              can run a full diagnostic and give you a state of health report. Look
-              for a report that&apos;s less than 3-6 months old. A dealer report
-              from the car&apos;s manufacturer carries the most weight. An
-              independent EV specialist is good for out-of-warranty cars. A generic
-              pre-purchase inspection from a standard garage usually treats the
-              battery as a black box and tells you very little.
-            </p>
-
-            <h3>What state of health is acceptable?</h3>
-            <p>
-              As a rough guide: <strong>85% or above</strong> is good for any age.
-              Between <strong>80% and 85%</strong> is acceptable for a car with
-              higher mileage or several years of age. Below <strong>75-80%</strong>{" "}
-              suggests heavier-than-average degradation and should be reflected in
-              a lower price. Below <strong>70%</strong> is usually a warranty claim
-              if the car is still within its warranty period.
-            </p>
-
-            <h3>Red flags to watch for</h3>
-            <p>
-              Be cautious if the seller refuses to show a battery health report or
-              won&apos;t let you charge the car before viewing. A history of
-              high-voltage faults, reduced-power warnings or charging failures with
-              no documented fix is a serious concern. Range that&apos;s well below
-              similar-age, similar-mileage examples of the same model is a red flag.
-              And any undocumented battery replacement with no paperwork should make
-              you walk away.
-            </p>
-
-            <h2>Tips to keep your battery healthy</h2>
-            <p>
-              You don&apos;t need to obsess over this, but a few simple habits will
-              help your battery last longer.
-            </p>
-            <p>
-              <strong>Charge to 80% for daily use.</strong> Most cars let you set a
-              charge limit. Keep it at 80% for day-to-day driving and only charge
-              to 100% when you need the full range for a long trip. This is less
-              critical for LFP batteries, which handle full charges better.
-            </p>
-            <p>
-              <strong>Use slow charging at home most of the time.</strong> A 7 kW
-              home charger is gentler on the battery than DC fast charging. Save
-              the rapids for road trips. If you charge at home on a cheap{" "}
-              <Link href="/guides/ev-tariffs-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                EV tariff
-              </Link>{" "}
-              overnight, you&apos;re already doing this naturally.
-            </p>
-            <p>
-              <strong>Don&apos;t leave it sitting at very low or very high
-              charge.</strong> If you&apos;re leaving the car parked for weeks
-              (going on holiday, for example), aim for about 50-60% charge. Sitting
-              at 0% or 100% for extended periods adds stress to the cells.
-            </p>
-            <p>
-              <strong>Precondition before fast charging in cold weather.</strong>{" "}
-              Most modern EVs have a battery preconditioning feature that warms the
-              pack before you arrive at a fast charger. Use it. Cold batteries
-              charge slower and the extra stress of fast charging a cold battery
-              isn&apos;t great for longevity. The car&apos;s sat-nav usually
-              triggers this automatically if you route to a charger.
-            </p>
-
-            <h2>The honest summary</h2>
-            <p>
-              EV battery anxiety is understandable but mostly overblown. The
-              real-world data is clear: modern batteries degrade slowly, last well
-              past their warranty, and the vast majority of owners will never need
-              a replacement. The main thing that shortens battery life is habitual
-              high-power fast charging, and even then the degradation isn&apos;t
-              catastrophic.
-            </p>
-            <p>
-              If you&apos;re buying new, don&apos;t worry about the battery. It
-              will almost certainly outlast your ownership. If you&apos;re{" "}
-              <Link href="/guides/best-used-evs-under-15k" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                buying used
-              </Link>, get a battery health check and you&apos;ll know exactly what
-              you&apos;re getting. Either way, the battery is the most durable part
-              of the car.
+              Yes. If you get an EV through salary sacrifice, you can absolutely
+              switch to an EV tariff for home charging. In fact you should. The
+              salary sacrifice deal covers the car. The tariff covers the fuel. The
+              two together give you the cheapest possible way to run an EV in the UK
+              right now.
             </p>
           </article>
         </div>
@@ -390,23 +528,29 @@ export default function EvBatteryLifeUk() {
         <div className="mt-8">
           <h2 className="text-lg font-bold text-gray-900 mb-4">Related reading</h2>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Link href="/guides/ev-battery-warranty-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV battery warranty by manufacturer
-            </Link>
-            <Link href="/guides/used-ev-buying-checklist" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              Used EV buying checklist
-            </Link>
-            <Link href="/guides/ev-depreciation-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV depreciation in the UK
-            </Link>
             <Link href="/guides/ev-charging-costs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV charging costs UK
+              How much does it cost to charge an EV?
             </Link>
-            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              Best used EVs under &pound;15k
+            <Link href="/guides/home-ev-charging-guide" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Home EV charging guide
             </Link>
-            <Link href="/guides/ev-range-explained" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV range explained
+            <Link href="/guides/octopus-energy-ev-guide" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Octopus Energy EV guide
+            </Link>
+            <Link href="/guides/best-ev-chargers-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Best home EV chargers UK
+            </Link>
+            <Link href="/guides/ev-vs-petrol-cost-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV vs petrol running cost UK
+            </Link>
+            <Link href="/guides/ev-salary-sacrifice-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              EV salary sacrifice explained
+            </Link>
+            <Link href="/compare" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              TCO comparison tool
+            </Link>
+            <Link href="/guides/charging-ev-without-driveway" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Charging without a driveway
             </Link>
           </div>
         </div>
@@ -414,10 +558,10 @@ export default function EvBatteryLifeUk() {
         {/* Car CTA */}
         <div className="mt-8 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 p-8 text-center shadow-lg shadow-emerald-600/20">
           <h2 className="text-xl font-extrabold text-white sm:text-2xl">
-            Check real-world range and battery data for any EV
+            See how your tariff affects your monthly cost
           </h2>
           <p className="mt-2 text-emerald-100">
-            Every car page shows physics-based range estimates, battery size, warranty terms and total cost of ownership.
+            Switch between off-peak, standard and rapid charging on any car page to see the real monthly difference.
           </p>
           <Link
             href="/cars"
