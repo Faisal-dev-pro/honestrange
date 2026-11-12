@@ -260,10 +260,10 @@ export default function EvSavingsCalculator() {
           </div>
         </div>
 
-        {/* EV you're considering */}
+        {/* EV you&apos;re considering */}
         <div className="mb-8">
           <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
-            EV you're considering
+            EV you&apos;re considering
           </h3>
           <label className="block text-sm text-gray-600 mb-1">Model</label>
           <select
@@ -299,7 +299,7 @@ export default function EvSavingsCalculator() {
         {/* Charging mix */}
         <div className="mb-6">
           <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
-            How you'd charge
+            How you&apos;d charge
           </h3>
           <label className="block text-sm text-gray-600 mb-1">
             Charging mix
