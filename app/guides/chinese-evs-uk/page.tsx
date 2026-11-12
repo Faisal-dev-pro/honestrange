@@ -4,7 +4,7 @@ import { Navbar } from "@/components/home/Navbar";
 
 // Cluster support article: Chinese EV brands cluster.
 // Targets: "chinese ev cars", "chinese electric cars uk",
-// "byd uk", "mg ev"
+// "byd uk", "mg ev", "leapmotor t03", "leapmotor b10"
 
 export const metadata: Metadata = {
   title:
@@ -23,7 +23,7 @@ export default function ChineseEvsUk() {
         "name": "What Chinese electric cars are available in the UK?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "As of 2026, Chinese EV brands selling in the UK include BYD (Atto 3, Dolphin, Seal), MG (MG4 EV, MG ZS EV, MG5 EV), Leapmotor (T03, C10), GWM Ora (Funky Cat), and Xpeng (G6, P7). Many are priced competitively against European and Japanese alternatives."
+          "text": "As of late 2026, Chinese EV brands selling in the UK include BYD (Dolphin, Dolphin Surf, Atto 3, Seal, Sealion 7), MG (MG4 EV, MG S5 EV, MG5 EV, Cyberster), Leapmotor (T03, B10, C10), GWM Ora (Ora 03), Xpeng (G6, P7) and Smart (#1, #3). Many are priced well below European and Japanese alternatives."
         }
       },
       {
@@ -31,7 +31,7 @@ export default function ChineseEvsUk() {
         "name": "What is the cheapest Chinese EV in the UK?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The cheapest Chinese electric car available in the UK is the Leapmotor T03, starting from around £16,000. The MG4 EV and BYD Dolphin are also affordable options starting from the low £20,000s. On the used market, early MG ZS EVs can be found from around £12,000."
+          "text": "The cheapest Chinese electric car in the UK is the Leapmotor T03 at £12,995, a city car with 165 miles of range and a 37.3 kWh battery. The BYD Dolphin Surf starts at £18,650, and the MG4 EV from £23,495. On the used market, early MG ZS EVs can be found from about £10,000."
         }
       },
       {
@@ -39,7 +39,7 @@ export default function ChineseEvsUk() {
         "name": "Which Chinese EV brands sell cars in the UK?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The main Chinese EV brands in the UK are BYD, MG (owned by SAIC), Leapmotor (partnered with Stellantis), GWM Ora, and Xpeng. BYD and MG have the widest dealer networks and highest sales volumes."
+          "text": "The main Chinese EV brands in the UK are BYD, MG (owned by SAIC), Leapmotor (partnered with Stellantis), GWM Ora, Xpeng, and Smart (Geely-Mercedes joint venture). BYD and MG have the widest dealer networks and highest sales volumes. Leapmotor has grown fastest in 2026, reaching over 7,000 UK registrations in its first year."
         }
       },
       {
@@ -107,7 +107,7 @@ export default function ChineseEvsUk() {
               17% to 45% introduced in 2024. That means the same BYD or MG can cost
               thousands less in Britain than across the Channel. Whether that gap
               persists depends on trade policy, but for now UK buyers benefit
-              significantly.
+              a lot.
             </p>
 
             <h2>BYD</h2>
@@ -161,20 +161,51 @@ export default function ChineseEvsUk() {
 
             <h2>Leapmotor</h2>
             <p>
-              Leapmotor is a newer entrant to the UK, backed by a partnership with
-              Stellantis (the group behind Vauxhall, Peugeot and Fiat) for European
-              distribution, parts supply and after-sales service. The T03 city car
-              starts at around £16,000, making it the cheapest new car of any kind
-              on sale in the UK. The B10 compact SUV is priced at £29,995, and the
-              C10 family SUV slots above it as a larger alternative.
+              Leapmotor has been one of the surprise success stories of 2026. Backed
+              by Stellantis (the group behind Vauxhall, Peugeot and Fiat) for
+              European distribution, parts and after-sales, the brand racked up over
+              7,300 UK registrations in its first 12 months since launching in March
+              2025. In March 2026 alone, Leapmotor outsold Toyota and Nissan in the
+              EV segment, taking a 2.2% share of the UK electric car market.
+            </p>
+
+            <h3>T03: the &pound;12,995 city car</h3>
+            <p>
+              The T03 is currently the cheapest Chinese EV on sale and the
+              second-cheapest new car in the UK after the Dacia Spring. It has a
+              37.3 kWh battery giving 165 miles of WLTP range (about 140 in
+              real-world driving). Standard equipment includes a panoramic sunroof,
+              adaptive cruise control and a 10.1-inch touchscreen. It&apos;s strictly
+              a four-seater with a 210-litre boot. Rapid charging tops out at 48 kW,
+              so it&apos;s a city car first and foremost. Insurance group 25.
+            </p>
+
+            <h3>B10: the &pound;29,995 compact SUV</h3>
+            <p>
+              The B10 is where Leapmotor gets serious. A 67.1 kWh battery gives up
+              to 270 miles of range, rapid charging at up to 168 kW (30 to 80% in
+              about 20 minutes), and there&apos;s a 430-litre boot (1,700 litres with
+              seats folded) plus a 25-litre frunk. Vehicle-to-load and a heat pump
+              are standard. At &pound;29,995, it undercuts the Volkswagen ID.4 and
+              Skoda Elroq while matching them on range. A range-extender hybrid B10
+              is also available at &pound;31,495 with a combined range of 559 miles.
+            </p>
+
+            <h3>C10 and what&apos;s coming next</h3>
+            <p>
+              The C10 family SUV starts at &pound;32,750 after grant, with a 69.9 kWh
+              battery and 263 miles of range. It scored 5 stars from Euro NCAP. A
+              hybrid C10 is also available. Leapmotor has confirmed two more models
+              for the UK in 2026: the B05 hatch and the B03X compact SUV, both
+              expected to slot below the B10 on price.
             </p>
             <p>
-              The Stellantis partnership means parts and servicing run through an
-              established network rather than a brand-new one, which is reassuring
-              for a brand with no UK track record of its own. The trade-off is a
-              shorter vehicle warranty of just 3 to 4 years, 60,000 miles,
-              significantly less than MG or BYD offer. Battery warranty is 8 years,
-              100,000 miles, which is more competitive.
+              The Stellantis partnership means parts and servicing run through 70
+              existing UK retailers (with a target of 100+ by the end of 2026) rather
+              than a brand-new network, which is reassuring for a brand with only one
+              year of UK track record. The trade-off is a shorter vehicle warranty of
+              3 to 4 years, 60,000 miles, well below MG or BYD. Battery warranty is
+              8 years, 100,000 miles, which matches the industry standard.
             </p>
 
             <h2>Other brands worth knowing</h2>
@@ -182,7 +213,7 @@ export default function ChineseEvsUk() {
               <strong>GWM Ora 03</strong> is priced from £24,995 to £32,995 depending
               on battery size and trim. Early models suffered from software glitches
               and infotainment issues, but GWM has pushed updates that have improved
-              things significantly. The retro styling divides opinion, but the
+              things a lot. The retro styling divides opinion, but the
               price-to-specification ratio is strong.
             </p>
             <p>
@@ -261,7 +292,7 @@ export default function ChineseEvsUk() {
 
             <h2>Warranty comparison</h2>
             <p>
-              Warranty terms vary significantly between Chinese EV brands. MG leads
+              Warranty terms vary a lot between Chinese EV brands. MG leads
               with 7 years of cover, while Leapmotor and Polestar offer the least at
               3 to 4 years. Battery warranties are more consistent at 8 years across
               most brands.
@@ -344,6 +375,9 @@ export default function ChineseEvsUk() {
         <div className="mt-8">
           <h2 className="text-lg font-bold text-gray-900 mb-4">Related reading</h2>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Link href="/guides/cheapest-new-evs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+              Cheapest new EVs UK
+            </Link>
             <Link href="/guides/best-small-evs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
               Best small EVs UK
             </Link>
