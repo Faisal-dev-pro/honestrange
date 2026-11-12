@@ -1,531 +1,548 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/home/Navbar";
+import EvSavingsCalculator from "./EvSavingsCalculator";
 
-// Cluster support article: Battery/Ownership cluster.
-// Targets: "electric vehicle battery", "how long do EV batteries last",
-// "EV battery degradation", "EV battery replacement cost UK",
-// "EV battery life", "electric car battery health",
-// "how to check EV battery health",
-// "eric li ev battery lifespan warning"
+// Cluster support article: Cost/Savings cluster.
+// Targets: "EV savings calculator UK", "electric car savings calculator",
+// "how much save switching electric car", "EV vs petrol cost calculator",
+// "electric car running cost calculator UK", "is an electric car cheaper to run"
 
 export const metadata: Metadata = {
-  title: "EV Battery Life UK: How Long They Last, Degradation and Replacement Costs (2026)",
+  title:
+    "EV Savings Calculator UK: How Much You'd Save Switching to Electric (2026)",
   description:
-    "How long do electric car batteries actually last? Real degradation data from 22,700 EVs, UK replacement costs by model, what the Geely chairman's battery lifespan warning means for UK buyers, and how to check battery health before buying used.",
+    "Free calculator: enter your car, mileage and electricity tariff to see exactly how much you'd save per year switching to an electric car. Based on real UK energy prices for November 2026.",
 };
 
-export default function EvBatteryLifeUk() {
+export default function EvSavingsCalculatorPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
+    mainEntity: [
       {
         "@type": "Question",
-        "name": "How long do electric car batteries last?",
-        "acceptedAnswer": {
+        name: "How much does it cost to run an electric car per mile in the UK?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Real-world data from over 22,700 EVs shows an average degradation rate of 2.3% per year. That means a typical EV battery retains about 82% capacity after 8 years and roughly 75% after 13 years. Most modern EV batteries will outlast the car itself."
-        }
+          text: "On a standard electricity tariff (about 26p per kWh), a typical EV costs around 7-8p per mile. On an EV-specific tariff like Octopus Intelligent Go (about 7.5p per kWh off-peak), that drops to roughly 2-3p per mile. For comparison, a petrol car averaging 36 mpg costs about 20p per mile at current fuel prices.",
+        },
       },
       {
         "@type": "Question",
-        "name": "How much does it cost to replace an EV battery in the UK?",
-        "acceptedAnswer": {
+        name: "How much can you save per year switching to an electric car?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "UK EV battery replacement typically costs between £5,000 and £15,000 depending on the car. A Nissan Leaf battery costs roughly £5,000 to £8,000, a Tesla Model 3 around £8,000 to £15,000, and premium EVs like the BMW iX can be £12,000 to £18,000. Costs are falling as battery technology improves."
-        }
+          text: "A typical UK driver doing 7,400 miles a year would save roughly £700 to £1,200 per year on fuel costs alone, depending on their electricity tariff. On a cheap EV tariff like Octopus Intelligent Go, savings can reach £1,200 or more compared to a petrol car. On a standard tariff, savings are closer to £700-800.",
+        },
       },
       {
         "@type": "Question",
-        "name": "How do I check EV battery health before buying used?",
-        "acceptedAnswer": {
+        name: "Is it cheaper to charge an EV at home or at a public charger?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Check the dashboard for a state of health (SoH) reading or usable capacity display. Use an OBD-II dongle with an EV-specific app to read detailed battery data. Ask for a dealer battery health report. Compare the displayed range at 80-90% charge against the car's original range rating. A professional EV specialist inspection gives the most reliable result."
-        }
+          text: "Home charging is much cheaper. On a standard tariff it costs about 26p per kWh, and on an EV tariff as low as 7.5p per kWh. Public rapid chargers average around 76p per kWh, roughly three times the home rate. If you can charge at home, you'll save hundreds of pounds a year compared to relying on public chargers.",
+        },
       },
       {
         "@type": "Question",
-        "name": "Does fast charging damage EV batteries?",
-        "acceptedAnswer": {
+        name: "What is the cheapest way to charge an electric car in the UK?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Frequent high-power DC fast charging does increase degradation. Data shows EVs that fast charge frequently at over 100 kW degrade at about 3% per year compared to 1.5% for cars that rarely fast charge. Occasional fast charging on long trips is fine. It's habitual daily fast charging that causes the most extra wear."
-        }
+          text: "The cheapest way is with a dedicated EV electricity tariff and a home charger. Tariffs like Octopus Intelligent Go (about 7.5p per kWh off-peak), E.ON Next Drive (about 6.7p per kWh), and Octopus Go (8.5p per kWh) offer off-peak rates well below the standard price cap rate of 26.32p per kWh. You'll need a smart charger and most tariffs require an eligible EV.",
+        },
       },
       {
         "@type": "Question",
-        "name": "What did Eric Li say about EV battery lifespan?",
-        "acceptedAnswer": {
+        name: "Do electric cars save money compared to petrol in the UK?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Geely chairman Li Shufu (Eric Li) warned in November 2026 that the mismatch between EV and battery lifespans could become a crisis as fleets age. He said full pack replacement is too expensive for most owners and endorsed battery swapping as a solution. His comments apply mainly to China's market, where early EVs are now ageing out of warranty. In the UK, the picture is better: real-world data shows 2.3% degradation per year on average, most batteries outlast the car, and manufacturer warranties cover at least 8 years."
-        }
+          text: "Yes. Electricity costs roughly 2-8p per mile depending on your tariff, while petrol costs about 20p per mile for an average car. EVs also have lower maintenance costs (no oil changes, fewer brake pad replacements) and zero road tax for cars under £40,000. The main extra cost is the higher purchase price, though used EVs are now available from under £10,000.",
+        },
       },
-      {
-        "@type": "Question",
-        "name": "What percentage of battery health is acceptable for a used EV?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For a used EV, 85% or above state of health is good. Between 80% and 85% is acceptable for a car with higher mileage or age. Below 75-80% suggests heavier degradation and should be reflected in the price. Most manufacturer warranties guarantee at least 70% capacity within 8 years."
-        }
-      }
-    ]
+    ],
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       {/* Hero */}
       <div className="bg-white border-b border-gray-100">
         <div className="mx-auto max-w-3xl px-5 py-12 pt-24">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-gray-400">
-            <Link href="/" className="transition-colors hover:text-emerald-600">Home</Link>
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-2 text-sm text-gray-400"
+          >
+            <Link
+              href="/"
+              className="transition-colors hover:text-emerald-600"
+            >
+              Home
+            </Link>
             <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none">
-              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M6 4L10 8L6 12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             <span className="text-gray-700 font-medium">Guide</span>
           </nav>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-sky-700 px-3 py-1 text-xs font-semibold text-white mb-4">
-            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-              <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M10 6v4l2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Gradient badge */}
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-50 to-emerald-100/80 px-3.5 py-1.5 text-sm text-emerald-700">
+            <svg
+              className="h-4 w-4 text-emerald-500"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
-            Data
-          </span>
+            Cost savings
+          </div>
 
-          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl leading-tight">
-            EV battery life: how long they last, degradation and replacement costs
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            EV Savings Calculator UK: How Much You'd Save Switching to Electric
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            Battery anxiety is the number one worry for EV buyers. Here&apos;s what the
-            real data says: how fast batteries degrade, what affects their lifespan,
-            what a replacement actually costs, and how to check health before buying used.
+            Enter your current car, annual mileage and electricity tariff. We'll
+            show you exactly how much you'd save on fuel each year if you
+            switched to an electric car. All figures use real UK energy prices,
+            updated for November 2026.
           </p>
         </div>
       </div>
 
-      {/* Body */}
-      <div className="mx-auto max-w-3xl px-5 py-10">
-        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-          <article className="prose-basic">
-            <h2>How long do EV batteries actually last?</h2>
-            <p>
-              Longer than most people think. A major study by fleet analytics company
-              Geotab, covering over 22,700 real-world EVs across 21 models, found an
-              average battery degradation rate of <strong>2.3% per year</strong>.
-              That means after 8 years, a typical EV battery still has about 82% of
-              its original capacity. After 13 years, it&apos;s still got roughly 75%.
-            </p>
-            <p>
-              To put that in real terms: an EV that started with 250 miles of range
-              would still have about 205 miles after 8 years and roughly 190 miles
-              after 13 years. For most daily driving, that&apos;s more than enough.
-            </p>
-            <p>
-              Earlier Geotab studies found even lower degradation rates of about
-              1.8% per year. The slightly higher 2.3% figure in the latest data is
-              partly because more drivers now use DC fast charging more often. But
-              the overall message is the same: modern EV batteries are built to
-              outlast the car.
-            </p>
+      {/* Content */}
+      <div className="mx-auto max-w-3xl px-5 py-12">
+        {/* Calculator component */}
+        <EvSavingsCalculator />
 
-            <h2>What affects battery degradation?</h2>
-            <p>
-              Not all batteries degrade at the same rate. The Geotab data shows
-              several factors that make a real difference.
-            </p>
+        <div className="prose prose-gray max-w-none mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+            How the calculator works
+          </h2>
 
-            <h3>Fast charging habits</h3>
-            <p>
-              This is the biggest factor. EVs that rarely use DC fast charging
-              degrade at about <strong>1.5% per year</strong>, giving a projected
-              88% state of health after 8 years. EVs that frequently fast charge at
-              over 100 kW degrade at about <strong>3% per year</strong>, dropping to
-              roughly 76% after 8 years. That&apos;s a big gap. Occasional fast
-              charging on long trips is fine. It&apos;s habitual daily fast charging
-              that does the damage, because it heats the battery more.
-            </p>
+          <p className="text-gray-600 leading-relaxed mt-4">
+            Most EV savings calculators use rough averages. Ours is a bit more
+            honest about it. We take your actual annual mileage, your car's
+            real-world fuel efficiency (not the manufacturer's claim), and the
+            electricity rate you'd actually pay, then calculate the difference.
+          </p>
 
-            <h3>Climate</h3>
-            <p>
-              Hot weather accelerates degradation. EVs in hot climates (where more
-              than 35% of days are above 25°C) degrade about 0.4% faster per year
-              than those in mild climates. In the UK, this isn&apos;t a big concern.
-              Our weather is mild enough that heat-related degradation is minimal.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            The petrol and diesel costs use an average of 160p per litre for
+            petrol and 185p per litre for diesel, based on UK pump prices as of
+            November 2026. You can adjust these if your local prices differ.
+          </p>
 
-            <h3>Charging habits: the 20-80% rule</h3>
-            <p>
-              You&apos;ve probably heard the advice to keep your battery between 20%
-              and 80%. The data backs this up, but the effect is smaller than people
-              think. Cars that spend most of their time charged above 80% degrade at
-              about 2% per year. Cars kept in the 20-80% range degrade at about
-              1.4-1.5% per year. That&apos;s a difference, but it&apos;s not dramatic.
-              Don&apos;t stress about charging to 100% for a long trip occasionally.
-              It&apos;s the habitual stuff that matters.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            For electricity, we default to the current Ofgem price cap rate of
+            26.32p per kWh. But the real savings come from switching to an
+            EV-specific tariff. Octopus Intelligent Go charges about 7.5p per
+            kWh during off-peak hours (roughly 11:30pm to 5:30am). E.ON Next
+            Drive is even lower at about 6.7p per kWh off-peak. If you can
+            charge overnight at home, those rates cut your running costs
+            dramatically.
+          </p>
 
-            <h3>Battery chemistry</h3>
-            <p>
-              Different battery chemistries age differently. LFP (lithium iron
-              phosphate) batteries, used in cars like the Tesla Model 3 Standard
-              Range and BYD models, tend to handle full charges better and degrade
-              more slowly over time. NMC (nickel manganese cobalt) batteries, used
-              in most other EVs, offer higher energy density but are a bit more
-              sensitive to high charge states. Both types are proven to last well
-              beyond warranty periods.
-            </p>
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            What the numbers actually look like
+          </h2>
 
-            <h2>Battery replacement costs in the UK</h2>
-            <p>
-              Let&apos;s be upfront: a full battery replacement isn&apos;t cheap.
-              But it&apos;s also something most EV owners will never need. Here are
-              typical UK costs by model:
-            </p>
+          <p className="text-gray-600 leading-relaxed mt-4">
+            Here's a worked example. Say you drive a petrol hatchback doing
+            7,400 miles a year (the UK average). Your car gets about 36 mpg in
+            real-world driving. At 160p per litre for petrol, you're spending
+            roughly £1,500 a year on fuel.
+          </p>
 
-            <div className="overflow-x-auto -mx-2 sm:-mx-4">
-              <table className="w-full text-sm border-collapse min-w-[500px]">
-                <thead>
-                  <tr className="border-b border-gray-200 text-left text-gray-500">
-                    <th className="py-3 px-2 font-semibold">Model</th>
-                    <th className="py-3 px-2 font-semibold">Typical replacement cost</th>
-                    <th className="py-3 px-2 font-semibold">Battery size</th>
-                  </tr>
-                </thead>
-                <tbody className="text-gray-700">
-                  <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Fiat 500e</td>
-                    <td className="py-3 px-2">&pound;3,000-&pound;5,000</td>
-                    <td className="py-3 px-2">42 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">MINI Electric</td>
-                    <td className="py-3 px-2">&pound;3,000-&pound;5,000</td>
-                    <td className="py-3 px-2">32.6 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Renault Zoe</td>
-                    <td className="py-3 px-2">&pound;4,500-&pound;9,000</td>
-                    <td className="py-3 px-2">52 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">Nissan Leaf</td>
-                    <td className="py-3 px-2">&pound;5,000-&pound;8,000</td>
-                    <td className="py-3 px-2">40-62 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">VW ID.4 / ID.5</td>
-                    <td className="py-3 px-2">&pound;7,000-&pound;13,000</td>
-                    <td className="py-3 px-2">52-77 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">Tesla Model 3 / Y</td>
-                    <td className="py-3 px-2">&pound;8,000-&pound;15,000</td>
-                    <td className="py-3 px-2">57-75 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-3 px-2 font-medium">Hyundai Ioniq 6</td>
-                    <td className="py-3 px-2">&pound;7,000-&pound;12,000</td>
-                    <td className="py-3 px-2">53-77 kWh</td>
-                  </tr>
-                  <tr className="border-b border-gray-100 bg-gray-50/50">
-                    <td className="py-3 px-2 font-medium">BMW iX</td>
-                    <td className="py-3 px-2">&pound;12,000-&pound;18,000</td>
-                    <td className="py-3 px-2">71-105 kWh</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-gray-400 mt-2">
-              Costs are estimates for full pack replacement in the UK. Module-level repairs
-              can be cheaper. Prices as of 2026.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            Now switch that to a used Nissan Leaf (40 kWh model) getting about
+            3.5 miles per kWh. On the standard electricity rate of 26.32p, your
+            annual electricity bill for the same 7,400 miles is about £557. On
+            Octopus Intelligent Go at 7.5p per kWh, it drops to about £159.
+          </p>
 
-            <p>
-              The general rule: budget about £100 per kWh of battery capacity. A
-              small 40 kWh battery costs roughly £4,000-£6,000 to replace. A large
-              100 kWh pack can be £10,000-£18,000. But module-level repairs, where
-              only the damaged cells are swapped, are often much cheaper than a full
-              pack replacement and are becoming more common.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            That's a saving of between £940 and £1,340 per year on fuel alone.
+            Over five years, you're looking at £4,700 to £6,700 in fuel savings.
+          </p>
 
-            <h2>Should you actually worry about replacement?</h2>
-            <p>
-              Probably not. Here&apos;s why.
-            </p>
-            <p>
-              Most EV batteries come with an <strong>8-year, 100,000-mile
-              warranty</strong> guaranteeing at least 70% capacity. Some
-              manufacturers go further: Hyundai and Kia offer 10 years, BYD offers
-              8 years or 155,000 miles. If the battery degrades below the guaranteed
-              level within that period, the manufacturer replaces it for free. Check
-              our{" "}
-              <Link href="/guides/ev-battery-warranty-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                EV battery warranty comparison
-              </Link>{" "}
-              for the full breakdown by manufacturer.
-            </p>
-            <p>
-              Beyond the warranty, the real-world data is reassuring. At 2.3%
-              degradation per year, a battery keeps about 75% capacity after 13
-              years. That&apos;s still a perfectly usable car. The number of EVs
-              that have actually needed a full battery replacement outside of
-              warranty is very small. Most of those are early Nissan Leafs, which
-              used air-cooled batteries. Modern liquid-cooled batteries hold up
-              much better.
-            </p>
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            The full picture: what else changes
+          </h2>
 
-            <h2>What did the Geely chairman actually say about EV batteries?</h2>
-            <p>
-              In November 2026, Geely chairman Li Shufu (known as Eric Li)
-              made headlines warning about an EV battery lifespan crisis. Speaking
-              at the World Internet Conference in Wuzhen, he said the gap between
-              how long an EV lasts and how long its battery lasts could become a
-              serious problem. His point: cars can run for 15 years or more, but
-              batteries degrade, and replacing a full pack is too expensive for
-              most owners.
-            </p>
-            <p>
-              He&apos;s not wrong about the cost. A full battery pack replacement
-              in China runs about 100,000 yuan (roughly &pound;11,000). In the UK,
-              as the table above shows, it&apos;s &pound;5,000 to &pound;18,000
-              depending on the model. For an older EV worth &pound;8,000, a
-              &pound;10,000 battery replacement doesn&apos;t make sense.
-            </p>
-            <p>
-              But context matters. Li&apos;s comments were aimed at China&apos;s
-              market, where the earliest subsidised EVs (from 2016 onwards) are now
-              ageing out of their 8-year battery warranties. China launched over
-              600 new EV models in 2026 alone, and the pace of development has
-              raised separate questions about battery quality control. Four in
-              five Chinese used-car dealers now refuse EVs older than five years,
-              and a three-year-old EV in China retains only about 45% of its value.
-            </p>
-            <p>
-              Li&apos;s proposed solution is battery swapping. Geely has taken a
-              30% stake in Nio&apos;s battery swap business, backing a network of
-              over 4,100 swap stations across China. The idea is that if you can
-              swap a degraded pack for a fresh one cheaply, the car stays viable
-              for 20 years.
-            </p>
+          <p className="text-gray-600 leading-relaxed mt-4">
+            Fuel is the headline saving, but there's more. EVs have fewer moving
+            parts, so servicing costs less. No oil changes, no timing belts, and
+            regenerative braking means brake pads last much longer. Most EV
+            owners report annual servicing costs of £100 to £200, compared to
+            £300 to £500 for a petrol car.
+          </p>
 
-            <h3>What this means for UK buyers</h3>
-            <p>
-              The UK situation is different from China in several important ways.
-            </p>
-            <p>
-              First, the data. Real-world studies of over 22,700 EVs show 2.3%
-              average degradation per year. At that rate, a battery keeps about
-              82% capacity at 8 years and 75% at 13 years. That&apos;s still a
-              perfectly usable car. The number of UK EVs that have actually needed
-              a full pack replacement outside warranty is tiny.
-            </p>
-            <p>
-              Second, warranties. Every EV sold in the UK comes with at least
-              an 8-year, 100,000-mile battery warranty guaranteeing 70% capacity.
-              Some go further. Check our{" "}
-              <Link href="/guides/ev-battery-warranty-uk" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                warranty comparison
-              </Link>{" "}
-              for the specifics.
-            </p>
-            <p>
-              Third, module repairs. You don&apos;t always need a full pack
-              replacement. Module-level repairs, where only the faulty cells are
-              swapped, cost a fraction of the price. This option is becoming more
-              widely available in the UK through independent EV specialists.
-            </p>
-            <p>
-              Li&apos;s warning is worth hearing. Battery replacement costs are
-              real, and they do affect used EV values. But the headline
-              &quot;battery crisis&quot; framing overstates the risk for UK
-              buyers. If you check the{" "}
-              <Link href="/guides/used-ev-buying-checklist" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                battery health before buying
-              </Link>, buy a car with decent warranty left, and follow basic
-              charging habits, the battery is the most reliable part of the car.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            Road tax is another win. EVs registered before April 2025 pay £0
+            road tax. Those registered after pay the standard rate (currently
+            £190 a year), but that's still less than many petrol cars in higher
+            CO2 bands.
+          </p>
 
-            <h2>How to check battery health before buying used</h2>
-            <p>
-              If you&apos;re{" "}
-              <Link href="/guides/used-ev-buying-checklist" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                buying a used EV
-              </Link>, checking the battery health is the single most important
-              thing to get right. Here&apos;s how.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            Insurance is the one area where EVs can cost more. The average EV
+            insurance premium is still higher than the petrol equivalent, though
+            the gap is shrinking as more insurers enter the market. Check out our{" "}
+            <Link
+              href="/guides/ev-insurance-costs-uk"
+              className="text-emerald-600 hover:text-emerald-700 font-medium"
+            >
+              EV insurance costs guide
+            </Link>{" "}
+            for the full breakdown.
+          </p>
 
-            <h3>1. Check the dashboard</h3>
-            <p>
-              Ask the seller to charge the car to at least 80% before you arrive.
-              Check the displayed range against the car&apos;s original range
-              rating. If a car with a 250-mile original range shows 210 miles at
-              90% charge, that&apos;s normal. If it shows 150 miles, something is
-              off. Some cars (like Teslas and newer Hyundais) show a state of health
-              percentage directly in the menus.
-            </p>
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            Home charging vs public charging costs
+          </h2>
 
-            <h3>2. Use an OBD-II tool</h3>
-            <p>
-              A Bluetooth OBD-II dongle (about £25-£50) plugged into the car&apos;s
-              diagnostic port, paired with an EV-specific app, can read detailed
-              battery data: pack capacity, individual cell voltages, charge cycle
-              count and fast-charge history. Different apps work for different cars.
-              This gives you the most detailed picture short of a professional
-              inspection.
-            </p>
+          <p className="text-gray-600 leading-relaxed mt-4">
+            Where you charge makes a huge difference to your savings. Here's how
+            the three main options compare for a car doing 7,400 miles a year at
+            3.5 miles per kWh:
+          </p>
 
-            <h3>3. Get a professional battery health report</h3>
-            <p>
-              The gold standard. An EV specialist or the manufacturer&apos;s dealer
-              can run a full diagnostic and give you a state of health report. Look
-              for a report that&apos;s less than 3-6 months old. A dealer report
-              from the car&apos;s manufacturer carries the most weight. An
-              independent EV specialist is good for out-of-warranty cars. A generic
-              pre-purchase inspection from a standard garage usually treats the
-              battery as a black box and tells you very little.
-            </p>
+          <div className="overflow-x-auto my-6">
+            <table className="min-w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="text-left py-3 pr-4 font-semibold text-gray-900">
+                    Charging method
+                  </th>
+                  <th className="text-right py-3 px-4 font-semibold text-gray-900">
+                    Rate (p/kWh)
+                  </th>
+                  <th className="text-right py-3 px-4 font-semibold text-gray-900">
+                    Cost per mile
+                  </th>
+                  <th className="text-right py-3 pl-4 font-semibold text-gray-900">
+                    Annual cost
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4">Home (EV tariff off-peak)</td>
+                  <td className="text-right py-2.5 px-4">7.5p</td>
+                  <td className="text-right py-2.5 px-4">2.1p</td>
+                  <td className="text-right py-2.5 pl-4 font-medium text-emerald-700">
+                    £159
+                  </td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4">Home (standard tariff)</td>
+                  <td className="text-right py-2.5 px-4">26.3p</td>
+                  <td className="text-right py-2.5 px-4">7.5p</td>
+                  <td className="text-right py-2.5 pl-4">£557</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4">Public rapid charger</td>
+                  <td className="text-right py-2.5 px-4">76p</td>
+                  <td className="text-right py-2.5 px-4">21.7p</td>
+                  <td className="text-right py-2.5 pl-4">£1,607</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 text-gray-400">
+                    Petrol (36 mpg, for comparison)
+                  </td>
+                  <td className="text-right py-2.5 px-4 text-gray-400">
+                    160p/L
+                  </td>
+                  <td className="text-right py-2.5 px-4 text-gray-400">
+                    20.1p
+                  </td>
+                  <td className="text-right py-2.5 pl-4 text-gray-400">
+                    £1,488
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-            <h3>What state of health is acceptable?</h3>
-            <p>
-              As a rough guide: <strong>85% or above</strong> is good for any age.
-              Between <strong>80% and 85%</strong> is acceptable for a car with
-              higher mileage or several years of age. Below <strong>75-80%</strong>{" "}
-              suggests heavier-than-average degradation and should be reflected in
-              a lower price. Below <strong>70%</strong> is usually a warranty claim
-              if the car is still within its warranty period.
-            </p>
+          <p className="text-gray-600 leading-relaxed">
+            The takeaway: if you can charge at home (even on a standard tariff),
+            an EV is much cheaper to run. If you rely entirely on public rapid
+            chargers, the savings shrink or disappear. Most EV owners do a mix
+            of both, charging at home most of the time and using public chargers
+            on longer trips. Our{" "}
+            <Link
+              href="/guides/ev-charging-costs-uk"
+              className="text-emerald-600 hover:text-emerald-700 font-medium"
+            >
+              EV charging costs guide
+            </Link>{" "}
+            covers this in more detail.
+          </p>
 
-            <h3>Red flags to watch for</h3>
-            <p>
-              Be cautious if the seller refuses to show a battery health report or
-              won&apos;t let you charge the car before viewing. A history of
-              high-voltage faults, reduced-power warnings or charging failures with
-              no documented fix is a serious concern. Range that&apos;s well below
-              similar-age, similar-mileage examples of the same model is a red flag.
-              And any undocumented battery replacement with no paperwork should make
-              you walk away.
-            </p>
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            Best EV electricity tariffs right now
+          </h2>
 
-            <h2>Tips to keep your battery healthy</h2>
-            <p>
-              You don&apos;t need to obsess over this, but a few simple habits will
-              help your battery last longer.
-            </p>
-            <p>
-              <strong>Charge to 80% for daily use.</strong> Most cars let you set a
-              charge limit. Keep it at 80% for day-to-day driving and only charge
-              to 100% when you need the full range for a long trip. This is less
-              critical for LFP batteries, which handle full charges better.
-            </p>
-            <p>
-              <strong>Use slow charging at home most of the time.</strong> A 7 kW
-              home charger is gentler on the battery than DC fast charging. Save
-              the rapids for road trips. If you charge at home on a cheap{" "}
-              <Link href="/guides/ev-tariffs-compared" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                EV tariff
-              </Link>{" "}
-              overnight, you&apos;re already doing this naturally.
-            </p>
-            <p>
-              <strong>Don&apos;t leave it sitting at very low or very high
-              charge.</strong> If you&apos;re leaving the car parked for weeks
-              (going on holiday, for example), aim for about 50-60% charge. Sitting
-              at 0% or 100% for extended periods adds stress to the cells.
-            </p>
-            <p>
-              <strong>Precondition before fast charging in cold weather.</strong>{" "}
-              Most modern EVs have a battery preconditioning feature that warms the
-              pack before you arrive at a fast charger. Use it. Cold batteries
-              charge slower and the extra stress of fast charging a cold battery
-              isn&apos;t great for longevity. The car&apos;s sat-nav usually
-              triggers this automatically if you route to a charger.
-            </p>
+          <p className="text-gray-600 leading-relaxed mt-4">
+            If you're switching to an EV, getting the right tariff is the single
+            biggest thing you can do to cut costs. Here are the main options as
+            of November 2026:
+          </p>
 
-            <h2>The honest summary</h2>
-            <p>
-              EV battery anxiety is understandable but mostly overblown. The
-              real-world data is clear: modern batteries degrade slowly, last well
-              past their warranty, and the vast majority of owners will never need
-              a replacement. The main thing that shortens battery life is habitual
-              high-power fast charging, and even then the degradation isn&apos;t
-              catastrophic.
-            </p>
-            <p>
-              If you&apos;re buying new, don&apos;t worry about the battery. It
-              will almost certainly outlast your ownership. If you&apos;re{" "}
-              <Link href="/guides/best-used-evs-under-15k" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                buying used
-              </Link>, get a battery health check and you&apos;ll know exactly what
-              you&apos;re getting. Either way, the battery is the most durable part
-              of the car.
-            </p>
-          </article>
+          <div className="overflow-x-auto my-6">
+            <table className="min-w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="text-left py-3 pr-4 font-semibold text-gray-900">
+                    Tariff
+                  </th>
+                  <th className="text-right py-3 px-4 font-semibold text-gray-900">
+                    Off-peak rate
+                  </th>
+                  <th className="text-left py-3 px-4 font-semibold text-gray-900">
+                    Off-peak window
+                  </th>
+                  <th className="text-right py-3 pl-4 font-semibold text-gray-900">
+                    Day rate
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4 font-medium text-gray-900">
+                    E.ON Next Drive
+                  </td>
+                  <td className="text-right py-2.5 px-4 text-emerald-700 font-medium">
+                    6.7p/kWh
+                  </td>
+                  <td className="py-2.5 px-4">12am to 7am</td>
+                  <td className="text-right py-2.5 pl-4">~25p/kWh</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4 font-medium text-gray-900">
+                    Octopus Intelligent Go
+                  </td>
+                  <td className="text-right py-2.5 px-4 text-emerald-700 font-medium">
+                    7.5p/kWh
+                  </td>
+                  <td className="py-2.5 px-4">11:30pm to 5:30am (smart)</td>
+                  <td className="text-right py-2.5 pl-4">~30p/kWh</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4 font-medium text-gray-900">
+                    Octopus Go
+                  </td>
+                  <td className="text-right py-2.5 px-4 text-emerald-700 font-medium">
+                    8.5p/kWh
+                  </td>
+                  <td className="py-2.5 px-4">12:30am to 5:30am</td>
+                  <td className="text-right py-2.5 pl-4">~30p/kWh</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <td className="py-2.5 pr-4 font-medium text-gray-900">
+                    British Gas EV Power
+                  </td>
+                  <td className="text-right py-2.5 px-4">9p/kWh</td>
+                  <td className="py-2.5 px-4">12am to 5am</td>
+                  <td className="text-right py-2.5 pl-4">~27p/kWh</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-medium text-gray-900">
+                    EDF GoElectric
+                  </td>
+                  <td className="text-right py-2.5 px-4">~9p/kWh</td>
+                  <td className="py-2.5 px-4">12am to 5am</td>
+                  <td className="text-right py-2.5 pl-4">~33p/kWh</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-gray-600 leading-relaxed">
+            Most EV tariffs need a smart charger and a compatible EV. Octopus
+            Intelligent Go is the most popular because it smart-schedules your
+            charging around cheap slots, so you don't need to set timers
+            yourself. For the full comparison, see our{" "}
+            <Link
+              href="/guides/ev-tariffs-compared"
+              className="text-emerald-600 hover:text-emerald-700 font-medium"
+            >
+              EV tariffs compared guide
+            </Link>
+            .
+          </p>
+
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            What about the purchase price?
+          </h2>
+
+          <p className="text-gray-600 leading-relaxed mt-4">
+            The calculator above focuses on running costs, because that's where
+            EVs clearly win. But the honest picture includes the upfront price
+            too. New EVs still cost more than equivalent petrol cars, though the
+            gap is closing fast. The cheapest new EV in the UK (the Dacia
+            Spring) is £11,990, and there are now 13 models under £25,000. See
+            our{" "}
+            <Link
+              href="/guides/cheapest-new-evs-uk"
+              className="text-emerald-600 hover:text-emerald-700 font-medium"
+            >
+              cheapest new EVs guide
+            </Link>{" "}
+            for the full list.
+          </p>
+
+          <p className="text-gray-600 leading-relaxed">
+            Used EVs are where the maths gets interesting. A 2019 Nissan Leaf 40
+            kWh can be found for £12,000 to £15,000. A 2020 Hyundai Kona
+            Electric for £16,000 to £19,000. At those prices, the fuel savings
+            often cover the premium within 2-3 years. Our{" "}
+            <Link
+              href="/guides/best-used-evs-under-15k"
+              className="text-emerald-600 hover:text-emerald-700 font-medium"
+            >
+              best used EVs under £15,000 guide
+            </Link>{" "}
+            ranks the options.
+          </p>
+
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
+            Frequently asked questions
+          </h2>
+
+          <h3 className="text-lg font-semibold text-gray-900 mt-8">
+            How much does it cost to run an electric car per mile in the UK?
+          </h3>
+          <p className="text-gray-600 leading-relaxed mt-2">
+            On a standard electricity tariff (about 26p per kWh), a typical EV
+            costs around 7 to 8p per mile. On an EV tariff like Octopus
+            Intelligent Go (about 7.5p per kWh off-peak), that drops to roughly
+            2 to 3p per mile. For comparison, a petrol car averaging 36 mpg
+            costs about 20p per mile at current fuel prices.
+          </p>
+
+          <h3 className="text-lg font-semibold text-gray-900 mt-8">
+            How much can you save per year switching to an electric car?
+          </h3>
+          <p className="text-gray-600 leading-relaxed mt-2">
+            A typical UK driver doing 7,400 miles a year would save roughly £700
+            to £1,200 per year on fuel costs alone, depending on their
+            electricity tariff. On a cheap EV tariff like Octopus Intelligent
+            Go, savings can reach £1,200 or more compared to a petrol car. On a
+            standard tariff, savings are closer to £700 to £800.
+          </p>
+
+          <h3 className="text-lg font-semibold text-gray-900 mt-8">
+            Is it cheaper to charge an EV at home or at a public charger?
+          </h3>
+          <p className="text-gray-600 leading-relaxed mt-2">
+            Home charging is much cheaper. On a standard tariff it costs about
+            26p per kWh, and on an EV tariff as low as 7.5p per kWh. Public
+            rapid chargers average around 76p per kWh, roughly three times the
+            home rate. If you can charge at home, you'll save hundreds of pounds
+            a year compared to relying on public chargers.
+          </p>
+
+          <h3 className="text-lg font-semibold text-gray-900 mt-8">
+            What is the cheapest way to charge an electric car in the UK?
+          </h3>
+          <p className="text-gray-600 leading-relaxed mt-2">
+            The cheapest way is with a dedicated EV electricity tariff and a
+            home charger. Tariffs like Octopus Intelligent Go (about 7.5p per
+            kWh off-peak), E.ON Next Drive (about 6.7p per kWh), and Octopus Go
+            (8.5p per kWh) offer off-peak rates well below the standard price
+            cap rate of 26.32p per kWh. You'll need a smart charger and most
+            tariffs require an eligible EV.
+          </p>
+
+          <h3 className="text-lg font-semibold text-gray-900 mt-8">
+            Do electric cars save money compared to petrol in the UK?
+          </h3>
+          <p className="text-gray-600 leading-relaxed mt-2">
+            Yes. Electricity costs roughly 2 to 8p per mile depending on your
+            tariff, while petrol costs about 20p per mile for an average car.
+            EVs also have lower maintenance costs (no oil changes, fewer brake
+            pad replacements) and zero road tax for cars registered before April
+            2025. The main extra cost is the higher purchase price, though used
+            EVs are now available from under £10,000.
+          </p>
         </div>
 
-        {/* Cross-links */}
-        <div className="mt-8">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Related reading</h2>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Link href="/guides/ev-battery-warranty-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV battery warranty by manufacturer
+        {/* Related reading */}
+        <div className="mt-16 border-t border-gray-200 pt-10">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Related reading
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/guides/ev-vs-petrol-cost-uk"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              EV vs petrol running costs
             </Link>
-            <Link href="/guides/used-ev-buying-checklist" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              Used EV buying checklist
-            </Link>
-            <Link href="/guides/ev-depreciation-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV depreciation in the UK
-            </Link>
-            <Link href="/guides/ev-charging-costs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
+            <Link
+              href="/guides/ev-charging-costs-uk"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
               EV charging costs UK
             </Link>
-            <Link href="/guides/best-used-evs-under-15k" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              Best used EVs under &pound;15k
+            <Link
+              href="/guides/ev-tariffs-compared"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              EV tariffs compared
             </Link>
-            <Link href="/guides/ev-range-explained" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              EV range explained
+            <Link
+              href="/guides/ev-insurance-costs-uk"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              EV insurance costs UK
             </Link>
-            <Link href="/guides/chinese-evs-uk" className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors">
-              Chinese EVs in the UK
+            <Link
+              href="/guides/cheapest-new-evs-uk"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              Cheapest new EVs UK
+            </Link>
+            <Link
+              href="/guides/best-used-evs-under-15k"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              Best used EVs under £15k
+            </Link>
+            <Link
+              href="/guides/home-ev-charging-guide"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              Home EV charging guide
+            </Link>
+            <Link
+              href="/guides/ev-salary-sacrifice-uk"
+              className="rounded-lg border border-gray-100 bg-white px-4 py-3 text-sm text-gray-600 hover:border-emerald-200 hover:text-emerald-700 transition-colors"
+            >
+              EV salary sacrifice
             </Link>
           </div>
-        </div>
-
-        {/* Car CTA */}
-        <div className="mt-8 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 p-8 text-center shadow-lg shadow-emerald-600/20">
-          <h2 className="text-xl font-extrabold text-white sm:text-2xl">
-            Check real-world range and battery data for any EV
-          </h2>
-          <p className="mt-2 text-emerald-100">
-            Every car page shows physics-based range estimates, battery size, warranty terms and total cost of ownership.
-          </p>
-          <Link
-            href="/cars"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-all hover:bg-emerald-50"
-          >
-            Browse models
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-100 bg-white py-8">
-        <div className="mx-auto max-w-3xl px-5 text-center text-sm text-gray-400">
-          &copy; {new Date().getFullYear()} HonestRange. Built on physics, not marketing.
-          </div>
-          <div className="mt-3 flex flex-wrap justify-center gap-4 text-xs text-gray-400">
-            <a href="mailto:contact@honestrange.co.uk" className="hover:text-gray-600 transition-colors">contact@honestrange.co.uk</a>
-            <Link href="/privacy" className="hover:text-gray-600 transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-gray-600 transition-colors">Terms</Link>
-            <Link href="/cookies" className="hover:text-gray-600 transition-colors">Cookies</Link>
-        </div>
-      </footer>
     </div>
   );
 }
