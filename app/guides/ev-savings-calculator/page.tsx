@@ -116,11 +116,11 @@ export default function EvSavingsCalculatorPage() {
           </div>
 
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            EV Savings Calculator UK: How Much You'd Save Switching to Electric
+            EV Savings Calculator UK: How Much You&apos;d Save Switching to Electric
           </h1>
           <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-            Enter your current car, annual mileage and electricity tariff. We'll
-            show you exactly how much you'd save on fuel each year if you
+            Enter your current car, annual mileage and electricity tariff. We&apos;ll
+            show you exactly how much you&apos;d save on fuel each year if you
             switched to an electric car. All figures use real UK energy prices,
             updated for November 2026.
           </p>
@@ -139,9 +139,9 @@ export default function EvSavingsCalculatorPage() {
 
           <p className="text-gray-600 leading-relaxed mt-4">
             Most EV savings calculators use rough averages. Ours is a bit more
-            honest about it. We take your actual annual mileage, your car's
-            real-world fuel efficiency (not the manufacturer's claim), and the
-            electricity rate you'd actually pay, then calculate the difference.
+            honest about it. We take your actual annual mileage, your car&apos;s
+            real-world fuel efficiency (not the manufacturer&apos;s claim), and the
+            electricity rate you&apos;d actually pay, then calculate the difference.
           </p>
 
           <p className="text-gray-600 leading-relaxed">
@@ -165,9 +165,9 @@ export default function EvSavingsCalculatorPage() {
           </h2>
 
           <p className="text-gray-600 leading-relaxed mt-4">
-            Here's a worked example. Say you drive a petrol hatchback doing
+            Here&apos;s a worked example. Say you drive a petrol hatchback doing
             7,400 miles a year (the UK average). Your car gets about 36 mpg in
-            real-world driving. At 160p per litre for petrol, you're spending
+            real-world driving. At 160p per litre for petrol, you&apos;re spending
             roughly £1,500 a year on fuel.
           </p>
 
@@ -179,8 +179,8 @@ export default function EvSavingsCalculatorPage() {
           </p>
 
           <p className="text-gray-600 leading-relaxed">
-            That's a saving of between £940 and £1,340 per year on fuel alone.
-            Over five years, you're looking at £4,700 to £6,700 in fuel savings.
+            That&apos;s a saving of between £940 and £1,340 per year on fuel alone.
+            Over five years, you&apos;re looking at £4,700 to £6,700 in fuel savings.
           </p>
 
           <h2 className="text-2xl font-bold tracking-tight text-gray-900 mt-12">
@@ -188,7 +188,7 @@ export default function EvSavingsCalculatorPage() {
           </h2>
 
           <p className="text-gray-600 leading-relaxed mt-4">
-            Fuel is the headline saving, but there's more. EVs have fewer moving
+            Fuel is the headline saving, but there&apos;s more. EVs have fewer moving
             parts, so servicing costs less. No oil changes, no timing belts, and
             regenerative braking means brake pads last much longer. Most EV
             owners report annual servicing costs of £100 to £200, compared to
@@ -198,7 +198,7 @@ export default function EvSavingsCalculatorPage() {
           <p className="text-gray-600 leading-relaxed">
             Road tax is another win. EVs registered before April 2025 pay £0
             road tax. Those registered after pay the standard rate (currently
-            £190 a year), but that's still less than many petrol cars in higher
+            £190 a year), but that&apos;s still less than many petrol cars in higher
             CO2 bands.
           </p>
 
@@ -220,7 +220,7 @@ export default function EvSavingsCalculatorPage() {
           </h2>
 
           <p className="text-gray-600 leading-relaxed mt-4">
-            Where you charge makes a huge difference to your savings. Here's how
+            Where you charge makes a huge difference to your savings. Here&apos;s how
             the three main options compare for a car doing 7,400 miles a year at
             3.5 miles per kWh:
           </p>
@@ -302,7 +302,7 @@ export default function EvSavingsCalculatorPage() {
           </h2>
 
           <p className="text-gray-600 leading-relaxed mt-4">
-            If you're switching to an EV, getting the right tariff is the single
+            If you&apos;re switching to an EV, getting the right tariff is the single
             biggest thing you can do to cut costs. Here are the main options as
             of November 2026:
           </p>
@@ -379,7 +379,7 @@ export default function EvSavingsCalculatorPage() {
           <p className="text-gray-600 leading-relaxed">
             Most EV tariffs need a smart charger and a compatible EV. Octopus
             Intelligent Go is the most popular because it smart-schedules your
-            charging around cheap slots, so you don't need to set timers
+            charging around cheap slots, so you don&apos;t need to set timers
             yourself. For the full comparison, see our{" "}
             <Link
               href="/guides/ev-tariffs-compared"
@@ -395,7 +395,7 @@ export default function EvSavingsCalculatorPage() {
           </h2>
 
           <p className="text-gray-600 leading-relaxed mt-4">
-            The calculator above focuses on running costs, because that's where
+            The calculator above focuses on running costs, because that&apos;s where
             EVs clearly win. But the honest picture includes the upfront price
             too. New EVs still cost more than equivalent petrol cars, though the
             gap is closing fast. The cheapest new EV in the UK (the Dacia
@@ -457,7 +457,7 @@ export default function EvSavingsCalculatorPage() {
             Home charging is much cheaper. On a standard tariff it costs about
             26p per kWh, and on an EV tariff as low as 7.5p per kWh. Public
             rapid chargers average around 76p per kWh, roughly three times the
-            home rate. If you can charge at home, you'll save hundreds of pounds
+            home rate. If you can charge at home, you&apos;ll save hundreds of pounds
             a year compared to relying on public chargers.
           </p>
 
@@ -469,7 +469,7 @@ export default function EvSavingsCalculatorPage() {
             home charger. Tariffs like Octopus Intelligent Go (about 7.5p per
             kWh off-peak), E.ON Next Drive (about 6.7p per kWh), and Octopus Go
             (8.5p per kWh) offer off-peak rates well below the standard price
-            cap rate of 26.32p per kWh. You'll need a smart charger and most
+            cap rate of 26.32p per kWh. You&apos;ll need a smart charger and most
             tariffs require an eligible EV.
           </p>
 
